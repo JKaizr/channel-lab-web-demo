@@ -24,4 +24,5 @@ Then open http://localhost:8000. Regenerate the Czech page with `python3 build_c
 - This is a concept for internal review, not the production site. Search engines are asked not to index it.
 - Hero animation concept (membrane orb, DNA pattern, card micro-interactions) follows the animation POC by the Channel Lab design team.
 - Photos: Unsplash (Unsplash License). Retina photo: Mikael Häggström, Wikimedia Commons (CC0). Press previews belong to the linked publishers.
-- Lab Grotesque, logos and team photos belong to Channel Lab and are used here for this concept only.
+- Typography follows the Channel Lab brand manual: Lufga SemiBold for headlines (licensed by Channel Lab, web subset), Inter for text (SIL Open Font License).
+- Logos and team photos belong to Channel Lab and are used here for this concept only.

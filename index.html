@@ -15,20 +15,21 @@
 <link rel="preload" as="image" href="assets/video/woman-poster.jpg">
 <meta name="description" content="Channel Lab builds and certifies AI medical devices that read early signals of chronic disease in the eye, the brain, the genome and medication.">
 <style>
-@font-face{font-family:"Lab Grotesque";font-weight:400;font-display:swap;src:url(assets/fonts/LabGrotesque-Regular.woff2) format("woff2")}
-@font-face{font-family:"Lab Grotesque";font-weight:500;font-display:swap;src:url(assets/fonts/LabGrotesque-Medium.woff2) format("woff2")}
-@font-face{font-family:"Lab Grotesque";font-weight:700;font-display:swap;src:url(assets/fonts/LabGrotesque-Bold.woff2) format("woff2")}
+@font-face{font-family:"Lufga";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/Lufga-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/Inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/Inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
   --ink:#111312; --ink-2:#2B2F2D; --grey:#5F6562; --grey-2:#6F7571;
   --bg:#FFFFFF; --surface:#F3F4F2; --line:#E3E5E2;
   --mint:#5ECFA8; --mint-soft:#D8F5EA; --mint-ink:#127A58;
-  --font:"Lab Grotesque",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display:"Lufga","Inter",-apple-system,sans-serif;
   --max:1320px; --pad:clamp(20px,4vw,48px);
   --ease:cubic-bezier(.22,.7,.12,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -88,7 +89,7 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .5s var(--ease)}
 .panel.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .2s var(--ease),transform .8s .2s var(--ease)}
 .panel.out{transform:translateY(-24px)}
-.panel h1{font-size:clamp(46px,5.2vw,78px);line-height:1.02;max-width:13ch}
+.panel h1{font-size:clamp(44px,5vw,76px);line-height:1;max-width:15ch}
 .panel h2{font-size:clamp(38px,4.2vw,64px);line-height:1.03;max-width:12ch}
 .panel p{font-size:clamp(17px,1.35vw,20px);color:var(--grey);max-width:28em;margin-top:24px;line-height:1.45}
 .panel .ctas{display:flex;align-items:center;gap:28px;margin-top:36px}
@@ -427,6 +428,18 @@ footer.dark-sec .f-bottom{border-top-color:rgba(255,255,255,.1);color:#6E7571}
 
 .skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:top .2s}.skip-link:focus{top:16px}
 
+/* BRAND TYPE (CID): Lufga CE SemiBold for headlines 32px+ and quotes, line-height 100%; Inter for everything else */
+h1,h2,.panel h1,.panel h2,.sec-head h2,.why h2,.contact h2,.goal h3,.fact b,.vx-meta b,.band blockquote,.goal-no,.mmenu nav a,.contact .mail{font-family:var(--display);font-weight:600;letter-spacing:-.025em}
+h1,h2,.panel h1,.panel h2,.sec-head h2,.why h2,.contact h2,.goal h3{line-height:1}
+.band blockquote{line-height:1.08;letter-spacing:-.02em}
+.fact b,.vx-meta b{letter-spacing:-.03em}
+h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,.nav ul a{font-family:var(--font)}
+.pillar h3,.path h3,.person h4{font-weight:600;letter-spacing:-.015em}
+.pr h3{font-weight:500;letter-spacing:-.01em}
+.btn{font-weight:600;letter-spacing:-.005em}
+.chip-v{font-weight:600}
+.contact .mail{font-size:clamp(22px,2vw,32px)}
+
 /* performance on phones, tablets and touch devices */
 .lite .orb-body{filter:none;box-shadow:0 0 0 1px rgba(94,207,168,.28),0 24px 50px -24px rgba(17,60,45,.4),0 0 50px 6px var(--glow,rgba(94,207,168,.28))}
 .lite .orb-rim{animation:none;filter:none}
@@ -495,7 +508,7 @@ footer.dark-sec .f-bottom{border-top-color:rgba(255,255,255,.1);color:#6E7571}
 @media (max-width:1024px){.orb-stage{width:max(190px,min(72vw,400px,calc(100svh - var(--ph,380px) - 90px)))}.story-pin .dna{opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 14%,transparent 55%,#000 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 14%,transparent 55%,#000 72%)}.goal,.goal.alt{grid-template-columns:1fr}.goal.alt .goal-media{order:0}.goal-body{padding:0 4px 8px}.road ol{grid-template-columns:1fr;gap:18px}.road-line{right:auto;top:8px;bottom:8px;width:2px;height:auto}.road-line i{transform:scaleY(0);transform-origin:top}.goal.in .road-line i{transform:none}.road li{flex-direction:row;align-items:flex-start}.road li::before{flex:none}.f-grid{grid-template-columns:1fr 1fr}.f-logo{grid-column:1/-1;justify-self:end;order:-1}.nav ul{display:none}.nav .wrap{grid-template-columns:1fr auto 1fr}}
 @media (max-width:600px) and (max-height:620px){.progress{display:none}.fact-line{display:none}.panel h2{font-size:26px!important}.panel p{font-size:14px!important}.panel[data-i="0"] p{display:none}.panel h1{font-size:30px!important}.orb-stage{width:max(160px,min(72vw,400px,calc(100svh - var(--ph,380px) - 80px)))!important}}
 @media (max-width:600px) and (max-height:760px){.panel h1{font-size:34px}.panel h2{font-size:29px}.panel p{font-size:15px;margin-top:10px}.panel .ctas{margin-top:16px}.panel .ctas .btn{height:42px}.step{margin-bottom:8px}.progress{padding-bottom:10px}}
-@media (max-width:600px){.goal-body{padding:24px}.f-grid{grid-template-columns:1fr}.btn{white-space:nowrap}.panel .ctas{flex-wrap:wrap;gap:16px 20px}.story-pin .dna{opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 18%,transparent 52%,#000 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 18%,transparent 52%,#000 70%)}}
+@media (max-width:600px){.goal h3{font-size:clamp(25px,8vw,32px)}.goal .btn{white-space:normal;height:auto;min-height:46px;padding:12px 20px;text-align:left;line-height:1.25}.goal-body{padding:24px}.f-grid{grid-template-columns:1fr}.btn{white-space:nowrap}.panel .ctas{flex-wrap:wrap;gap:16px 20px}.story-pin .dna{opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 18%,transparent 52%,#000 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 18%,transparent 52%,#000 70%)}}
 </style>
 </head>
 <body>
@@ -889,7 +902,7 @@ function sizeG(){const d=Math.min(devicePixelRatio||1,2);GW=gc.clientWidth;gc.wi
 new ResizeObserver(sizeG).observe(gc);sizeG();
 function drawGenome(s){if(!GW)return;gx.clearRect(0,0,GW,GW);const R=GW*.43,c=GW/2,ay=s*.25,ax=.35;gx.textAlign='center';gx.textBaseline='middle';
   for(const q of GP){let [x,y,z,ch]=q;const cA=Math.cos(ay),sA=Math.sin(ay);[x,z]=[x*cA-z*sA,x*sA+z*cA];const cB=Math.cos(ax),sB=Math.sin(ax);[y,z]=[y*cB-z*sB,y*sB+z*cB];
-    const d=(z+1)/2;if(d<.25)continue;gx.font=`500 ${Math.round(7+d*7)}px "Lab Grotesque",sans-serif`;gx.fillStyle=`rgba(255,255,255,${.12+.8*d*d})`;gx.fillText(ch,c+x*R,c-y*R)}
+    const d=(z+1)/2;if(d<.25)continue;gx.font=`500 ${Math.round(7+d*7)}px "Inter",sans-serif`;gx.fillStyle=`rgba(255,255,255,${.12+.8*d*d})`;gx.fillText(ch,c+x*R,c-y*R)}
   // one highlighted variant
   const hv=(Math.sin(s*1.4)+1)/2;gx.beginPath();gx.arc(c+R*.18,c-R*.12,10+hv*8,0,Math.PI*2);gx.strokeStyle=`rgba(255,255,255,${.35+hv*.5})`;gx.lineWidth=1.5;gx.stroke();
 }
@@ -907,7 +920,7 @@ function DNAField(cv,o){
   function newWord(){if(!o.words.length)return null;const w=o.words[Math.random()*o.words.length|0];const c0=Math.floor(cols*o.zone[0]),c1=Math.max(c0+1,Math.floor(cols*o.zone[1])-w.length);return{w,c:c0+(Math.random()*(c1-c0)|0),r:2+(Math.random()*Math.max(1,rows-4)|0),life:0}}
   function paint(){
     const r=cv.getBoundingClientRect(),px=ptr.x-r.left,py=ptr.y-r.top;
-    ctx.clearRect(0,0,W,H);ctx.font=`500 ${Math.round(o.cell*.55)}px "Lab Grotesque",monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.clearRect(0,0,W,H);ctx.font=`500 ${Math.round(o.cell*.55)}px "Inter",monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
     if(!word||word.life>130)word=newWord();if(word)word.life++;
     for(let c=0;c<cols;c++){const dr=drops[c];dr.y+=dr.v;if(dr.y>rows+14){dr.y=Math.random()*-24;dr.v=.06+Math.random()*.16}
       if(Math.random()<.02)grid[(Math.random()*rows|0)*cols+c]='ACGT'[Math.random()*4|0];
