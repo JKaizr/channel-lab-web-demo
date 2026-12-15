@@ -17,7 +17,7 @@ A design proposal for the Channel Lab homepage. Static HTML, CSS and JavaScript,
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Regenerate the Czech page with `python3 build_cs.py`.
+Then open http://localhost:8000.
 
 ## Notes
 
