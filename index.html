@@ -250,8 +250,8 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .vc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:grayscale(.85) brightness(.8);transition:transform 1.6s var(--ease),filter 1s}
 .vc.on>img{transform:scale(1.02);filter:none}
 .vc:hover>img{transform:scale(1.05)}
-.vc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,9,.35) 0%,rgba(8,10,9,0) 30%,rgba(8,10,9,.15) 48%,rgba(8,10,9,.9) 100%)}
-.vc canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity 1s .2s;mix-blend-mode:screen}
+.vc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,9,.25) 0%,rgba(8,10,9,0) 18%,rgba(8,10,9,.2) 36%,rgba(8,10,9,.72) 56%,rgba(8,10,9,.92) 74%,rgba(8,10,9,.96) 100%)}
+.vc canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 58%);mask-image:linear-gradient(180deg,#000 30%,transparent 58%);transition:opacity 1s .2s;mix-blend-mode:screen}
 .vc.on canvas{opacity:1}
 .vc .vx-go{opacity:0;transform:scale(.8) rotate(-45deg)}
 .vc.on .vx-go{opacity:1;transform:none;transition-delay:.3s}
@@ -287,7 +287,6 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
   .hx-head h2{font-size:clamp(28px,7vw,40px)}
   .hx{--ch:min(64svh,520px)}
   .vc .vx-body{left:20px;right:20px;bottom:28px}
-  .vc .vx-top{left:20px;top:18px}
   .vc .vx-go{right:18px;top:16px}
   .vc .vx-body p{font-size:14px}
   .vc .vx-meta{flex-wrap:wrap;gap:10px}
@@ -739,7 +738,6 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
     <div class="hx-track">
       <a class="hx-card vc" id="v-aireen" href="https://www.aireen.com" target="_blank" rel="noopener" aria-label="Aireen, Retina">
         <img src="assets/img/aireen.jpg" alt="Patient during an eye examination"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">01</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/aireen-white.svg" alt="Aireen"></h3><span class="layer">Retina</span>
           <p>Autonomous AI screening of the retina for diabetic retinopathy and signs of macular degeneration, reimbursed in Czechia.</p><div class="vx-meta"><div><b data-vxnum>5,000+</b><small>patients whose sight it has helped protect</small></div><span class="st"><i></i>EU MDR Class IIb</span></div>
@@ -747,7 +745,6 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </a>
       <a class="hx-card vc" id="v-neurona" href="https://www.neurona-lab.com" target="_blank" rel="noopener" aria-label="Neurona, Brain">
         <img src="assets/img/neurona.jpg" alt="Doctor showing a brain scan to a patient on a tablet"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">02</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/neurona-white.svg" alt="Neurona"></h3><span class="layer">Brain</span>
           <p>Voice, brain imaging and cognitive tests that find Alzheimer's and Parkinson's earlier and follow them over time.</p><div class="vx-meta"><div><b data-vxnum>3 apps</b><small>VOX, PET and ARIA safety monitoring</small></div><span class="st"><i></i>Clinically validated</span></div>
@@ -755,7 +752,6 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </a>
       <a class="hx-card vc" id="v-molecula" href="https://www.molecula.cz" target="_blank" rel="noopener" aria-label="Molecula, Medication">
         <img src="assets/img/molecula.jpg" alt="Hand taking a pill from a weekly pill organizer"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">03</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/molecula-white.svg" alt="Molecula"></h3><span class="layer">Medication</span>
           <p>A free app for families that points out potential drug interactions and duplicates, so they can be raised with a doctor or pharmacist.</p><div class="vx-meta"><div><b data-vxnum>30,000+</b><small>people use the app in Czechia</small></div><span class="st"><i></i>Live, free</span></div>
@@ -763,14 +759,12 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </a>
       <a class="hx-card vc" id="v-genomex" href="https://www.channel-lab.com/en/projects" target="_blank" rel="noopener" aria-label="Genome X, Genome">
         <img src="assets/img/genomex.jpg" alt="Scientist holding test tubes in a laboratory"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">04</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/genome-white.svg" alt="Genome X"></h3><span class="layer">Genome</span>
           <p>Whole-genome sequencing paired with AI, for faster rare disease diagnosis and gene therapy that fits the patient.</p><div class="vx-meta"><div><b data-vxnum>2026</b><small>when the whole-genome lab opens</small></div><span class="st dev"><i></i>ISO 15189 in progress</span></div>
         </div>
       </a>
       <article class="hx-card vc vc-vision" id="v-vision">
-        <div class="vx-top"><span class="idx">05</span></div>
         <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/channel-lab-white.svg" alt="Channel Lab"></h3><span class="layer">Vision</span>
           <p>One patient, four layers of early signals, one platform that connects them.</p><div class="vx-meta"><div><b data-vxnum>4 → 1</b><small>layers of one patient's health</small></div><span class="st"><i></i>Keep scrolling</span></div>
         </div>

@@ -250,8 +250,8 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .vc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:grayscale(.85) brightness(.8);transition:transform 1.6s var(--ease),filter 1s}
 .vc.on>img{transform:scale(1.02);filter:none}
 .vc:hover>img{transform:scale(1.05)}
-.vc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,9,.35) 0%,rgba(8,10,9,0) 30%,rgba(8,10,9,.15) 48%,rgba(8,10,9,.9) 100%)}
-.vc canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity 1s .2s;mix-blend-mode:screen}
+.vc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,9,.25) 0%,rgba(8,10,9,0) 18%,rgba(8,10,9,.2) 36%,rgba(8,10,9,.72) 56%,rgba(8,10,9,.92) 74%,rgba(8,10,9,.96) 100%)}
+.vc canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 58%);mask-image:linear-gradient(180deg,#000 30%,transparent 58%);transition:opacity 1s .2s;mix-blend-mode:screen}
 .vc.on canvas{opacity:1}
 .vc .vx-go{opacity:0;transform:scale(.8) rotate(-45deg)}
 .vc.on .vx-go{opacity:1;transform:none;transition-delay:.3s}
@@ -287,7 +287,6 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
   .hx-head h2{font-size:clamp(28px,7vw,40px)}
   .hx{--ch:min(64svh,520px)}
   .vc .vx-body{left:20px;right:20px;bottom:28px}
-  .vc .vx-top{left:20px;top:18px}
   .vc .vx-go{right:18px;top:16px}
   .vc .vx-body p{font-size:14px}
   .vc .vx-meta{flex-wrap:wrap;gap:10px}
@@ -739,7 +738,6 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
     <div class="hx-track">
       <a class="hx-card vc" id="v-aireen" href="https://www.aireen.com" target="_blank" rel="noopener" aria-label="Aireen, sítnice">
         <img src="../assets/img/aireen.jpg" alt="Pacient při vyšetření očí"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">01</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/aireen-white.svg" alt="Aireen"></h3><span class="layer">Sítnice</span>
           <p>Samostatný screening sítnice s AI na diabetickou retinopatii a známky makulární degenerace, hrazený pojišťovnami v Česku.</p><div class="vx-meta"><div><b data-vxnum>5 000+</b><small>pacientů, kterým pomohl ochránit zrak</small></div><span class="st"><i></i>EU MDR Class IIb</span></div>
@@ -747,7 +745,6 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </a>
       <a class="hx-card vc" id="v-neurona" href="https://www.neurona-lab.com" target="_blank" rel="noopener" aria-label="Neurona, mozek">
         <img src="../assets/img/neurona.jpg" alt="Lékařka ukazuje pacientovi snímek mozku na tabletu"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">02</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/neurona-white.svg" alt="Neurona"></h3><span class="layer">Mozek</span>
           <p>Hlas, zobrazení mozku a kognitivní testy, které zachytí Alzheimerovu a Parkinsonovu nemoc dřív a sledují jejich vývoj.</p><div class="vx-meta"><div><b data-vxnum>3 aplikace</b><small>VOX, PET a bezpečnostní monitoring ARIA</small></div><span class="st"><i></i>Klinicky ověřeno</span></div>
@@ -755,7 +752,6 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </a>
       <a class="hx-card vc" id="v-molecula" href="https://www.molecula.cz" target="_blank" rel="noopener" aria-label="Molecula, léky">
         <img src="../assets/img/molecula.jpg" alt="Ruka bere lék z týdenního dávkovače"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">03</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/molecula-white.svg" alt="Molecula"></h3><span class="layer">Léky</span>
           <p>Bezplatná aplikace pro rodiny, která upozorní na možné interakce a duplicity léků, aby je šlo probrat s lékařem nebo lékárníkem.</p><div class="vx-meta"><div><b data-vxnum>30 000+</b><small>lidí v Česku aplikaci používá</small></div><span class="st"><i></i>V provozu, zdarma</span></div>
@@ -763,14 +759,12 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </a>
       <a class="hx-card vc" id="v-genomex" href="https://www.channel-lab.com/cs/projects" target="_blank" rel="noopener" aria-label="Genome X, genom">
         <img src="../assets/img/genomex.jpg" alt="Vědkyně se zkumavkami v laboratoři"><canvas aria-hidden="true"></canvas>
-        <div class="vx-top"><span class="idx">04</span></div>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/genome-white.svg" alt="Genome X"></h3><span class="layer">Genom</span>
           <p>Celogenomové sekvenování spojené s AI pro rychlejší diagnostiku vzácných onemocnění a genovou terapii na míru pacientovi.</p><div class="vx-meta"><div><b data-vxnum>2026</b><small>otevíráme celogenomovou laboratoř</small></div><span class="st dev"><i></i>ISO 15189 v přípravě</span></div>
         </div>
       </a>
       <article class="hx-card vc vc-vision" id="v-vision">
-        <div class="vx-top"><span class="idx">05</span></div>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/channel-lab-white.svg" alt="Channel Lab"></h3><span class="layer">Vize</span>
           <p>Jeden pacient, čtyři vrstvy včasných signálů a jedna platforma, která je propojí.</p><div class="vx-meta"><div><b data-vxnum>4 → 1</b><small>vrstvy zdraví jednoho pacienta</small></div><span class="st"><i></i>Pokračujte dál</span></div>
         </div>
