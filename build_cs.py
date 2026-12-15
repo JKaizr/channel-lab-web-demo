@@ -215,7 +215,6 @@ PAIRS = [
     ('<h5>Contact</h5>', '<h5>Kontakt</h5>'),
     ('110 00 Prague 1, Czech Republic', '110 00 Praha 1'),
     ('<a href="#">Privacy</a> · <a href="#">Terms</a>', '<a href="#">Ochrana soukromí</a> · <a href="#">Podmínky</a>'),
-    ('Counter-proposal v2.5 · demo', 'Protinávrh v2.5 · demo'),
     ("words:['BIOBANK','VUS','CRISPR','GENOME','FUTURE']", "words:['BIOBANKA','VUS','CRISPR','GENOM','BUDOUCNOST']"),
     # pattern words in JS
     ("words:['AIREEN','NEURONA','MOLECULA','GENOME','EARLY']", "words:['AIREEN','NEURONA','MOLECULA','GENOM','VČAS']"),
