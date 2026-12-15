@@ -258,39 +258,49 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .tagx{position:absolute;z-index:3;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(11,13,12,.78);color:#fff;white-space:nowrap}
 /* animations are passive: they start when the card enters the scene (.on), never driven by scroll */
 .hx-card:not(.on) *{animation-play-state:paused!important}
-/* Aireen: scan sweep, then the anatomy is marked */
-.m-aireen .sweep{position:absolute;left:0;right:0;top:-30%;height:30%;z-index:2;background:linear-gradient(180deg,rgba(94,207,168,0),rgba(94,207,168,.35) 85%,rgba(154,240,207,.9));mix-blend-mode:screen;animation:sweep 4.2s var(--ease) infinite}
-@keyframes sweep{0%{top:-30%}55%,100%{top:105%}}
-.m-aireen .ring{position:absolute;z-index:2;border-radius:50%;border:1.5px solid #9AF0CF;box-shadow:0 0 0 4px rgba(94,207,168,.2);opacity:0;transform:scale(.6);animation:mark 4.2s var(--ease) infinite}
-.m-aireen .r1{left:13%;top:38%;width:26%;aspect-ratio:1;animation-delay:.9s}
-.m-aireen .r2{left:44%;top:40%;width:20%;aspect-ratio:1;animation-delay:1.5s}
-.m-aireen .tagx{opacity:0;animation:fade 4.2s var(--ease) infinite}
-.m-aireen .k1{left:9%;top:28%;animation-delay:1.1s}.m-aireen .k2{left:47%;top:63%;animation-delay:1.7s}
+/* shared visual language for every venture and goal: dark field + DNA letters + one lens (the hero orb) + one mint signal */
+.vis{background:radial-gradient(ellipse 70% 60% at 50% 44%,rgba(94,207,168,.13),rgba(94,207,168,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23DCEBE4' fill-opacity='.07' font-family='monospace' font-size='10'%3E%3Ctext x='4' y='14'%3EA%3C/text%3E%3Ctext x='28' y='14'%3EC%3C/text%3E%3Ctext x='52' y='14'%3EG%3C/text%3E%3Ctext x='76' y='14'%3ET%3C/text%3E%3Ctext x='4' y='38'%3ET%3C/text%3E%3Ctext x='28' y='38'%3EG%3C/text%3E%3Ctext x='52' y='38'%3EA%3C/text%3E%3Ctext x='76' y='38'%3EC%3C/text%3E%3Ctext x='4' y='62'%3EG%3C/text%3E%3Ctext x='28' y='62'%3EA%3C/text%3E%3Ctext x='52' y='62'%3ET%3C/text%3E%3Ctext x='76' y='62'%3EA%3C/text%3E%3Ctext x='4' y='86'%3EC%3C/text%3E%3Ctext x='28' y='86'%3ET%3C/text%3E%3Ctext x='52' y='86'%3EC%3C/text%3E%3Ctext x='76' y='86'%3EG%3C/text%3E%3C/g%3E%3C/svg%3E") center/96px 96px,#0B0D0C!important;color:#fff}
+.vis-orb{position:absolute;left:50%;top:46%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1.5px rgba(94,207,168,.85),0 0 0 8px rgba(94,207,168,.06),0 0 70px 6px rgba(94,207,168,.16)}
+.vis-orb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.06)}
+.vis-orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.2),rgba(255,255,255,0) 30%),radial-gradient(circle,rgba(11,13,12,0) 58%,rgba(11,13,12,.6) 100%)}
+.vis-chip{position:absolute;z-index:3;left:16px;top:16px;display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 11px 6px 7px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#DDE3DF}
+.vis-chip b{font-weight:600;color:#0B0D0C;background:var(--mint);border-radius:999px;padding:1px 7px;font-size:11px}
+.vis-note{position:absolute;z-index:3;font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(11,13,12,.82);color:#BFF5E0;box-shadow:inset 0 0 0 1px rgba(94,207,168,.5);white-space:nowrap}
+/* Aireen: scan sweep across the retina, then disc and macula are marked */
+.v-aireen .sweep{position:absolute;left:0;right:0;top:-35%;height:35%;z-index:2;background:linear-gradient(180deg,rgba(94,207,168,0),rgba(94,207,168,.28) 85%,rgba(154,240,207,.95));mix-blend-mode:screen;animation:sweep 4.4s var(--ease) infinite}
+@keyframes sweep{0%{top:-35%}55%,100%{top:105%}}
+.v-aireen .mk{position:absolute;z-index:2;border-radius:50%;box-shadow:0 0 0 1.5px #9AF0CF,0 0 0 5px rgba(94,207,168,.18);opacity:0;transform:scale(.6);animation:mark 4.4s var(--ease) infinite}
+.v-aireen .m1{left:7%;top:35%;width:24%;aspect-ratio:1;animation-delay:.9s}.v-aireen .m2{left:39%;top:40%;width:20%;aspect-ratio:1;animation-delay:1.5s}
+.v-aireen .vis-note{opacity:0;animation:fadeN 4.4s var(--ease) infinite}
+.v-aireen .k1{left:14%;top:36%;animation-delay:1.1s}.v-aireen .k2{left:52%;top:66%;animation-delay:1.7s}
 @keyframes mark{0%,15%{opacity:0;transform:scale(.6)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes fade{0%,20%{opacity:0;transform:translateY(6px)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
-/* Neurona: brain glow + voice waveform */
-.m-neurona{background:#000}
-.m-neurona>img{object-fit:cover;transform:scale(1.05);animation:breath 5s ease-in-out infinite}
-@keyframes breath{50%{transform:scale(1.11);filter:brightness(1.18)}}
-.m-neurona .wave{position:absolute;z-index:2;left:8%;right:8%;bottom:9%;height:46px;display:flex;align-items:center;gap:4px}
-.m-neurona .wave i{flex:1;height:100%;border-radius:3px;background:linear-gradient(#9AF0CF,var(--mint));transform-origin:center;animation:vox 1.3s ease-in-out infinite}
+@keyframes fadeN{0%,20%{opacity:0;transform:translateY(6px)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
+/* Neurona: the brain breathes, a voice waveform runs around the lens */
+.v-neurona .vis-orb>img{transform:scale(1.18);animation:breath 5s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.26);filter:saturate(.78) contrast(1.06) brightness(1.2)}}
+.halo{position:absolute;left:50%;top:46%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.halo i{position:absolute;left:calc(50% - 1px);top:0;width:2px;height:50%;transform-origin:50% 100%;transform:rotate(var(--a))}
+.halo i b{position:absolute;left:0;right:0;top:-24%;height:20%;border-radius:2px;background:linear-gradient(#9AF0CF,rgba(94,207,168,.2));transform-origin:50% 100%;animation:vox 1.4s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes vox{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
-.m-neurona .tagx{left:8%;bottom:calc(9% + 58px)}
-/* Molecula: real app screens in a phone */
-.m-molecula{background:radial-gradient(120% 80% at 50% 0%,#D3F6E8,#EEF5F1 60%,#E7E9E6)}
-.phone{position:absolute;left:50%;top:9%;width:52%;aspect-ratio:804/1748;transform:translateX(-50%);border-radius:30px;background:#0B0D0C;padding:3.2%;box-shadow:0 30px 60px -28px rgba(17,19,18,.55)}
-.phone .scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#fff}
-.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:screens 7.5s infinite}
-.phone .scr img:nth-child(1){animation-delay:0s}.phone .scr img:nth-child(2){animation-delay:2.5s}.phone .scr img:nth-child(3){animation-delay:5s}
+.v-neurona .vis-note{left:50%;bottom:6%;transform:translateX(-50%)}
+/* Molecula: the medicine cabinet in the lens, the real app checks it */
+.v-molecula .vis-orb>img{object-position:50% 45%}
+.mini-phone{position:absolute;z-index:3;right:7%;bottom:7%;width:30%;aspect-ratio:804/1748;border-radius:18px;background:#0B0D0C;padding:2.6%;box-shadow:0 0 0 1.5px rgba(94,207,168,.6),0 20px 40px -12px rgba(0,0,0,.7);animation:rise 4.5s var(--ease) infinite}
+@keyframes rise{0%{transform:translateY(14px)}15%,100%{transform:none}}
+.mini-phone .scr{position:relative;width:100%;height:100%;border-radius:13px;overflow:hidden;background:#fff}
+.mini-phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:screens 7.5s infinite}
+.mini-phone .scr img:nth-child(2){animation-delay:2.5s}.mini-phone .scr img:nth-child(3){animation-delay:5s}
 @keyframes screens{0%{opacity:0;transform:translateY(8%)}6%,33%{opacity:1;transform:none}40%,100%{opacity:0;transform:translateY(-4%)}}
-/* Genome X: fluorescent nuclei + a reading of the sequence */
-.m-genome{background:#000}
-.m-genome>img{animation:kenburns 9s ease-in-out infinite alternate;transform-origin:60% 40%}
-@keyframes kenburns{to{transform:scale(1.16)}}
-.m-genome .ring{position:absolute;z-index:2;left:46%;top:30%;width:22%;aspect-ratio:1;border-radius:50%;border:1.5px solid #9AF0CF;animation:pulse2 2.4s ease-out infinite}
-@keyframes pulse2{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.35);opacity:0}}
-.m-genome .seq{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.8));font:500 13px/1 "Lab Grotesque",monospace;letter-spacing:.35em;color:#9AF0CF;white-space:nowrap;overflow:hidden}
-.m-genome .seq span{display:inline-block;animation:ticker 12s linear infinite}
+/* Genome X: live cells, one nucleus is read, the sequence runs below */
+.v-genome .vis-orb>img{animation:kenburns 9s ease-in-out infinite alternate;transform-origin:58% 42%}
+@keyframes kenburns{to{transform:scale(1.18)}}
+.v-genome .pulse{position:absolute;z-index:2;left:45%;top:28%;width:22%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1.5px #9AF0CF;animation:pulse2 2.4s ease-out infinite}
+@keyframes pulse2{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.45);opacity:0}}
+.seq{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:11px 16px;font:500 12px/1 var(--font);letter-spacing:.38em;color:#9AF0CF;white-space:nowrap;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.seq span{display:inline-block;animation:ticker 14s linear infinite}
 @keyframes ticker{to{transform:translateX(-50%)}}
 /* fifth card: the vision, rendered by the stage that later fills the screen */
 .hx-vision .hx-media{background:#0B0D0C}
@@ -309,14 +319,35 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
   .hx-cap p{font-size:14px}
 }
 @media (max-height:760px) and (min-width:1025px){.hx{--cw:clamp(260px,22vw,340px)}.hx-head h2{font-size:clamp(28px,2.8vw,40px)}}
-/* goals after the transition: the heading scrolls over the DNA pattern, the boxes load one after another */
+/* goals after the transition: heading scrolls over the same DNA rain, two boxes in the venture language load one after another */
 .goals{padding-top:clamp(40px,8vh,90px)}
+.goals .dna{height:100%!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.35) 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.35) 100%)!important}
 .goals .sec-head{flex-direction:column;align-items:center;text-align:center}
 .goals .sec-head h2{font-size:clamp(48px,7vw,110px);line-height:1;max-width:none}
 .goals .sec-head p{text-align:center}
-.goal.rv{opacity:1;transform:none;clip-path:inset(0 0 100% 0 round 28px);transition:clip-path 1.1s var(--ease)}
-.goal.rv.in{clip-path:inset(0 0 0 0 round 28px)}
-.goal.alt.rv{transition-delay:.25s}
+.goals-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px);align-items:stretch}
+.goals .goal,.goals .goal.alt{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:24px;overflow:hidden;background:#121514;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.goals .goal+.goal{margin-top:0}
+.goals .goal-media{position:relative;width:100%;order:0!important;aspect-ratio:16/10;border-radius:0;background:none}
+.goals .goal-media .vis-orb{width:auto;height:74%;top:50%}
+.goals .goal-media .vis-orb>img{object-fit:cover}
+.goals .goal-media.vis{background-color:#0F1211!important;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}
+.goals .goal-media .tag{left:16px;top:16px;font-size:12px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#DDE3DF;backdrop-filter:none}
+.goals .vis-orb>img{filter:grayscale(1) brightness(.72) contrast(1.15)}
+.goals .vis-orb::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;background:#5ECFA8;mix-blend-mode:color;opacity:.55;pointer-events:none}
+.goals .goal:first-child .vis-orb>img{transform:scale(1.35);object-position:50% 40%}
+.goals .goal:hover .goal-media img{transform:scale(1.04)}
+.goals .goal:first-child:hover .vis-orb>img{transform:scale(1.4)}
+.goals .goal-no{right:20px;bottom:10px;font-size:clamp(56px,6vw,96px);mix-blend-mode:normal;color:rgba(255,255,255,.92)}
+.goals .goal-body{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
+.goals .goal h3{font-size:clamp(28px,2.4vw,38px)}
+.goals .goal p{font-size:16px}
+.goals .goal .btn{align-self:flex-start;margin-top:auto}
+.goals .road{margin:28px 0 30px}
+.goal.rv{opacity:1;transform:none;clip-path:inset(0 0 100% 0 round 24px);transition:clip-path 1.1s var(--ease)}
+.goal.rv.in{clip-path:inset(0 0 0 0 round 24px)}
+.goal.alt.rv{transition-delay:.3s}
+@media (max-width:1024px){.goals-grid{grid-template-columns:1fr}}
 
 /* EVIDENCE */
 .evidence{padding:clamp(100px,12vw,170px) 0}
@@ -724,31 +755,31 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
     </div>
     <div class="hx-track">
       <article class="hx-card" id="v-aireen">
-        <div class="hx-media m-aireen"><img src="../assets/img/layer-retina.jpg" alt="Fotografie zdravé sítnice" loading="lazy"><span class="sweep"></span><span class="ring r1"></span><span class="ring r2"></span><span class="tagx k1">Terč zrakového nervu</span><span class="tagx k2">Makula</span></div>
+        <div class="hx-media vis v-aireen"><span class="vis-chip"><b>01</b>Snímek očního pozadí</span><div class="vis-orb"><img src="../assets/img/layer-retina.jpg" alt="Fotografie zdravé sítnice" loading="lazy"><span class="sweep"></span><span class="mk m1"></span><span class="mk m2"></span><span class="vis-note k1">Terč zrak. nervu</span><span class="vis-note k2">Makula</span></div></div>
         <div class="hx-cap"><div class="t"><img src="../assets/brand/aireen-symbol.svg" alt=""><h3>Aireen</h3><span class="lay">Sítnice</span></div>
           <p>Samostatný screening sítnice s AI na diabetickou retinopatii a známky makulární degenerace.</p>
           <span class="st"><i></i>EU MDR Class IIb<a href="https://www.aireen.com" target="_blank" rel="noopener">Web ↗</a></span></div>
       </article>
       <article class="hx-card" id="v-neurona">
-        <div class="hx-media m-neurona"><img src="../assets/img/layer-brain.jpg" alt="Ilustrace lidského mozku" loading="lazy"><span class="tagx">Hlasový biomarker</span><span class="wave"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.11s"></i><i style="animation-delay:-0.22s"></i><i style="animation-delay:-0.33s"></i><i style="animation-delay:-0.44s"></i><i style="animation-delay:-0.55s"></i><i style="animation-delay:-0.66s"></i><i style="animation-delay:-0.77s"></i><i style="animation-delay:-0.88s"></i><i style="animation-delay:-0.99s"></i><i style="animation-delay:-1.10s"></i><i style="animation-delay:-1.21s"></i><i style="animation-delay:-0.02s"></i><i style="animation-delay:-0.13s"></i><i style="animation-delay:-0.24s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.46s"></i><i style="animation-delay:-0.57s"></i></span></div>
+        <div class="hx-media vis v-neurona"><span class="vis-chip"><b>02</b>Mozek a hlas</span><div class="vis-orb"><img src="../assets/img/layer-brain.jpg" alt="Ilustrace lidského mozku" loading="lazy"></div><div class="halo" aria-hidden="true"><i style="--a:0.0deg"><b style="--d:-0.00s"></b></i><i style="--a:6.4deg"><b style="--d:-0.14s"></b></i><i style="--a:12.9deg"><b style="--d:-0.27s"></b></i><i style="--a:19.3deg"><b style="--d:-0.41s"></b></i><i style="--a:25.7deg"><b style="--d:-0.55s"></b></i><i style="--a:32.1deg"><b style="--d:-0.69s"></b></i><i style="--a:38.6deg"><b style="--d:-0.82s"></b></i><i style="--a:45.0deg"><b style="--d:-0.96s"></b></i><i style="--a:51.4deg"><b style="--d:-1.10s"></b></i><i style="--a:57.9deg"><b style="--d:-1.23s"></b></i><i style="--a:64.3deg"><b style="--d:-1.37s"></b></i><i style="--a:70.7deg"><b style="--d:-0.11s"></b></i><i style="--a:77.1deg"><b style="--d:-0.24s"></b></i><i style="--a:83.6deg"><b style="--d:-0.38s"></b></i><i style="--a:90.0deg"><b style="--d:-0.52s"></b></i><i style="--a:96.4deg"><b style="--d:-0.66s"></b></i><i style="--a:102.9deg"><b style="--d:-0.79s"></b></i><i style="--a:109.3deg"><b style="--d:-0.93s"></b></i><i style="--a:115.7deg"><b style="--d:-1.07s"></b></i><i style="--a:122.1deg"><b style="--d:-1.20s"></b></i><i style="--a:128.6deg"><b style="--d:-1.34s"></b></i><i style="--a:135.0deg"><b style="--d:-0.08s"></b></i><i style="--a:141.4deg"><b style="--d:-0.21s"></b></i><i style="--a:147.9deg"><b style="--d:-0.35s"></b></i><i style="--a:154.3deg"><b style="--d:-0.49s"></b></i><i style="--a:160.7deg"><b style="--d:-0.63s"></b></i><i style="--a:167.1deg"><b style="--d:-0.76s"></b></i><i style="--a:173.6deg"><b style="--d:-0.90s"></b></i><i style="--a:180.0deg"><b style="--d:-1.04s"></b></i><i style="--a:186.4deg"><b style="--d:-1.17s"></b></i><i style="--a:192.9deg"><b style="--d:-1.31s"></b></i><i style="--a:199.3deg"><b style="--d:-0.05s"></b></i><i style="--a:205.7deg"><b style="--d:-0.18s"></b></i><i style="--a:212.1deg"><b style="--d:-0.32s"></b></i><i style="--a:218.6deg"><b style="--d:-0.46s"></b></i><i style="--a:225.0deg"><b style="--d:-0.60s"></b></i><i style="--a:231.4deg"><b style="--d:-0.73s"></b></i><i style="--a:237.9deg"><b style="--d:-0.87s"></b></i><i style="--a:244.3deg"><b style="--d:-1.01s"></b></i><i style="--a:250.7deg"><b style="--d:-1.14s"></b></i><i style="--a:257.1deg"><b style="--d:-1.28s"></b></i><i style="--a:263.6deg"><b style="--d:-0.02s"></b></i><i style="--a:270.0deg"><b style="--d:-0.15s"></b></i><i style="--a:276.4deg"><b style="--d:-0.29s"></b></i><i style="--a:282.9deg"><b style="--d:-0.43s"></b></i><i style="--a:289.3deg"><b style="--d:-0.57s"></b></i><i style="--a:295.7deg"><b style="--d:-0.70s"></b></i><i style="--a:302.1deg"><b style="--d:-0.84s"></b></i><i style="--a:308.6deg"><b style="--d:-0.98s"></b></i><i style="--a:315.0deg"><b style="--d:-1.11s"></b></i><i style="--a:321.4deg"><b style="--d:-1.25s"></b></i><i style="--a:327.9deg"><b style="--d:-1.39s"></b></i><i style="--a:334.3deg"><b style="--d:-0.12s"></b></i><i style="--a:340.7deg"><b style="--d:-0.26s"></b></i><i style="--a:347.1deg"><b style="--d:-0.40s"></b></i><i style="--a:353.6deg"><b style="--d:-0.54s"></b></i></div><span class="vis-note">Hlasový biomarker</span></div>
         <div class="hx-cap"><div class="t"><img src="../assets/brand/neurona-symbol.svg" alt=""><h3>Neurona</h3><span class="lay">Mozek</span></div>
           <p>Hlas, zobrazení mozku a kognitivní testy, které zachytí Alzheimerovu a Parkinsonovu nemoc dřív.</p>
           <span class="st"><i></i>Klinicky ověřeno<a href="https://www.neurona-lab.com" target="_blank" rel="noopener">Web ↗</a></span></div>
       </article>
       <article class="hx-card" id="v-molecula">
-        <div class="hx-media m-molecula"><div class="phone"><div class="scr"><img src="../assets/ventures/molecula-home.webp" alt="Aplikace Molecula, úvodní obrazovka" loading="lazy"><img src="../assets/ventures/molecula-detail.webp" alt="" loading="lazy"><img src="../assets/ventures/molecula-rodina.webp" alt="" loading="lazy"></div></div></div>
+        <div class="hx-media vis v-molecula"><span class="vis-chip"><b>03</b>Aplikace na léky</span><div class="vis-orb"><img src="../assets/img/layer-pills.jpg" alt="Tablety a kapsle v dlani" loading="lazy"></div><div class="mini-phone"><div class="scr"><img src="../assets/ventures/molecula-home.webp" alt="Aplikace Molecula, úvodní obrazovka" loading="lazy"><img src="../assets/ventures/molecula-detail.webp" alt="" loading="lazy"><img src="../assets/ventures/molecula-rodina.webp" alt="" loading="lazy"></div></div></div>
         <div class="hx-cap"><div class="t"><img src="../assets/brand/molecula-symbol.svg" alt=""><h3>Molecula</h3><span class="lay">Léky</span></div>
           <p>Bezplatná aplikace, která celé rodině ukáže možné interakce a duplicity léků.</p>
           <span class="st"><i></i>V provozu, zdarma<a href="https://www.molecula.cz" target="_blank" rel="noopener">Web ↗</a></span></div>
       </article>
       <article class="hx-card" id="v-genomex">
-        <div class="hx-media m-genome"><img src="../assets/ventures/genomex-cells.jpg" alt="Buněčná jádra pod fluorescenčním mikroskopem" loading="lazy"><span class="ring"></span><span class="tagx" style="left:6%;top:7%">Fluorescence živých buněk</span><span class="seq"><span>ACGTTGCATTCGGAACTGCATGCCTAGGATCCAGTTACGTTGCATTCGGAACTGCATGCCTAGGATCCAGTT</span></span></div>
+        <div class="hx-media vis v-genome"><span class="vis-chip"><b>04</b>Živé buňky</span><div class="vis-orb"><img src="../assets/ventures/genomex-cells.jpg" alt="Buněčná jádra pod fluorescenčním mikroskopem" loading="lazy"><span class="pulse"></span></div><span class="seq"><span>ACGTTGCATTCGGAACTGCATGCCTAGGATCCAGTTACGTTGCATTCGGAACTGCATGCCTAGGATCCAGTT</span></span></div>
         <div class="hx-cap"><div class="t"><img src="../assets/brand/genome-symbol.svg" alt=""><h3>Genome X</h3><span class="lay">Genom</span></div>
           <p>Celogenomové sekvenování s AI pro diagnostiku vzácných onemocnění a genovou terapii na míru pacientovi.</p>
           <span class="st dev"><i></i>Laboratoř otevíráme v roce 2026<a href="https://www.channel-lab.com/cs/projects" target="_blank" rel="noopener">Web ↗</a></span></div>
       </article>
       <article class="hx-card hx-vision">
-        <div class="hx-media" aria-hidden="true"></div>
+        <div class="hx-media vis" aria-hidden="true"></div>
         <div class="hx-cap"><div class="t"><img src="../assets/brand/favicon.svg" alt=""><h3>Vize Channel Lab</h3></div>
           <p>Jeden pacient, čtyři vrstvy, jedna platforma. Pokračujte dál.</p></div>
       </article>
@@ -764,8 +795,9 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       <div><span class="label rv">Kam směřujeme</span><h2 class="rv" data-decode>Naše hlavní cíle</h2></div>
       <p class="rv">Dvě dlouhodobé sázky, které stavějí na všem, co se čtyři firmy dozvědí o stejném pacientovi.</p>
     </div>
+    <div class="goals-grid">
     <article class="goal rv">
-      <div class="goal-media"><img src="../assets/goals/biobank.png" alt="Ruka zadává kód vzorku do aplikace v telefonu" loading="lazy"><span class="tag">Genome X</span><span class="goal-no">01</span></div>
+      <div class="goal-media vis"><div class="vis-orb"><img src="../assets/goals/biobank.png" alt="Ruka zadává kód vzorku do aplikace v telefonu" loading="lazy"></div><span class="tag">Genome X</span><span class="goal-no">01</span></div>
       <div class="goal-body">
         <h3>DNA biobanka</h3>
         <p>Z variant nejasného významu chceme udělat odpovědi. Zhruba u třetiny genetických variant v největší veřejné databázi dnes pořád nejde říct, jestli škodí, nebo ne.<small>Zdroj: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10806733" target="_blank" rel="noopener">ClinVar, 2023</a></small></p>
@@ -774,7 +806,7 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       </div>
     </article>
     <article class="goal alt rv">
-      <div class="goal-media"><img src="../assets/goals/gene-editing.png" alt="Rané lidské embryo pod mikroskopem" loading="lazy"><span class="tag">Výzkum</span><span class="goal-no">02</span></div>
+      <div class="goal-media vis"><div class="vis-orb"><img src="../assets/goals/gene-editing.png" alt="Rané lidské embryo pod mikroskopem" loading="lazy"></div><span class="tag">Výzkum</span><span class="goal-no">02</span></div>
       <div class="goal-body">
         <h3>AI pro predikci genové editace</h3>
         <p>Předpovědět, jestli genová terapie zabere u konkrétního pacienta, a najít úpravy, které v jeho DNA skončí na špatném místě.</p>
@@ -782,6 +814,7 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
         <a class="btn btn-light" href="mailto:hello@channel-lab.com?subject=V%C3%BDzkum%20genov%C3%A9%20editace">Napsat našemu výzkumnému týmu <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </div>
     </article>
+    </div>
   </div>
 </section>
 
@@ -1027,7 +1060,7 @@ function DNAField(cv,o){
 }
 const heroField=DNAField(document.getElementById('dnaHero'),{theme:'light',words:['AIREEN','NEURONA','MOLECULA','GENOM','VČAS'],zone:[.58,.96],intensity:.75});
 DNAField(document.getElementById('dnaSci'),{theme:'light',words:['STUDIE','OVĚŘENO','MDR IIB','DŮKAZY','1274 PACIENTŮ'],zone:[.5,.95]});
-DNAField(document.getElementById('dnaGoals'),{theme:'dark',words:['BIOBANKA','VUS','CRISPR','GENOM','BUDOUCNOST'],zone:[.55,.95],intensity:.7});
+DNAField(document.getElementById('dnaGoals'),{theme:'dark',cell:20,words:['BIOBANKA','VUS','CRISPR','GENOM','BUDOUCNOST'],zone:[.06,.94],intensity:.85,spot:120});
 DNAField(document.getElementById('dnaBand'),{theme:'dark',words:['VČAS','SÍTNICE','GENOM','DLOUHOVĚKOST','MOLECULA','AIREEN','NEURONA'],zone:[.66,.96]});
 DNAField(document.getElementById('dnaContact'),{theme:'dark',words:['AHOJ','PARTNER','INVESTICE','VÝZKUM','PILOT'],zone:[.05,.9],intensity:.8,spot:110});
 
@@ -1090,7 +1123,7 @@ addEventListener('scroll',()=>requestAnimationFrame(hxUpdate),{passive:true});ad
 const stageField=(()=>{const cv=document.getElementById('dnaStage'),ctx=cv.getContext('2d');let W=0,H=0,cols=0,rows=0,cell=LITE?24:20,grid=[],drops=[],ring={x:0,y:0,r:0,a:1},boost=.35,vis=false,last=0,lastY=scrollY,vel=0;
   function size(){const d=Math.min(devicePixelRatio||1,LITE?1.5:2);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);
     grid=Array.from({length:cols*rows},()=>'ACGT'[Math.random()*4|0]);drops=Array.from({length:cols},()=>({y:Math.random()*rows,v:.05+Math.random()*.12}))}
-  function paint(){ctx.clearRect(0,0,W,H);ctx.font=`500 ${Math.round(cell*.55)}px "Lab Grotesque",monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
+  function paint(){ctx.clearRect(0,0,W,H);ctx.font=`500 ${Math.round(cell*.55)}px "Inter",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
     const sp=1+Math.min(6,vel*.06);
     for(let cI=0;cI<cols;cI++){const dr=drops[cI];dr.y+=dr.v*sp;if(dr.y>rows+12){dr.y=-Math.random()*14;dr.v=.05+Math.random()*.12}
       if(Math.random()<.03*sp)grid[(Math.random()*rows|0)*cols+cI]='ACGT'[Math.random()*4|0];
