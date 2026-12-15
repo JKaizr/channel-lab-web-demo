@@ -7,8 +7,7 @@ A design proposal for the Channel Lab homepage. Static HTML, CSS and JavaScript,
 ## What's inside
 
 - `index.html`: the English page (all styles and scripts inline)
-- `cs/index.html`: the Czech page, generated from the English one
-- `build_cs.py`: builds the Czech page from a translation table; run it after every change to `index.html`
+- `cs/index.html`: the Czech page
 - `assets/`: brand font and logos, photos, video, partner logos
 
 ## Run locally
@@ -17,7 +16,7 @@ A design proposal for the Channel Lab homepage. Static HTML, CSS and JavaScript,
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Regenerate the Czech page with `python3 build_cs.py`.
+Then open http://localhost:8000.
 
 ## Notes
 
