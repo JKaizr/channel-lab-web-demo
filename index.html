@@ -31,13 +31,18 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ol,ul{list-style:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-h1,h2,.big,blockquote,.mail,.fact b,.v-stat b,.goal h3,.goal-no,.mmenu nav a{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1}
+h1,h2,.big,blockquote,.mail,.fact b,.v-stat b,.goal h3,.mmenu nav a{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1}
 h2{font-size:clamp(34px,4.4vw,64px)}
 h3,h4{font-weight:600;letter-spacing:-.01em}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
 section[id]{scroll-margin-top:84px}
-.label{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-ink)}
-.label::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+.label{display:block;font-size:15px;font-weight:500;color:var(--grey)}
+.dc{position:relative}.dc.scr{color:transparent}
+.dc.scr::after{content:attr(data-r);position:absolute;left:0;top:0;color:var(--mint-ink)}
+.dark-sec .dc.scr::after{color:var(--mint)}
+canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dnaStage{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 40%,#000 62%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 40%,#000 62%)}
+.stage.cmode #dnaStage{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 36%,rgba(0,0,0,.1) 54%);mask-image:linear-gradient(90deg,#000 0,#000 36%,rgba(0,0,0,.1) 54%)}
 .skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:top .2s}
 .skip-link:focus{top:16px}
 
@@ -83,8 +88,6 @@ section[id]{scroll-margin-top:84px}
 .stage{position:fixed;left:0;top:0;width:100%;height:100vh;z-index:0;background:#fff;pointer-events:none;overflow:hidden}
 .stage.off{visibility:hidden}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.stage .glow{position:absolute;inset:0;opacity:var(--dk,0);background:radial-gradient(60% 70% at var(--gx,66%) 50%,rgba(94,207,168,.14),transparent 70%)}
-.stage .grain{position:absolute;inset:-50%;opacity:calc(var(--dk,0)*.07);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* fallback when WebGL or motion is off: real photos crossfade */
 .fb{position:absolute;display:none;right:7vw;top:50%;width:min(46vw,620px);aspect-ratio:1;transform:translateY(-50%)}
 .no-gl .fb{display:block}
@@ -118,7 +121,7 @@ section[id]{scroll-margin-top:84px}
 .hint i{width:1px;height:34px;background:currentColor;position:relative;overflow:hidden}
 .hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--mint);animation:drip 1.8s var(--ease) infinite}
 @keyframes drip{to{top:110%}}
-.hud{position:absolute;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));bottom:34px;text-align:right;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;opacity:.62;line-height:1.7}
+.hud{position:absolute;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));bottom:34px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;opacity:.62;line-height:1.6}
 .hud b{font-weight:600;color:var(--mint)}
 .steps{position:absolute;left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));bottom:30px;display:flex;gap:6px;align-items:center}
 .steps button{position:relative;height:34px;padding:0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.45;transition:opacity .3s}
@@ -201,7 +204,9 @@ section[id]{scroll-margin-top:84px}
 
 /* goals: dark chapter */
 .dark-sec{background:#0B0D0C;color:#EDEFEA}
-.dark-sec .label{color:var(--mint)}
+.dark-sec .label{color:rgba(237,239,234,.55)}
+.goals{position:relative;overflow:hidden}.goals>.wrap{position:relative}
+.goals canvas.dna{height:70%;-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 100%);mask-image:linear-gradient(180deg,#000 10%,transparent 100%)}
 .dark-sec .sec-head p{color:rgba(237,239,234,.62)}
 .goals-grid{display:grid;gap:clamp(64px,8vw,120px)}
 .goal{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
@@ -210,8 +215,7 @@ section[id]{scroll-margin-top:84px}
 .goal-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.22);transition:transform 1.6s var(--out)}
 .goal.in .goal-media{clip-path:inset(0 0 0 0 round 28px)}
 .goal.in .goal-media img{transform:scale(1.02)}
-.goal-no{position:absolute;right:22px;bottom:10px;font-size:clamp(90px,11vw,160px);color:#fff;mix-blend-mode:overlay;line-height:1}
-.tag{position:absolute;left:18px;top:18px;padding:7px 12px;border-radius:999px;background:rgba(11,13,12,.6);backdrop-filter:blur(6px);font-size:13px;font-weight:600}
+.tag{position:absolute;left:18px;top:18px;padding:6px 11px;border-radius:8px;background:#0B0D0C;font-size:13px;font-weight:600}
 .goal h3{font-size:clamp(34px,3.6vw,52px);margin-bottom:18px}
 .goal p{color:rgba(237,239,234,.72);font-size:17px;max-width:46ch}
 .goal p small{display:block;margin-top:10px;font-size:13px;color:rgba(237,239,234,.5)}
@@ -272,8 +276,8 @@ cite b{color:var(--ink);font-weight:600}
 /* press */
 .press{background:var(--surface)}
 .press-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.pr{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff;transition:transform .5s var(--out),box-shadow .5s}
-.pr:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(0,0,0,.25)}
+.pr{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff}
+.pr:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .pr-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--mint-ink)}
 .pr-img img:first-child{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);mix-blend-mode:luminosity;opacity:.9;transition:filter .6s,opacity .6s,transform .9s var(--out)}
 .pr:hover .pr-img img:first-child{filter:none;opacity:1;mix-blend-mode:normal;transform:scale(1.04)}
@@ -286,14 +290,17 @@ cite b{color:var(--ink);font-weight:600}
 
 /* contact: transparent so the helix shows through */
 .contact{position:relative;z-index:2;color:#EDEFEA;padding:clamp(110px,13vw,190px) 0}
-.contact .label{color:var(--mint)}
+.contact-grid>div:first-child{text-shadow:0 0 24px rgba(6,16,12,.9)}
+.contact .label{color:rgba(237,239,234,.55)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .contact h2{font-size:clamp(44px,4.8vw,88px);margin:18px 0 28px;max-width:9ch;overflow-wrap:anywhere}
 .mail{font-size:clamp(24px,2.6vw,38px);border-bottom:2px solid var(--mint);padding-bottom:4px;transition:color .25s}
 .mail:hover{color:var(--mint)}
-.paths{display:grid;gap:12px}
-.path{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 26px;border-radius:20px;background:rgba(6,16,12,.62);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,border-color .3s,transform .4s var(--out)}
-.path:hover{background:rgba(94,207,168,.12);border-color:rgba(94,207,168,.5);transform:translateX(6px)}
+.paths{border-bottom:1px solid rgba(255,255,255,.14)}
+.path{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;border-top:1px solid rgba(255,255,255,.14)}
+.path:hover h3{color:var(--mint)}
+.path .arrow{transition:transform .35s var(--out)}
+.path:hover .arrow{transform:translateX(6px)}
 .path h3{font-size:19px;margin-bottom:6px}
 .path p{color:rgba(237,239,234,.66);font-size:15px}
 .path .arrow{font-size:22px;color:var(--mint)}
@@ -326,7 +333,6 @@ footer p{margin-bottom:8px}
   .goal{grid-template-columns:1fr}
   .goal.alt .goal-media{order:0}
   .contact-grid{grid-template-columns:1fr}
-  .path{background:rgba(6,16,12,.82);backdrop-filter:none;-webkit-backdrop-filter:none}
   .f-grid{grid-template-columns:repeat(2,1fr)}
   .f-logo{grid-column:1/-1;justify-self:end}
 }
@@ -350,6 +356,7 @@ footer p{margin-bottom:8px}
   .steps button:last-child{text-align:right}
   .steps button:last-child::before{margin-left:auto}
   .skip-story{display:none}
+  #dnaStage{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 38%,rgba(0,0,0,.14) 58%);mask-image:linear-gradient(180deg,#000 0,#000 38%,rgba(0,0,0,.14) 58%)}
   .story-pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;pointer-events:none;background:linear-gradient(to top,rgba(255,255,255,.94) 0,rgba(255,255,255,.75) 55%,transparent);transition:opacity .5s;z-index:-1}
   .story-pin.dark::after{background:linear-gradient(to top,rgba(6,16,12,.94) 0,rgba(6,16,12,.7) 55%,transparent)}
   .fb{left:50%;right:auto;top:max(80px,11svh);width:min(76vw,46svh);transform:translateX(-50%)}
@@ -442,7 +449,7 @@ footer p{margin-bottom:8px}
 </nav>
 
 <div class="stage" id="stage" aria-hidden="true">
-  <div class="glow"></div>
+  <canvas class="dna" id="dnaStage"></canvas>
   <canvas id="gl"></canvas>
   <div class="fb">
     <img class="on" src="assets/img/patient.jpg" alt="" style="object-position:47% 30%">
@@ -452,14 +459,12 @@ footer p{margin-bottom:8px}
     <img src="assets/img/genomex.jpg" alt="" loading="lazy">
     <img src="assets/img/patient.jpg" alt="" style="object-position:47% 30%">
   </div>
-  <div class="grain"></div>
 </div>
 
 <main>
 <section class="story" id="top" aria-label="One patient, four layers">
   <div class="story-pin" id="pin">
-    <div class="ch on" data-fig="Portrait of a patient">
-      <span class="eyebrow">AI medical devices · Prague</span>
+    <div class="ch on" data-fig="Portrait of a patient" data-src="points sampled from a photograph">
       <h1>Catch chronic disease early enough to change its course.</h1>
       <p>Channel Lab builds and certifies AI medical devices that read early signals in the eye, the brain, the medicine cabinet and the genome. Four companies, one patient.</p>
       <div class="ctas">
@@ -468,38 +473,37 @@ footer p{margin-bottom:8px}
       </div>
       <span class="hint"><i></i>Scroll to look closer</span>
     </div>
-    <div class="ch" data-fig="Fundus photograph of a retina">
+    <div class="ch" data-fig="Fundus photograph of a retina" data-src="points sampled from a photograph">
       <span class="step"><img class="s-l" src="assets/brand/aireen-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="assets/brand/aireen-symbol-white.svg" alt="" width="26" height="26"><b>Retina</b> · Aireen</span>
       <h2>The eye shows what the body hides.</h2>
       <p>The retina is the only place where we can see blood vessels and nerve tissue without a single incision. Aireen reads one photo of it on its own and flags diabetic retinopathy and signs of macular degeneration.</p>
       <div class="fact-line">92% sensitivity in a multicenter study of 1,274 patients <a href="#evidence">The study</a></div>
     </div>
-    <div class="ch" data-fig="Human brain">
+    <div class="ch" data-fig="Human brain" data-src="points sampled from an image">
       <span class="step"><img class="s-l" src="assets/brand/neurona-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="assets/brand/neurona-symbol-white.svg" alt="" width="26" height="26"><b>Brain</b> · Neurona</span>
       <h2>The brain changes years before memory does.</h2>
       <p>In a 20-year study, the first signs of Alzheimer's showed up 18 years before diagnosis. Neurona uses voice, brain imaging and cognitive tests to find the disease earlier and follow it over time.</p>
       <div class="fact-line">Algorithms clinically validated, piloted at FN Motol <a href="#v-neurona">Neurona</a></div>
     </div>
-    <div class="ch" data-fig="Medication in an open hand">
+    <div class="ch" data-fig="Medication in an open hand" data-src="points sampled from a photograph">
       <span class="step"><img class="s-l" src="assets/brand/molecula-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="assets/brand/molecula-symbol-white.svg" alt="" width="26" height="26"><b>Medication</b> · Molecula</span>
       <h2>Every pill in the house, checked against the others.</h2>
       <p>Molecula scans a family's medications and points out potential interactions and duplicates, so they can be raised with a doctor or pharmacist in time. The interaction data comes from pharmacologist Josef Suchopár.</p>
       <div class="fact-line">30,000+ people use it in Czechia <a href="#v-molecula">Molecula</a></div>
     </div>
-    <div class="ch" data-fig="DNA double helix">
+    <div class="ch" data-fig="DNA double helix" data-src="points placed along a double helix">
       <span class="step"><img class="s-l" src="assets/brand/genome-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="assets/brand/genome-symbol-white.svg" alt="" width="26" height="26"><b>Genome</b> · Genome X</span>
       <h2>A genome read for what it means.</h2>
       <p>Genome X pairs whole-genome sequencing with AI to explain variants that standard tests leave open, and to predict how a gene therapy will work for a specific patient.</p>
       <div class="fact-line">Lab opening in 2026 <a href="#v-genomex">Genome X</a></div>
     </div>
-    <div class="ch" data-fig="The same patient, all four layers">
-      <span class="eyebrow">Channel Lab</span>
+    <div class="ch" data-fig="The same patient, all four layers" data-src="points sampled from a photograph, in colour">
       <h2>One patient. Four layers of early signals. One platform.</h2>
       <p>The four ventures share one clinical network, one data platform and one regulatory team, so each of them gets to certification faster.</p>
       <div class="ctas"><a class="btn" href="#ventures">See the ventures <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
     </div>
 
-    <div class="hud" aria-hidden="true"><span id="figNo" data-w="Fig.">Fig. 01</span> — <span id="figT">Portrait of a patient</span><br><b id="figN">0</b> <span data-pts>points, each taken from a real photograph</span></div>
+    <div class="hud" aria-hidden="true"><span id="figNo" data-w="Fig.">Fig. 1</span> · <span id="figT">Portrait of a patient</span><br><b id="figN">0</b> <span id="figS">points sampled from a photograph</span></div>
     <div class="steps" role="group" aria-label="Story chapters">
       <button type="button" data-go="0" aria-current="true">Patient</button>
       <button type="button" data-go="1">Retina</button>
@@ -532,15 +536,15 @@ footer p{margin-bottom:8px}
     </div>
     <div class="life rv" id="life">
       <div class="life-top">
-        <div class="big"><span data-count="18">18</span><small>yrs</small></div>
+        <div class="big"><span data-decode>18</span><small>yrs</small></div>
         <p>The average Czech lives about 80 years, but only 62 of them in good health.<small>Source: <a href="https://csu.gov.cz/health-status-of-the-population" target="_blank" rel="noopener">Czech Statistical Office, 2023</a></small></p>
       </div>
       <div class="bar" id="bar" role="img" aria-label="80 years of life: 62 in good health, 18 not in good health"></div>
       <div class="bar-legend"><span>62 years in good health</span><span>18 years not in good health</span></div>
     </div>
     <div class="facts">
-      <div class="fact rv"><b><span data-count="4.7">4.7</span><small>yrs</small></b><p>The average wait for a rare disease diagnosis in Europe. Children wait even longer.<small>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/38755315/" target="_blank" rel="noopener">EURORDIS Rare Barometer, Eur J Hum Genet 2024</a></small></p></div>
-      <div class="fact rv"><b><span data-count="1.1">1.1</span><small>M</small></b><p>People under 75 who died in the EU in 2022 of causes that prevention or timely treatment could have avoided.<small>Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Preventable_and_treatable_mortality_statistics" target="_blank" rel="noopener">Eurostat</a></small></p></div>
+      <div class="fact rv"><b><span data-decode>4.7</span><small>yrs</small></b><p>The average wait for a rare disease diagnosis in Europe. Children wait even longer.<small>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/38755315/" target="_blank" rel="noopener">EURORDIS Rare Barometer, Eur J Hum Genet 2024</a></small></p></div>
+      <div class="fact rv"><b><span data-decode>1.1</span><small>M</small></b><p>People under 75 who died in the EU in 2022 of causes that prevention or timely treatment could have avoided.<small>Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Preventable_and_treatable_mortality_statistics" target="_blank" rel="noopener">Eurostat</a></small></p></div>
     </div>
   </div>
 </section>
@@ -557,7 +561,7 @@ footer p{margin-bottom:8px}
         <span class="v-logo"><img src="assets/brand/aireen.svg" alt="Aireen" width="108" height="32"></span>
         <span class="v-field">Retina</span>
         <span class="v-desc">Autonomous AI screening of the retina for diabetic retinopathy and signs of macular degeneration, reimbursed in Czechia.<em>EU MDR Class IIb</em></span>
-        <span class="v-stat"><b>5,000+</b><small>patients whose sight it has helped protect</small></span>
+        <span class="v-stat"><b data-decode>5,000+</b><small>patients whose sight it has helped protect</small></span>
         <span class="v-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a></li>
       <li class="vrow rv" id="v-neurona"><a href="https://www.neurona-lab.com" target="_blank" rel="noopener">
@@ -565,7 +569,7 @@ footer p{margin-bottom:8px}
         <span class="v-logo"><img src="assets/brand/neurona.svg" alt="Neurona" width="128" height="32"></span>
         <span class="v-field">Brain</span>
         <span class="v-desc">Voice, brain imaging and cognitive tests that find Alzheimer's and Parkinson's earlier and follow them over time.<em>Clinically validated</em></span>
-        <span class="v-stat"><b>3 apps</b><small>VOX, PET and ARIA safety monitoring</small></span>
+        <span class="v-stat"><b data-decode>3 apps</b><small>VOX, PET and ARIA safety monitoring</small></span>
         <span class="v-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a></li>
       <li class="vrow rv" id="v-molecula"><a href="https://www.molecula.cz" target="_blank" rel="noopener">
@@ -573,7 +577,7 @@ footer p{margin-bottom:8px}
         <span class="v-logo"><img src="assets/brand/molecula.svg" alt="Molecula" width="140" height="32"></span>
         <span class="v-field">Medication</span>
         <span class="v-desc">A free app for families that points out potential drug interactions and duplicates, so they can be raised with a doctor or pharmacist.<em>Live, free</em></span>
-        <span class="v-stat"><b>30,000+</b><small>people use the app in Czechia</small></span>
+        <span class="v-stat"><b data-decode>30,000+</b><small>people use the app in Czechia</small></span>
         <span class="v-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a></li>
       <li class="vrow rv" id="v-genomex"><a href="https://www.channel-lab.com/en/projects" target="_blank" rel="noopener">
@@ -581,7 +585,7 @@ footer p{margin-bottom:8px}
         <span class="v-logo"><img src="assets/brand/genome.svg" alt="Genome X" width="130" height="32"></span>
         <span class="v-field">Genome</span>
         <span class="v-desc">Whole-genome sequencing paired with AI, for faster rare disease diagnosis and gene therapy that fits the patient.<em>ISO 15189 in progress</em></span>
-        <span class="v-stat"><b>2026</b><small>when the whole-genome lab opens</small></span>
+        <span class="v-stat"><b data-decode>2026</b><small>when the whole-genome lab opens</small></span>
         <span class="v-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></span>
       </a></li>
     </ul>
@@ -592,6 +596,7 @@ footer p{margin-bottom:8px}
 </section>
 
 <section class="sec goals dark-sec" id="goals">
+  <canvas class="dna" id="dnaGoals" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="sec-head">
       <div><span class="label rv">What we're building toward</span><h2 data-split>Our ultimate goals</h2></div>
@@ -599,7 +604,7 @@ footer p{margin-bottom:8px}
     </div>
     <div class="goals-grid">
       <article class="goal">
-        <div class="goal-media"><img src="assets/goals/biobank.png" alt="Hand entering a sample code into a phone app" loading="lazy"><span class="tag">Genome X</span><span class="goal-no" aria-hidden="true">01</span></div>
+        <div class="goal-media"><img src="assets/goals/biobank.png" alt="Hand entering a sample code into a phone app" loading="lazy"><span class="tag">Genome X</span></div>
         <div class="goal-body">
           <h3>DNA biobank</h3>
           <p>Turning variants of uncertain significance into answers. Today about a third of genetic variants in the largest public database still can't be called harmful or harmless.<small>Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10806733" target="_blank" rel="noopener">ClinVar, 2023</a></small></p>
@@ -608,7 +613,7 @@ footer p{margin-bottom:8px}
         </div>
       </article>
       <article class="goal alt">
-        <div class="goal-media"><img src="assets/goals/gene-editing.png" alt="Early human embryo under a microscope" loading="lazy"><span class="tag">Research</span><span class="goal-no" aria-hidden="true">02</span></div>
+        <div class="goal-media"><img src="assets/goals/gene-editing.png" alt="Early human embryo under a microscope" loading="lazy"><span class="tag">Research</span></div>
         <div class="goal-body">
           <h3>AI for gene editing prediction</h3>
           <p>Predicting whether a gene therapy will work for a specific patient, and pinpointing edits that land in the wrong place in their DNA.</p>
@@ -691,7 +696,7 @@ footer p{margin-bottom:8px}
   <div class="wrap contact-grid">
     <div>
       <span class="label rv">Contact</span>
-      <h2 data-split>Let's work together.</h2>
+      <h2 data-split>Help us catch it earlier.</h2>
       <a class="mail rv" href="mailto:hello@channel-lab.com">hello@channel-lab.com</a>
     </div>
     <div class="paths rv">
@@ -744,21 +749,18 @@ D.querySelectorAll('[data-split]').forEach(el=>{
   el.setAttribute('aria-label',txt);
   el.innerHTML=txt.split(' ').map((w,i)=>'<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></span>').join(' ');
 });
-const counters=new Set();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(c=>counters.add({el:c,t0:performance.now()}))}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+/* decode: characters resolve from random DNA bases */
+function prepDecode(el){if(el._dc)return el._dc;const out=[];const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=D.createDocumentFragment();for(const ch of c.textContent){if(/\s/.test(ch))f.appendChild(D.createTextNode(ch));else{const sp=D.createElement('span');sp.className='dc';sp.textContent=ch;f.appendChild(sp);out.push(sp)}}c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el);return el._dc=out}
+function decode(el,dur){const sp=prepDecode(el);if(RM)return;const t0=performance.now(),n=sp.length;
+  sp.forEach((s,i)=>{s._end=t0+(i/n)*dur*.55+Math.random()*dur*.45;s.classList.add('scr');s.dataset.r='ACGT'[Math.random()*4|0]});
+  let lastSwap=0;const tick=t=>{let left=0;const swap=t-lastSwap>55;if(swap)lastSwap=t;sp.forEach(s=>{if(!s.classList.contains('scr'))return;if(t>=s._end)s.classList.remove('scr');else{left++;if(swap)s.dataset.r='ACGT'[Math.random()*4|0]}});if(left)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-decode]').forEach(c=>decode(c,900))}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+D.querySelectorAll('[data-decode]').forEach(prepDecode);
 D.querySelectorAll('.rv,[data-split],.goal').forEach(el=>{
   const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
   if(el.classList.contains('rv'))el.style.transitionDelay=(Math.max(0,sib.indexOf(el))%4)*80+'ms';
   RM?el.classList.add('in'):io.observe(el);
 });
-function tickCounters(now){
-  counters.forEach(c=>{
-    const v=parseFloat(c.el.dataset.count), dec=(c.el.dataset.count.split('.')[1]||'').length;
-    const k=RM?1:clamp((now-c.t0)/1500,0,1), e=1-Math.pow(1-k,4);
-    c.el.textContent=(v*e).toLocaleString(LOC,{minimumFractionDigits:dec,maximumFractionDigits:dec});
-    if(k>=1)counters.delete(c);
-  });
-}
 
 /* life strip: 80 years, the last 18 not in good health */
 const bar=D.getElementById('bar');
@@ -780,14 +782,14 @@ varying vec3 vC;varying float vA;varying float vD;
 const vec3 INK=vec3(.07,.08,.075);
 const vec3 MINT=vec3(.37,.81,.66);
 vec3 helix(out vec3 c){
-  float t=rn.x;float y=(t-.5)*1.95;float a=t*18.85+uT*.32;float R=.44;
+  float t=rn.x;float y=(t-.5)*1.75;float a=t*18.85+uT*.32;float R=.44;
   vec3 p;
   if(rn.y<.6){
     float s=rn.z<.5?0.:2.4;
     p=vec3(cos(a+s)*R,y,sin(a+s)*R)+(rn.wzy-.5)*.045;
     c=mix(vec3(.85,.97,.92),MINT,rn.w);
   }else{
-    float tq=(floor(t*40.)+.5)/40.;float yq=(tq-.5)*1.95;float aq=tq*18.85+uT*.32;
+    float tq=(floor(t*40.)+.5)/40.;float yq=(tq-.5)*1.75;float aq=tq*18.85+uT*.32;
     vec3 A=vec3(cos(aq)*R,yq,sin(aq)*R),B=vec3(cos(aq+2.4)*R,yq,sin(aq+2.4)*R);
     p=mix(A,B,rn.z)+(rn.wyx-.5)*.018;
     float b=mod(floor(tq*40.),4.);
@@ -960,7 +962,7 @@ void main(){
 /* ---------- story controller ---------- */
 const stage=D.getElementById('stage'), cv=D.getElementById('gl'), story=D.getElementById('top'), pin=D.getElementById('pin');
 const chs=[...pin.querySelectorAll('.ch')], steps=[...pin.querySelectorAll('.steps button')], fbImgs=[...stage.querySelectorAll('.fb img')];
-const figNo=D.getElementById('figNo'), figT=D.getElementById('figT'), figN=D.getElementById('figN');
+const figNo=D.getElementById('figNo'), figT=D.getElementById('figT'), figN=D.getElementById('figN'), figS=D.getElementById('figS');
 const SPAN=5.4, LAST=5;
 let engine=null;
 if(!RM&&!/nogl/.test(location.search)){engine=Engine(cv)}
@@ -990,7 +992,7 @@ addEventListener('resize',measure);D.fonts&&D.fonts.ready.then(measure);measure(
 let lastCh=0;
 function layout(mode){
   const w=innerWidth,h=innerHeight,asp=w/h,wide=asp>1.1;
-  if(mode==='contact')return wide?{ox:.06,oy:-.04,sc:.92,fade:.62}:{ox:.15,oy:.05,sc:Math.min(.9,asp*1.5),fade:.32};
+  if(mode==='contact')return wide?{ox:-.52,oy:-.56,sc:.44,fade:.75}:{ox:.15,oy:.05,sc:Math.min(.9,asp*1.5),fade:.32};
   if(wide)return{ox:.3,oy:-.03,sc:.82,fade:1};
   const top=86,bot=Math.max(top+120,(chTops[lastCh]||h*.5)-14),cy=(top+bot)/2;
   const sc=Math.min((bot-top)/h/.92,.9*asp/.92,.8);
@@ -1000,7 +1002,7 @@ let active=0, lastBg='', P=0;
 function setActive(k){
   if(k===active)return;active=k;if(k>=0)lastCh=k;
   chs.forEach((c,i)=>c.classList.toggle('on',i===k));
-  if(k>=0){steps.forEach((b,i)=>b.setAttribute('aria-current',i===k));figNo.textContent=figNo.dataset.w+' 0'+(k+1);figT.textContent=chs[k].dataset.fig;fbImgs.forEach((im,i)=>im.classList.toggle('on',i===k))}
+  if(k>=0){steps.forEach((b,i)=>b.setAttribute('aria-current',i===k));figNo.textContent=figNo.dataset.w+' '+(k+1);figT.textContent=chs[k].dataset.fig;figS.textContent=chs[k].dataset.src;fbImgs.forEach((im,i)=>im.classList.toggle('on',i===k))}
 }
 function storyFrame(now){
   P=storyP();
@@ -1049,11 +1051,44 @@ function qFrame(){
   if(n!==qLit){qLit=n;qws.forEach((w,i)=>w.classList.toggle('on',i<n))}
 }
 
-/* ---------- magnetic buttons (fine pointers only) ---------- */
-if(FINE&&!RM)D.querySelectorAll('.ch .btn,.contact .mail,.goal .btn').forEach(b=>{
-  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'});
-  b.addEventListener('pointerleave',()=>{b.style.transform=''});
-});
+/* ---------- DNA pattern: falling bases, words surface, letters light up around the cursor ---------- */
+const ptr={x:-9999,y:-9999};addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
+let scrollingUntil=0;addEventListener('scroll',()=>{scrollingUntil=performance.now()+140},{passive:true});
+function DNAField(cv,o){
+  o=Object.assign({cell:22,words:[],zone:[.6,.95],spot:150,fps:24},o);if(LITE){o.fps=14;o.cell=Math.max(o.cell,25)}
+  const ctx=cv.getContext('2d');let W=0,Hh=0,cols=0,rows=0,grid=[],drops=[],word=null,last=0,k=1;
+  const B=[.1,.6],INK='220,235,228',SPOT='94,207,168';
+  function size(){const d=Math.min(devicePixelRatio||1,LITE?1.5:2),r=cv.getBoundingClientRect();if(Math.abs(r.width-W)<2&&Math.abs(r.height-Hh)<140&&W)return;W=r.width;Hh=r.height;if(!W||!Hh)return;cv.width=W*d;cv.height=Hh*d;ctx.setTransform(d,0,0,d,0,0);
+    cols=Math.ceil(W/o.cell);rows=Math.ceil(Hh/o.cell);grid=Array.from({length:cols*rows},()=>'ACGT'[Math.random()*4|0]);drops=Array.from({length:cols},()=>({y:Math.random()*-rows,v:.06+Math.random()*.16}));word=null}
+  function newWord(){if(!o.words.length)return null;const w=o.words[Math.random()*o.words.length|0];const c0=Math.floor(cols*o.zone[0]),c1=Math.max(c0+1,Math.floor(cols*o.zone[1])-w.length);return{w,c:c0+(Math.random()*(c1-c0)|0),r:2+(Math.random()*Math.max(1,rows-4)|0),life:0}}
+  function paint(){
+    const r=cv.getBoundingClientRect(),px=ptr.x-r.left,py=ptr.y-r.top;
+    ctx.clearRect(0,0,W,Hh);if(k<.02)return;
+    ctx.font='500 '+Math.round(o.cell*.55)+'px "Inter",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    if(!word||word.life>130)word=newWord();if(word)word.life++;
+    for(let c=0;c<cols;c++){const dr=drops[c];if(!RM)dr.y+=dr.v;if(dr.y>rows+14){dr.y=Math.random()*-24;dr.v=.06+Math.random()*.16}
+      if(Math.random()<.02)grid[(Math.random()*rows|0)*cols+c]='ACGT'[Math.random()*4|0];
+      const x=c*o.cell+o.cell/2,dx=x-px;
+      for(let rr=0;rr<rows;rr++){const y=rr*o.cell+o.cell/2,dist=dr.y-rr;let a=B[0];if(dist>=0&&dist<12)a=B[0]+B[1]*Math.pow(1-dist/12,2);a*=k;
+        let col=INK,ch=grid[rr*cols+c];
+        const dd=Math.abs(dx)<o.spot&&Math.abs(y-py)<o.spot?Math.hypot(dx,y-py):1e9;
+        if(dd<o.spot){const s=Math.pow(1-dd/o.spot,2);a=Math.max(a,(.2+.8*s)*k);col=SPOT;if(Math.random()<.06*s){ch='ACGT'[Math.random()*4|0];grid[rr*cols+c]=ch}}
+        if(word&&rr===word.r&&c>=word.c&&c<word.c+word.w.length){const q=Math.min(1,word.life/20)*Math.min(1,(130-word.life)/20);ch=word.w[c-word.c];col=SPOT;a=Math.max(a,(.15+.85*q)*Math.max(k,.5))}
+        if(a<.01)continue;ctx.fillStyle='rgba('+col+','+a.toFixed(3)+')';ctx.fillText(ch,x,y)}}
+  }
+  addEventListener('resize',size);D.fonts&&D.fonts.ready.then(()=>{W=0;size()});size();
+  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(t-last<1000/o.fps)return;if(LITE&&performance.now()<scrollingUntil)return;last=t;size();if(W)paint()},clear(){if(W)ctx.clearRect(0,0,W,Hh)}};
+}
+/* in the hero the pattern lives only inside the body (dark chapters) and behind the contact */
+const stageField=DNAField(D.getElementById('dnaStage'),{words:['AIREEN','NEURONA','MOLECULA','GENOME','EARLY'],zone:[.56,.96]});
+const goalsCv=D.getElementById('dnaGoals'),goalsField=DNAField(goalsCv,{cell:20,words:['BIOBANK','VUS','CRISPR','GENOME','FUTURE'],zone:[.06,.94],spot:120});
+let goalsVis=false;new IntersectionObserver(([e])=>{goalsVis=e.isIntersecting},{rootMargin:'10% 0px'}).observe(goalsCv);
+let stageDnaOn=false;
+function dnaFrame(t,dk){
+  const on=(storyVis||contactVis)&&dk>.15;
+  if(on){stageField.tick(t,(storyVis?(LITE?.45:.6):.32)*ss(.15,.9,dk));stageDnaOn=true}else if(stageDnaOn){stageField.clear();stageDnaOn=false}
+  if(goalsVis)goalsField.tick(t,.85);
+}
 
 /* ---------- one loop ---------- */
 const docEl=D.documentElement;let lastSp='';
@@ -1062,17 +1097,17 @@ function loop(now){
   const sp=(scrollY/(docEl.scrollHeight-innerHeight)*100).toFixed(1)+'%';if(sp!==lastSp){lastSp=sp;nav.style.setProperty('--sp',sp)}
   if(storyVis)storyFrame(now);
   const mode=contactVis&&!storyVis?'contact':'story';
-  const L=layout(mode);Object.assign(tgt,L);
+  const L=layout(mode);Object.assign(tgt,L);if(stage._m!==mode){stage._m=mode;stage.classList.toggle('cmode',mode==='contact')}
   if(mode==='contact'){tgt.P=4;tgt.dark=1}else{tgt.P=P;tgt.dark=ss(.3,.82,P)*(1-ss(4.25,4.85,P))}
   if(FINE){tgt.rx=mouse.nx*.32+(mode==='contact'?0:0);tgt.ry=mouse.ny*.16;tgt.mx=mouse.x;tgt.my=mouse.y}
   else{const t=now/1000;tgt.rx=Math.sin(t*.25)*.26;tgt.ry=Math.sin(t*.17)*.06;tgt.mx=9;tgt.my=9}
   const dk=engine?(mode==='contact'?1:engine.dark):tgt.dark;
   if(storyVis||contactVis){
-    const dq=Math.round(dk*100)/100,bg=bgFor(dq);if(bg!==lastBg){lastBg=bg;stage.style.background=bg;stage.style.setProperty('--dk',dq);stage.style.setProperty('--gx',(innerWidth/innerHeight>1.1?66:50)+'%')}
+    const dq=Math.round(dk*100)/100,bg=bgFor(dq);if(bg!==lastBg){lastBg=bg;stage.style.background=bg;}
     const dkOn=dk>.5;if(pin._dk!==dkOn){pin._dk=dkOn;pin.classList.toggle('dark',dkOn)}
     if(engine&&!stage.classList.contains('off'))engine.frame(now,tgt);
   }
-  vFrame();qFrame();if(counters.size)tickCounters(now);
+  vFrame();qFrame();dnaFrame(now,dk);
 }
 requestAnimationFrame(loop);
 })();
