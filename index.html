@@ -241,69 +241,37 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .hx-head h2{font-size:clamp(32px,3.4vw,52px);line-height:1.05;max-width:17ch}
 .hx-head p{max-width:26em;color:var(--grey);font-size:17px}
 .hx-count{font-size:15px;color:var(--grey-2);white-space:nowrap}.hx-count b{color:var(--ink);font-weight:500}
-.hx-track{position:relative;z-index:1;display:flex;gap:clamp(14px,1.6vw,24px);padding:0 var(--pad);padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));will-change:transform}
-.hx{--cw:clamp(280px,26vw,400px)}
-.hx-card{flex:0 0 var(--cw);display:flex;flex-direction:column;transition:opacity .2s}
-.hx-media{position:relative;aspect-ratio:1/1.08;border-radius:22px;overflow:hidden;background:#E7E9E6;isolation:isolate}
-.hx-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hx-cap{padding:18px 2px 0}
-.hx-cap .t{display:flex;align-items:center;gap:10px}
-.hx-cap .t img{width:26px;height:26px;flex:none}
-.hx-cap h3{font-size:22px;letter-spacing:-.02em}
-.hx-cap .lay{margin-left:auto;font-size:14px;color:var(--grey-2)}
-.hx-cap p{color:var(--grey);font-size:15px;line-height:1.45;margin-top:8px}
-.hx-cap .st{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--ink-2)}
-.hx-cap .st i{width:7px;height:7px;border-radius:50%;background:var(--mint)}.hx-cap .st.dev i{background:#E7B24A}
-.hx-cap .st a{margin-left:auto;font-weight:500;color:var(--ink)}.hx-cap .st a:hover{color:var(--mint-ink)}
-.tagx{position:absolute;z-index:3;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(11,13,12,.78);color:#fff;white-space:nowrap}
-/* animations are passive: they start when the card enters the scene (.on), never driven by scroll */
-.hx-card:not(.on) *{animation-play-state:paused!important}
-/* shared visual language for every venture and goal: dark field + DNA letters + one lens (the hero orb) + one mint signal */
-.vis{background:radial-gradient(ellipse 70% 60% at 50% 44%,rgba(94,207,168,.13),rgba(94,207,168,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23DCEBE4' fill-opacity='.07' font-family='monospace' font-size='10'%3E%3Ctext x='4' y='14'%3EA%3C/text%3E%3Ctext x='28' y='14'%3EC%3C/text%3E%3Ctext x='52' y='14'%3EG%3C/text%3E%3Ctext x='76' y='14'%3ET%3C/text%3E%3Ctext x='4' y='38'%3ET%3C/text%3E%3Ctext x='28' y='38'%3EG%3C/text%3E%3Ctext x='52' y='38'%3EA%3C/text%3E%3Ctext x='76' y='38'%3EC%3C/text%3E%3Ctext x='4' y='62'%3EG%3C/text%3E%3Ctext x='28' y='62'%3EA%3C/text%3E%3Ctext x='52' y='62'%3ET%3C/text%3E%3Ctext x='76' y='62'%3EA%3C/text%3E%3Ctext x='4' y='86'%3EC%3C/text%3E%3Ctext x='28' y='86'%3ET%3C/text%3E%3Ctext x='52' y='86'%3EC%3C/text%3E%3Ctext x='76' y='86'%3EG%3C/text%3E%3C/g%3E%3C/svg%3E") center/96px 96px,#0B0D0C!important;color:#fff}
-.vis-orb{position:absolute;left:50%;top:46%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#000;
-  box-shadow:0 0 0 1.5px rgba(94,207,168,.85),0 0 0 8px rgba(94,207,168,.06),0 0 70px 6px rgba(94,207,168,.16)}
-.vis-orb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.06)}
-.vis-orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.2),rgba(255,255,255,0) 30%),radial-gradient(circle,rgba(11,13,12,0) 58%,rgba(11,13,12,.6) 100%)}
-.vis-chip{position:absolute;z-index:3;left:16px;top:16px;display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 11px 6px 7px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#DDE3DF}
-.vis-chip b{font-weight:600;color:#0B0D0C;background:var(--mint);border-radius:999px;padding:1px 7px;font-size:11px}
-.vis-note{position:absolute;z-index:3;font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(11,13,12,.82);color:#BFF5E0;box-shadow:inset 0 0 0 1px rgba(94,207,168,.5);white-space:nowrap}
-/* Aireen: scan sweep across the retina, then disc and macula are marked */
-.v-aireen .sweep{position:absolute;left:0;right:0;top:-35%;height:35%;z-index:2;background:linear-gradient(180deg,rgba(94,207,168,0),rgba(94,207,168,.28) 85%,rgba(154,240,207,.95));mix-blend-mode:screen;animation:sweep 4.4s var(--ease) infinite}
-@keyframes sweep{0%{top:-35%}55%,100%{top:105%}}
-.v-aireen .mk{position:absolute;z-index:2;border-radius:50%;box-shadow:0 0 0 1.5px #9AF0CF,0 0 0 5px rgba(94,207,168,.18);opacity:0;transform:scale(.6);animation:mark 4.4s var(--ease) infinite}
-.v-aireen .m1{left:7%;top:35%;width:24%;aspect-ratio:1;animation-delay:.9s}.v-aireen .m2{left:39%;top:40%;width:20%;aspect-ratio:1;animation-delay:1.5s}
-.v-aireen .vis-note{opacity:0;animation:fadeN 4.4s var(--ease) infinite}
-.v-aireen .k1{left:14%;top:36%;animation-delay:1.1s}.v-aireen .k2{left:52%;top:66%;animation-delay:1.7s}
-@keyframes mark{0%,15%{opacity:0;transform:scale(.6)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes fadeN{0%,20%{opacity:0;transform:translateY(6px)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
-/* Neurona: the brain breathes, a voice waveform runs around the lens */
-.v-neurona .vis-orb>img{transform:scale(1.18);animation:breath 5s ease-in-out infinite}
-@keyframes breath{50%{transform:scale(1.26);filter:saturate(.78) contrast(1.06) brightness(1.2)}}
-.halo{position:absolute;left:50%;top:46%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
-.halo i{position:absolute;left:calc(50% - 1px);top:0;width:2px;height:50%;transform-origin:50% 100%;transform:rotate(var(--a))}
-.halo i b{position:absolute;left:0;right:0;top:-24%;height:20%;border-radius:2px;background:linear-gradient(#9AF0CF,rgba(94,207,168,.2));transform-origin:50% 100%;animation:vox 1.4s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes vox{0%,100%{transform:scaleY(.15)}50%{transform:scaleY(1)}}
-.v-neurona .vis-note{left:50%;bottom:6%;transform:translateX(-50%)}
-/* Molecula: the medicine cabinet in the lens, the real app checks it */
-.v-molecula .vis-orb>img{object-position:50% 45%}
-.mini-phone{position:absolute;z-index:3;right:7%;bottom:7%;width:30%;aspect-ratio:804/1748;border-radius:18px;background:#0B0D0C;padding:2.6%;box-shadow:0 0 0 1.5px rgba(94,207,168,.6),0 20px 40px -12px rgba(0,0,0,.7);animation:rise 4.5s var(--ease) infinite}
-@keyframes rise{0%{transform:translateY(14px)}15%,100%{transform:none}}
-.mini-phone .scr{position:relative;width:100%;height:100%;border-radius:13px;overflow:hidden;background:#fff}
-.mini-phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:screens 7.5s infinite}
-.mini-phone .scr img:nth-child(2){animation-delay:2.5s}.mini-phone .scr img:nth-child(3){animation-delay:5s}
-@keyframes screens{0%{opacity:0;transform:translateY(8%)}6%,33%{opacity:1;transform:none}40%,100%{opacity:0;transform:translateY(-4%)}}
-/* Genome X: live cells, one nucleus is read, the sequence runs below */
-.v-genome .vis-orb>img{animation:kenburns 9s ease-in-out infinite alternate;transform-origin:58% 42%}
-@keyframes kenburns{to{transform:scale(1.18)}}
-.v-genome .pulse{position:absolute;z-index:2;left:45%;top:28%;width:22%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1.5px #9AF0CF;animation:pulse2 2.4s ease-out infinite}
-@keyframes pulse2{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.45);opacity:0}}
-.seq{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:11px 16px;font:500 12px/1 var(--font);letter-spacing:.38em;color:#9AF0CF;white-space:nowrap;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.seq span{display:inline-block;animation:ticker 14s linear infinite}
-@keyframes ticker{to{transform:translateX(-50%)}}
+.hx-track{position:relative;z-index:5;display:flex;gap:clamp(14px,1.6vw,24px);padding:0 var(--pad);padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));will-change:transform}
+.hx{--cw:clamp(300px,27vw,420px);--ch:clamp(420px,56vh,540px)}
+/* cards = the live venture panels in their open state; they "open" by themselves when they enter the scene */
+.hx-card{flex:0 0 var(--cw);height:var(--ch);transition:opacity .2s}
+.vc{position:relative;display:block;border-radius:22px;overflow:hidden;color:#fff;background:#0B0D0C;outline:none;isolation:isolate}
+.vc:focus-visible{box-shadow:0 0 0 3px var(--mint)}
+.vc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);filter:grayscale(.85) brightness(.8);transition:transform 1.6s var(--ease),filter 1s}
+.vc.on>img{transform:scale(1.02);filter:none}
+.vc:hover>img{transform:scale(1.05)}
+.vc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,10,9,.35) 0%,rgba(8,10,9,0) 30%,rgba(8,10,9,.15) 48%,rgba(8,10,9,.9) 100%)}
+.vc canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity 1s .2s;mix-blend-mode:screen}
+.vc.on canvas{opacity:1}
+.vc .vx-go{opacity:0;transform:scale(.8) rotate(-45deg)}
+.vc.on .vx-go{opacity:1;transform:none;transition-delay:.3s}
+.vc:hover .vx-go{background:var(--mint)}
+.vc .vx-body h3{line-height:0}
+.vc .vx-logo{height:clamp(30px,2.5vw,38px)}
+.vc .vx-body .layer{position:relative;inset:auto;will-change:auto}
+.vc .vx-body>*{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .8s var(--ease)}
+.vc.on .vx-body>*{opacity:1;transform:none}
+.vc.on .vx-body>:nth-child(2){transition-delay:.1s}.vc.on .vx-body>:nth-child(3){transition-delay:.2s}.vc.on .vx-body>:nth-child(4){transition-delay:.3s}
+.vc .vx-body p{font-size:15px;line-height:1.42;color:rgba(255,255,255,.86);margin-top:12px}
+.vc .vx-meta{opacity:1;gap:18px;margin-top:16px;padding-top:14px}
+.vc .vx-meta b{font-size:clamp(26px,2.2vw,34px)}
+.vc .vx-meta small{font-size:13px}
+.vc .vx-meta .st{font-size:13px}
+/* fifth card: same card, dark, the DNA stage shows through it and later fills the screen */
+.vc-vision{background:transparent}
+.vc-vision .vx-logo{height:clamp(20px,1.6vw,24px)}
+.vc-vision::before{background:linear-gradient(180deg,rgba(11,13,12,0) 50%,rgba(11,13,12,.85) 100%)}
 /* fifth card: the vision, rendered by the stage that later fills the screen */
-.hx-vision .hx-media{background:#0B0D0C}
 .hx-stage{position:absolute;inset:0;z-index:4;background:#0B0D0C;pointer-events:none;clip-path:inset(50% 50% 50% 50% round 22px);will-change:clip-path}
 .hx-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .life{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;
@@ -316,9 +284,20 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
   .hx-head{flex-direction:column;align-items:flex-start;gap:10px}
   .hx-head p,.hx-count{display:none}
   .hx-head h2{font-size:clamp(28px,7vw,40px)}
-  .hx-cap p{font-size:14px}
+  .hx{--ch:min(64svh,520px)}
+  .vc .vx-body{left:20px;right:20px;bottom:18px}
+  .vc .vx-body p{font-size:14px}
+  .vc .vx-meta{flex-wrap:wrap;gap:10px}
+  .vc .vx-meta .st{margin-left:0}
 }
-@media (max-height:760px) and (min-width:1025px){.hx{--cw:clamp(260px,22vw,340px)}.hx-head h2{font-size:clamp(28px,2.8vw,40px)}}
+@media (max-height:760px) and (min-width:1025px){.hx{--cw:clamp(270px,24vw,360px);--ch:clamp(400px,58vh,460px)}.vc .vx-body p{display:none}.hx-head h2{font-size:clamp(28px,2.8vw,40px)}}
+/* goal visuals: dark field + DNA letters + one lens (the hero orb): dark field + DNA letters + one lens (the hero orb) + one mint signal */
+.vis{background:radial-gradient(ellipse 70% 60% at 50% 44%,rgba(94,207,168,.13),rgba(94,207,168,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23DCEBE4' fill-opacity='.07' font-family='monospace' font-size='10'%3E%3Ctext x='4' y='14'%3EA%3C/text%3E%3Ctext x='28' y='14'%3EC%3C/text%3E%3Ctext x='52' y='14'%3EG%3C/text%3E%3Ctext x='76' y='14'%3ET%3C/text%3E%3Ctext x='4' y='38'%3ET%3C/text%3E%3Ctext x='28' y='38'%3EG%3C/text%3E%3Ctext x='52' y='38'%3EA%3C/text%3E%3Ctext x='76' y='38'%3EC%3C/text%3E%3Ctext x='4' y='62'%3EG%3C/text%3E%3Ctext x='28' y='62'%3EA%3C/text%3E%3Ctext x='52' y='62'%3ET%3C/text%3E%3Ctext x='76' y='62'%3EA%3C/text%3E%3Ctext x='4' y='86'%3EC%3C/text%3E%3Ctext x='28' y='86'%3ET%3C/text%3E%3Ctext x='52' y='86'%3EC%3C/text%3E%3Ctext x='76' y='86'%3EG%3C/text%3E%3C/g%3E%3C/svg%3E") center/96px 96px,#0B0D0C!important;color:#fff}
+.vis-orb{position:absolute;left:50%;top:46%;width:66%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1.5px rgba(94,207,168,.85),0 0 0 8px rgba(94,207,168,.06),0 0 70px 6px rgba(94,207,168,.16)}
+.vis-orb>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.06)}
+.vis-orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.2),rgba(255,255,255,0) 30%),radial-gradient(circle,rgba(11,13,12,0) 58%,rgba(11,13,12,.6) 100%)}
 /* goals after the transition: heading scrolls over the same DNA rain, two boxes in the venture language load one after another */
 .goals{padding-top:clamp(40px,8vh,90px)}
 .goals .dna{height:100%!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.35) 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.35) 100%)!important}
@@ -754,34 +733,43 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
       <span class="hx-count"><b>01</b> / 04</span>
     </div>
     <div class="hx-track">
-      <article class="hx-card" id="v-aireen">
-        <div class="hx-media vis v-aireen"><span class="vis-chip"><b>01</b>Fundus photo</span><div class="vis-orb"><img src="assets/img/layer-retina.jpg" alt="Photo of a healthy retina" loading="lazy"><span class="sweep"></span><span class="mk m1"></span><span class="mk m2"></span><span class="vis-note k1">Optic disc</span><span class="vis-note k2">Macula</span></div></div>
-        <div class="hx-cap"><div class="t"><img src="assets/brand/aireen-symbol.svg" alt=""><h3>Aireen</h3><span class="lay">Retina</span></div>
-          <p>Autonomous AI screening of the retina for diabetic retinopathy and signs of macular degeneration.</p>
-          <span class="st"><i></i>EU MDR Class IIb<a href="https://www.aireen.com" target="_blank" rel="noopener">Visit ↗</a></span></div>
-      </article>
-      <article class="hx-card" id="v-neurona">
-        <div class="hx-media vis v-neurona"><span class="vis-chip"><b>02</b>Brain and voice</span><div class="vis-orb"><img src="assets/img/layer-brain.jpg" alt="Illustration of a human brain" loading="lazy"></div><div class="halo" aria-hidden="true"><i style="--a:0.0deg"><b style="--d:-0.00s"></b></i><i style="--a:6.4deg"><b style="--d:-0.14s"></b></i><i style="--a:12.9deg"><b style="--d:-0.27s"></b></i><i style="--a:19.3deg"><b style="--d:-0.41s"></b></i><i style="--a:25.7deg"><b style="--d:-0.55s"></b></i><i style="--a:32.1deg"><b style="--d:-0.69s"></b></i><i style="--a:38.6deg"><b style="--d:-0.82s"></b></i><i style="--a:45.0deg"><b style="--d:-0.96s"></b></i><i style="--a:51.4deg"><b style="--d:-1.10s"></b></i><i style="--a:57.9deg"><b style="--d:-1.23s"></b></i><i style="--a:64.3deg"><b style="--d:-1.37s"></b></i><i style="--a:70.7deg"><b style="--d:-0.11s"></b></i><i style="--a:77.1deg"><b style="--d:-0.24s"></b></i><i style="--a:83.6deg"><b style="--d:-0.38s"></b></i><i style="--a:90.0deg"><b style="--d:-0.52s"></b></i><i style="--a:96.4deg"><b style="--d:-0.66s"></b></i><i style="--a:102.9deg"><b style="--d:-0.79s"></b></i><i style="--a:109.3deg"><b style="--d:-0.93s"></b></i><i style="--a:115.7deg"><b style="--d:-1.07s"></b></i><i style="--a:122.1deg"><b style="--d:-1.20s"></b></i><i style="--a:128.6deg"><b style="--d:-1.34s"></b></i><i style="--a:135.0deg"><b style="--d:-0.08s"></b></i><i style="--a:141.4deg"><b style="--d:-0.21s"></b></i><i style="--a:147.9deg"><b style="--d:-0.35s"></b></i><i style="--a:154.3deg"><b style="--d:-0.49s"></b></i><i style="--a:160.7deg"><b style="--d:-0.63s"></b></i><i style="--a:167.1deg"><b style="--d:-0.76s"></b></i><i style="--a:173.6deg"><b style="--d:-0.90s"></b></i><i style="--a:180.0deg"><b style="--d:-1.04s"></b></i><i style="--a:186.4deg"><b style="--d:-1.17s"></b></i><i style="--a:192.9deg"><b style="--d:-1.31s"></b></i><i style="--a:199.3deg"><b style="--d:-0.05s"></b></i><i style="--a:205.7deg"><b style="--d:-0.18s"></b></i><i style="--a:212.1deg"><b style="--d:-0.32s"></b></i><i style="--a:218.6deg"><b style="--d:-0.46s"></b></i><i style="--a:225.0deg"><b style="--d:-0.60s"></b></i><i style="--a:231.4deg"><b style="--d:-0.73s"></b></i><i style="--a:237.9deg"><b style="--d:-0.87s"></b></i><i style="--a:244.3deg"><b style="--d:-1.01s"></b></i><i style="--a:250.7deg"><b style="--d:-1.14s"></b></i><i style="--a:257.1deg"><b style="--d:-1.28s"></b></i><i style="--a:263.6deg"><b style="--d:-0.02s"></b></i><i style="--a:270.0deg"><b style="--d:-0.15s"></b></i><i style="--a:276.4deg"><b style="--d:-0.29s"></b></i><i style="--a:282.9deg"><b style="--d:-0.43s"></b></i><i style="--a:289.3deg"><b style="--d:-0.57s"></b></i><i style="--a:295.7deg"><b style="--d:-0.70s"></b></i><i style="--a:302.1deg"><b style="--d:-0.84s"></b></i><i style="--a:308.6deg"><b style="--d:-0.98s"></b></i><i style="--a:315.0deg"><b style="--d:-1.11s"></b></i><i style="--a:321.4deg"><b style="--d:-1.25s"></b></i><i style="--a:327.9deg"><b style="--d:-1.39s"></b></i><i style="--a:334.3deg"><b style="--d:-0.12s"></b></i><i style="--a:340.7deg"><b style="--d:-0.26s"></b></i><i style="--a:347.1deg"><b style="--d:-0.40s"></b></i><i style="--a:353.6deg"><b style="--d:-0.54s"></b></i></div><span class="vis-note">Voice biomarker</span></div>
-        <div class="hx-cap"><div class="t"><img src="assets/brand/neurona-symbol.svg" alt=""><h3>Neurona</h3><span class="lay">Brain</span></div>
-          <p>Voice, brain imaging and cognitive tests that find Alzheimer's and Parkinson's earlier.</p>
-          <span class="st"><i></i>Clinically validated<a href="https://www.neurona-lab.com" target="_blank" rel="noopener">Visit ↗</a></span></div>
-      </article>
-      <article class="hx-card" id="v-molecula">
-        <div class="hx-media vis v-molecula"><span class="vis-chip"><b>03</b>Medication app</span><div class="vis-orb"><img src="assets/img/layer-pills.jpg" alt="Pills and capsules in an open hand" loading="lazy"></div><div class="mini-phone"><div class="scr"><img src="assets/ventures/molecula-home.webp" alt="Molecula app, home screen" loading="lazy"><img src="assets/ventures/molecula-detail.webp" alt="" loading="lazy"><img src="assets/ventures/molecula-rodina.webp" alt="" loading="lazy"></div></div></div>
-        <div class="hx-cap"><div class="t"><img src="assets/brand/molecula-symbol.svg" alt=""><h3>Molecula</h3><span class="lay">Medication</span></div>
-          <p>A free app that points out potential drug interactions and duplicates for the whole family.</p>
-          <span class="st"><i></i>Live, free<a href="https://www.molecula.cz" target="_blank" rel="noopener">Visit ↗</a></span></div>
-      </article>
-      <article class="hx-card" id="v-genomex">
-        <div class="hx-media vis v-genome"><span class="vis-chip"><b>04</b>Live-cell imaging</span><div class="vis-orb"><img src="assets/ventures/genomex-cells.jpg" alt="Cell nuclei under a fluorescence microscope" loading="lazy"><span class="pulse"></span></div><span class="seq"><span>ACGTTGCATTCGGAACTGCATGCCTAGGATCCAGTTACGTTGCATTCGGAACTGCATGCCTAGGATCCAGTT</span></span></div>
-        <div class="hx-cap"><div class="t"><img src="assets/brand/genome-symbol.svg" alt=""><h3>Genome X</h3><span class="lay">Genome</span></div>
-          <p>Whole-genome sequencing with AI, for rare disease diagnosis and gene therapy that fits the patient.</p>
-          <span class="st dev"><i></i>Lab opening in 2026<a href="https://www.channel-lab.com/en/projects" target="_blank" rel="noopener">Visit ↗</a></span></div>
-      </article>
-      <article class="hx-card hx-vision">
-        <div class="hx-media vis" aria-hidden="true"></div>
-        <div class="hx-cap"><div class="t"><img src="assets/brand/favicon.svg" alt=""><h3>Channel Lab vision</h3></div>
-          <p>One patient, four layers, one platform. Keep scrolling.</p></div>
+      <a class="hx-card vc" id="v-aireen" href="https://www.aireen.com" target="_blank" rel="noopener" aria-label="Aireen, Retina">
+        <img src="assets/img/aireen.jpg" alt="Patient during an eye examination"><canvas aria-hidden="true"></canvas>
+        <div class="vx-top"><span class="idx">01</span></div>
+        <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/aireen-white.svg" alt="Aireen"></h3><span class="layer">Retina</span>
+          <p>Autonomous AI screening of the retina for diabetic retinopathy and signs of macular degeneration, reimbursed in Czechia.</p><div class="vx-meta"><div><b data-vxnum>5,000+</b><small>patients whose sight it has helped protect</small></div><span class="st"><i></i>EU MDR Class IIb</span></div>
+        </div>
+      </a>
+      <a class="hx-card vc" id="v-neurona" href="https://www.neurona-lab.com" target="_blank" rel="noopener" aria-label="Neurona, Brain">
+        <img src="assets/img/neurona.jpg" alt="Doctor showing a brain scan to a patient on a tablet"><canvas aria-hidden="true"></canvas>
+        <div class="vx-top"><span class="idx">02</span></div>
+        <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/neurona-white.svg" alt="Neurona"></h3><span class="layer">Brain</span>
+          <p>Voice, brain imaging and cognitive tests that find Alzheimer's and Parkinson's earlier and follow them over time.</p><div class="vx-meta"><div><b data-vxnum>3 apps</b><small>VOX, PET and ARIA safety monitoring</small></div><span class="st"><i></i>Clinically validated</span></div>
+        </div>
+      </a>
+      <a class="hx-card vc" id="v-molecula" href="https://www.molecula.cz" target="_blank" rel="noopener" aria-label="Molecula, Medication">
+        <img src="assets/img/molecula.jpg" alt="Hand taking a pill from a weekly pill organizer"><canvas aria-hidden="true"></canvas>
+        <div class="vx-top"><span class="idx">03</span></div>
+        <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/molecula-white.svg" alt="Molecula"></h3><span class="layer">Medication</span>
+          <p>A free app for families that points out potential drug interactions and duplicates, so they can be raised with a doctor or pharmacist.</p><div class="vx-meta"><div><b data-vxnum>30,000+</b><small>people use the app in Czechia</small></div><span class="st"><i></i>Live, free</span></div>
+        </div>
+      </a>
+      <a class="hx-card vc" id="v-genomex" href="https://www.channel-lab.com/en/projects" target="_blank" rel="noopener" aria-label="Genome X, Genome">
+        <img src="assets/img/genomex.jpg" alt="Scientist holding test tubes in a laboratory"><canvas aria-hidden="true"></canvas>
+        <div class="vx-top"><span class="idx">04</span></div>
+        <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/genome-white.svg" alt="Genome X"></h3><span class="layer">Genome</span>
+          <p>Whole-genome sequencing paired with AI, for faster rare disease diagnosis and gene therapy that fits the patient.</p><div class="vx-meta"><div><b data-vxnum>2026</b><small>when the whole-genome lab opens</small></div><span class="st dev"><i></i>ISO 15189 in progress</span></div>
+        </div>
+      </a>
+      <article class="hx-card vc vc-vision" id="v-vision">
+        <div class="vx-top"><span class="idx">05</span></div>
+        <div class="vx-body"><h3><img class="vx-logo" src="assets/brand/channel-lab-white.svg" alt="Channel Lab"></h3><span class="layer">Vision</span>
+          <p>One patient, four layers of early signals, one platform that connects them.</p><div class="vx-meta"><div><b data-vxnum>4 → 1</b><small>layers of one patient's health</small></div><span class="st"><i></i>Keep scrolling</span></div>
+        </div>
       </article>
     </div>
     <div class="hx-stage" aria-hidden="true"><canvas id="dnaStage"></canvas><div class="life"><b>Life<i>.</i></b></div><p class="hx-vcap">One patient. Four layers of early signals. One platform.</p></div>
@@ -1092,15 +1080,16 @@ document.querySelectorAll('a[href="#"]').forEach(a=>{a.addEventListener('click',
 
 
 /* VENTURES v2: pinned horizontal track, passive card animations, vision card grows into the next section */
-const hx=document.getElementById('ventures'),hxTrack=hx.querySelector('.hx-track'),hxStage=hx.querySelector('.hx-stage'),hxPh=hx.querySelector('.hx-vision .hx-media'),
+const hx=document.getElementById('ventures'),hxTrack=hx.querySelector('.hx-track'),hxStage=hx.querySelector('.hx-stage'),hxPh=hx.querySelector('.vc-vision'),
   hxHead=hx.querySelector('.hx-head'),hxBg=hx.querySelector('.hx-bg'),hxLife=hxStage.querySelector('.life'),hxCap=hxStage.querySelector('.hx-vcap'),
   hxCount=hx.querySelector('.hx-count b'),hxCards=[...hx.querySelectorAll('.hx-card')];
 const HA=.6,HB=.82; // 0..HA horizontal travel, HA..HB the vision card fills the screen, HB..1 the ring fades and the next section arrives
-let hxMax=0;
-function hxSize(){hxTrack.style.transform='none';const r=hxPh.getBoundingClientRect();hxMax=Math.max(0,r.left-(innerWidth-r.width)/2);hxUpdate()}
-const cardIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.intersectionRatio>.35)),{threshold:[0,.35,.6]});
+let hxMax=0,hxP=-1;
+function hxSize(){hxTrack.style.transform='none';const r=hxPh.getBoundingClientRect();hxMax=Math.max(0,r.left-(innerWidth-r.width)/2);hxP=-1;hxUpdate()}
+const cardIO=new IntersectionObserver(es=>es.forEach(e=>{const on=e.intersectionRatio>.5,el=e.target;if(on&&!el.classList.contains('on')){const b=el.querySelector('[data-vxnum]');if(b)setTimeout(()=>decode(b,700),350)}el.classList.toggle('on',on)}),{threshold:[0,.5,.8]});
+hx.querySelectorAll('.vc [data-vxnum]').forEach(prepDecode);
+hx.querySelectorAll('a.vc').forEach(c=>DNAField(c.querySelector('canvas'),{theme:'dark',cell:18,words:[c.querySelector('h3 img').alt.toUpperCase()],zone:[.15,.85],intensity:.5,spot:120,fps:20}));
 hxCards.forEach(c=>cardIO.observe(c));
-let hxP=-1;
 function hxUpdate(){
   const r=hx.getBoundingClientRect(),total=hx.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
   if(p===hxP)return;hxP=p;
@@ -1110,13 +1099,13 @@ function hxUpdate(){
   const W=innerWidth,H=innerHeight,q=hxPh.getBoundingClientRect(),k=1-e;
   const t=q.top*k,l=q.left*k,rr=(W-q.right)*k,b=(H-q.bottom)*k;
   hxStage.style.clipPath=`inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round ${(22*k).toFixed(1)}px)`;
-  const cw=W-l-rr,ch=H-t-b,d=Math.min(cw,ch)*(.62-.2*e);
-  hxLife.style.transform=`translate(${(l+cw/2-W/2).toFixed(1)}px,${(t+ch/2-H/2).toFixed(1)}px) scale(${(d/200*(1-.35*c)).toFixed(3)})`;
+  const cw=W-l-rr,ch=H-t-b,d=Math.min(cw*.62,ch*.46)*k+Math.min(cw,ch)*.42*e,cy=t+ch/2-ch*.17*k;
+  hxLife.style.transform=`translate(${(l+cw/2-W/2).toFixed(1)}px,${(cy-H/2).toFixed(1)}px) scale(${(d/200*(1-.35*c)).toFixed(3)})`;
   hxLife.style.opacity=(1-c).toFixed(3);
   hxCap.style.opacity=(sm(HA+.12,HB,p)*(1-sm(HB+.02,HB+.1,p))).toFixed(3);
   hxBg.style.opacity=e.toFixed(3);hxHead.style.opacity=(1-sm(HA-.04,HA+.06,p)).toFixed(3);
-  hxCards.forEach((x,i)=>{if(i<4)x.style.opacity=(1-sm(HA,HA+.08,p)).toFixed(3)});
-  stageField.ring(l+cw/2,t+ch/2,d/2*(1-c),1-c);stageField.boost(.35+.65*e);
+  const fo=1-sm(HA,HA+.08,p);hxCards.forEach(x=>{x.style.opacity=fo.toFixed(3);x.style.visibility=fo<.01?'hidden':''});
+  stageField.ring(l+cw/2,cy,d/2*(1-c),1-c);stageField.boost(.35+.65*e);
 }
 addEventListener('scroll',()=>requestAnimationFrame(hxUpdate),{passive:true});addEventListener('resize',hxSize);
 // stage: DNA rain whose letters turn green inside the ring and speed up with scroll
