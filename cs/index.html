@@ -427,6 +427,19 @@ footer.dark-sec .f-bottom{border-top-color:rgba(255,255,255,.1);color:#6E7571}
 
 .skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:top .2s}.skip-link:focus{top:16px}
 
+/* performance on phones, tablets and touch devices */
+.lite .orb-body{filter:none;box-shadow:0 0 0 1px rgba(94,207,168,.28),0 24px 50px -24px rgba(17,60,45,.4),0 0 50px 6px var(--glow,rgba(94,207,168,.28))}
+.lite .orb-rim{animation:none;filter:none}
+.lite .orb-glass{mix-blend-mode:normal;opacity:.55}
+.lite .orb{will-change:transform}
+.lite .fluid i{animation:none;filter:blur(48px)}
+.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .nav{background:rgba(11,13,12,.96)}
+.lite .chip-v{animation:none}.lite .chip-v:not(.on){background:#fff}
+.lite .goal-media .tag{background:rgba(11,13,12,.85)}
+.lite .logo-track{animation-duration:60s}
+.lite .layer{will-change:auto}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -775,6 +788,10 @@ footer.dark-sec .f-bottom{border-top-color:rgba(255,255,255,.1);color:#6E7571}
 <script>
 (() => {
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// "lite" = phones, tablets and touch devices: no SVG filter, no backdrop blur, lighter canvases
+const LITE=matchMedia('(max-width:1024px), (hover:none), (pointer:coarse)').matches;
+document.documentElement.classList.toggle('lite',LITE);
+let scrollingUntil=0;addEventListener('scroll',()=>{scrollingUntil=performance.now()+140},{passive:true});
 
 /* nav */
 const nav=document.getElementById('nav');
@@ -808,45 +825,61 @@ function goTo(i){const total=story.offsetHeight-innerHeight;const target=[0,(B.z
 
 // pre-extract frames of the zoom video so scrubbing is smooth (fallback: direct seek)
 const zc=document.getElementById('zoomCv'),zx=zc.getContext('2d');const frames=[];let zoomVid;
-(async()=>{zoomVid=document.createElement('video');zoomVid.src='../assets/video/woman-zoom.mp4';zoomVid.muted=true;zoomVid.playsInline=true;zoomVid.preload='auto';
+const ZN=LITE?32:48, ZS=LITE?400:540;
+const idle=cb=>('requestIdleCallback' in window)?requestIdleCallback(cb,{timeout:1500}):setTimeout(cb,600);
+idle(async()=>{zoomVid=document.createElement('video');zoomVid.src='../assets/video/woman-zoom.mp4';zoomVid.muted=true;zoomVid.playsInline=true;zoomVid.preload='auto';
   await new Promise(r=>{zoomVid.onloadeddata=r;zoomVid.load()});
-  const N=48;for(let i=0;i<N;i++){zoomVid.currentTime=Math.min(zoomVid.duration-.01,zoomVid.duration*i/(N-1));await new Promise(r=>zoomVid.onseeked=r);
-    const c=document.createElement('canvas');c.width=c.height=540;c.getContext('2d').drawImage(zoomVid,0,0,540,540);frames.push(c);if(i===0)zx.drawImage(c,0,0,720,720)}
-})();
+  const N=ZN;for(let i=0;i<N;i++){zoomVid.currentTime=Math.min(zoomVid.duration-.01,zoomVid.duration*i/(N-1));await new Promise(r=>zoomVid.onseeked=r);
+    const c=document.createElement('canvas');c.width=c.height=ZS;c.getContext('2d').drawImage(zoomVid,0,0,ZS,ZS);frames.push(c);if(i===0)zx.drawImage(c,0,0,720,720)}
+});
 let lastFrame=-1;
-function drawZoom(k){if(frames.length===48){const f=Math.round(k*47);if(f!==lastFrame){zx.drawImage(frames[f],0,0,720,720);lastFrame=f}}}
+function drawZoom(k){if(frames.length===ZN){const f=Math.round(k*(ZN-1));if(f!==lastFrame){zx.drawImage(frames[f],0,0,720,720);lastFrame=f}}}
 
 let cur=0,mx=0,my=0,cx=0,cy=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 function setStep(i){if(i===cur)return;panels.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('out',k<i)});
   chips.forEach(c=>c.classList.toggle('on',+c.dataset.go===i));story.classList.toggle('layered',i>0);cur=i;
   orb.querySelector('.orb-body').style.setProperty('--glow',GLOW[i]);fl.forEach((f,k)=>f.style.setProperty('--f'+(k+1),FLUID[i][k]))}
+const cache=new Map();
+function put(el,prop,val){const k=el;let c=cache.get(k);if(!c){c={};cache.set(k,c)}if(c[prop]===val)return;c[prop]=val;if(prop.startsWith('--'))el.style.setProperty(prop,val);else el.style[prop]=val}
+let heroVisible=true,lastP=-1,lastTurb=0,lastGenome=0,loopVid=document.getElementById('vLoop');
+new IntersectionObserver(([e])=>{const was=heroVisible;heroVisible=e.isIntersecting;if(heroVisible&&!was&&!RM)requestAnimationFrame(frame);if(!heroVisible)loopVid.pause()}).observe(story);
 function frame(t){
-  const p=progress(), s=t/1000;
-  // layers
-  const zIn=sm(B.zoomStart,B.zoomStart+.03,p); L.zoom.style.opacity=zIn*(1-sm(B.zoomEnd-X/2,B.zoomEnd+X/2,p));
-  drawZoom(sm(B.zoomStart,B.zoomEnd,p));
-  const fadeIn=(c)=>sm(c-X/2,c+X/2,p);
-  L.retina.style.opacity=fadeIn(B.zoomEnd)*(1-fadeIn(B.brain));
-  L.brain.style.opacity=fadeIn(B.brain)*(1-fadeIn(B.pills));
-  L.pills.style.opacity=fadeIn(B.pills)*(1-fadeIn(B.genome));
-  L.genome.style.opacity=fadeIn(B.genome);
-  [['retina',B.zoomEnd],['brain',B.brain],['pills',B.pills],['genome',B.genome]].forEach(([k,c])=>{const e=1-fadeIn(c);L[k].style.transform=`scale(${1+.18*e})`});
-  // membrane ripple peaks during transitions
-  const rip=Math.max(bump(B.zoomEnd,p),bump(B.brain,p),bump(B.pills,p),bump(B.genome,p));
-  turb.setAttribute('baseFrequency',(0.008+Math.sin(s*.35)*0.002+rip*.006).toFixed(4)+' '+(0.011+Math.cos(s*.27)*0.0025+rip*.006).toFixed(4));
-  disp.setAttribute('scale',(12+rip*46).toFixed(1));
-  // step + progress
-  let i=0;STEP_AT.forEach((v,k)=>{if(p>=v)i=k});setStep(i);
-  const seg=[[.08,B.brain],[B.brain,B.pills],[B.pills,B.genome],[B.genome,1]];
-  progBtns.forEach((b,k)=>{b.style.setProperty('--p',(sm(seg[k][0],seg[k][1]-.02,p)*100)+'%');b.classList.toggle('on',k+1===i)});
-  // orb motion: cursor parallax + breathing + slight push during zoom
-  cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
-  const breathe=1+Math.sin(s*.8)*.008, push=1+.06*sm(B.zoomStart,B.zoomEnd,p)*(1-fadeIn(B.zoomEnd));
-  orb.style.transform=`translate3d(${cx*20}px,${cy*20}px,0) scale(${breathe*push})`;
-  glass.style.setProperty('--hx',(32+cx*30)+'%');glass.style.setProperty('--hy',(26+cy*30)+'%');
-  if(L.genome.style.opacity>0)drawGenome(s);
+  if(!heroVisible)return;
   requestAnimationFrame(frame);
+  const p=progress(), s=t/1000, moved=p!==lastP; lastP=p;
+  const fadeIn=(c)=>sm(c-X/2,c+X/2,p);
+  if(moved){
+    const zIn=sm(B.zoomStart,B.zoomStart+.03,p);
+    put(L.zoom,'opacity',(zIn*(1-sm(B.zoomEnd-X/2,B.zoomEnd+X/2,p))).toFixed(3));
+    drawZoom(sm(B.zoomStart,B.zoomEnd,p));
+    put(L.retina,'opacity',(fadeIn(B.zoomEnd)*(1-fadeIn(B.brain))).toFixed(3));
+    put(L.brain,'opacity',(fadeIn(B.brain)*(1-fadeIn(B.pills))).toFixed(3));
+    put(L.pills,'opacity',(fadeIn(B.pills)*(1-fadeIn(B.genome))).toFixed(3));
+    put(L.genome,'opacity',fadeIn(B.genome).toFixed(3));
+    [['retina',B.zoomEnd],['brain',B.brain],['pills',B.pills],['genome',B.genome]].forEach(([k,c])=>put(L[k],'transform',`scale(${(1+.18*(1-fadeIn(c))).toFixed(3)})`));
+    let i=0;STEP_AT.forEach((v,k)=>{if(p>=v)i=k});setStep(i);
+    const seg=[[.08,B.brain],[B.brain,B.pills],[B.pills,B.genome],[B.genome,1]];
+    progBtns.forEach((b,k)=>{put(b,'--p',(sm(seg[k][0],seg[k][1]-.02,p)*100).toFixed(1)+'%');b.classList.toggle('on',k+1===i)});
+    // the loop video only plays while it can be seen
+    if(zIn>=1){if(!loopVid.paused)loopVid.pause()}else if(loopVid.paused&&document.visibilityState==='visible')loopVid.play().catch(()=>{});
+  }
+  const rip=Math.max(bump(B.zoomEnd,p),bump(B.brain,p),bump(B.pills,p),bump(B.genome,p));
+  if(!LITE){
+    // membrane wobble: SVG filter refreshed at ~20 fps, faster only during a transition
+    if(rip>.01||t-lastTurb>50){lastTurb=t;
+      turb.setAttribute('baseFrequency',(0.008+Math.sin(s*.35)*0.002+rip*.006).toFixed(4)+' '+(0.011+Math.cos(s*.27)*0.0025+rip*.006).toFixed(4));
+      disp.setAttribute('scale',(12+rip*46).toFixed(1))}
+    cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
+    const breathe=1+Math.sin(s*.8)*.008, push=1+.06*sm(B.zoomStart,B.zoomEnd,p)*(1-fadeIn(B.zoomEnd));
+    put(orb,'transform',`translate3d(${(cx*20).toFixed(1)}px,${(cy*20).toFixed(1)}px,0) scale(${(breathe*push).toFixed(4)})`);
+    put(glass,'--hx',(32+cx*30).toFixed(1)+'%');put(glass,'--hy',(26+cy*30).toFixed(1)+'%');
+  }else if(moved){
+    // phones: a cheap ripple = short scale pulse on the orb, no filter
+    const push=1+.06*sm(B.zoomStart,B.zoomEnd,p)*(1-fadeIn(B.zoomEnd));
+    put(orb,'transform',`scale(${(push*(1-rip*.035)).toFixed(4)})`);
+  }
+  if(+L.genome.style.opacity>0&&t-lastGenome>(LITE?50:33)&&(!LITE||performance.now()>scrollingUntil)){lastGenome=t;drawGenome(s)}
 }
 
 // genome layer: rotating sphere of bases (after POC DNA sphere)
@@ -866,10 +899,10 @@ if(!RM)requestAnimationFrame(frame);else story.style.height='100svh';
 const ptr={x:-9999,y:-9999};addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
 addEventListener('pointerleave',()=>{ptr.x=ptr.y=-9999});
 function DNAField(cv,o){
-  o=Object.assign({theme:'dark',cell:22,words:[],zone:[.6,.95],spot:160,fps:24,intensity:1},o);
+  o=Object.assign({theme:'dark',cell:22,words:[],zone:[.6,.95],spot:160,fps:24,intensity:1},o);if(LITE){o.fps=Math.min(o.fps,14);o.cell=Math.max(o.cell,25)}
   const ctx=cv.getContext('2d'),dark=o.theme==='dark';let W=0,H=0,cols=0,rows=0,grid=[],drops=[],word=null,vis=false,last=0,k=o.intensity;
   const B=dark?[.1,.6]:[.085,.34], INK=dark?'220,235,228':'17,19,18', SPOT=dark?'94,207,168':'18,122,88';
-  function size(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  function size(){const d=Math.min(devicePixelRatio||1,LITE?1.5:2),r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
     cols=Math.ceil(W/o.cell);rows=Math.ceil(H/o.cell);grid=Array.from({length:cols*rows},()=>'ACGT'[Math.random()*4|0]);drops=Array.from({length:cols},()=>({y:Math.random()*-rows,v:.06+Math.random()*.16}));word=null;if(RM)paint()}
   function newWord(){if(!o.words.length)return null;const w=o.words[Math.random()*o.words.length|0];const c0=Math.floor(cols*o.zone[0]),c1=Math.max(c0+1,Math.floor(cols*o.zone[1])-w.length);return{w,c:c0+(Math.random()*(c1-c0)|0),r:2+(Math.random()*Math.max(1,rows-4)|0),life:0}}
   function paint(){
@@ -886,7 +919,7 @@ function DNAField(cv,o){
         if(word&&rr===word.r&&c>=word.c&&c<word.c+word.w.length){const q=Math.min(1,word.life/20)*Math.min(1,(130-word.life)/20);ch=word.w[c-word.c];col=SPOT;a=Math.max(a,(.15+.85*q)*Math.max(k,.5))}
         if(a<.01)continue;ctx.fillStyle=`rgba(${col},${a})`;ctx.fillText(ch,x,y)}}
   }
-  function loop(t){if(!vis)return;requestAnimationFrame(loop);if(t-last<1000/o.fps)return;last=t;if(W)paint()}
+  function loop(t){if(!vis)return;requestAnimationFrame(loop);if(t-last<1000/o.fps)return;if(LITE&&performance.now()<scrollingUntil)return;last=t;if(W)paint()}
   new ResizeObserver(size).observe(cv);size();
   new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was&&!RM)requestAnimationFrame(loop)}).observe(cv);
   return{set(v){k=v}};
