@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .5s var(--ease)}
 .panel.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .2s var(--ease),transform .8s .2s var(--ease)}
 .panel.out{transform:translateY(-24px)}
-.panel h1{font-size:clamp(44px,5vw,76px);line-height:1;max-width:15ch}
+.panel h1{font-size:clamp(44px,5vw,76px);line-height:1;max-width:15ch;text-wrap:balance}
 .panel h2{font-size:clamp(38px,4.2vw,64px);line-height:1.03;max-width:12ch}
 .panel p{font-size:clamp(17px,1.35vw,20px);color:var(--grey);max-width:28em;margin-top:24px;line-height:1.45}
 .panel .ctas{display:flex;align-items:center;gap:28px;margin-top:36px}
@@ -642,7 +642,7 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
     <div class="wrap story-grid">
       <div class="panels">
         <div class="panel on" data-i="0">
-          <h1>Chronická nemoc zachycená včas má jiný průběh.</h1>
+          <h1>Vidíme nemoc dřív.</h1>
           <p>Channel Lab vyvíjí a certifikuje zdravotnické prostředky s umělou inteligencí, které čtou první signály v oku, mozku, domácí lékárničce a genomu. Čtyři firmy, jeden pacient.</p>
           <div class="ctas">
             <a class="btn" href="#ventures">Poznat naše firmy <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
