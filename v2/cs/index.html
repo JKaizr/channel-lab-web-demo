@@ -132,6 +132,26 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skip-story{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:13px;opacity:.55;border-bottom:1px solid currentColor}
 .skip-story:hover{opacity:1}
 
+
+/* scroll cue: visible until the story starts moving */
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 10px;font-size:14px;font-weight:600;letter-spacing:.01em;color:inherit;transition:opacity .5s var(--ease)}
+.cue i{position:relative;width:28px;height:46px;border:1.5px solid currentColor;border-radius:15px;opacity:.7}
+.cue i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--mint-ink);animation:cue 1.8s var(--ease) infinite}
+.dark .cue i::after{background:var(--mint)}
+@keyframes cue{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+.cue:hover i{opacity:1}
+.skip-story{transition:opacity .4s}
+.story-pin:not(.started) .skip-story{opacity:0;pointer-events:none}
+.story-pin.started .cue{opacity:0;pointer-events:none}
+@media (max-aspect-ratio:11/10){
+  .cue{bottom:max(22px,3.4svh);flex-direction:row;gap:10px;font-size:13px;white-space:nowrap}
+  .cue i{width:20px;height:32px;border-radius:11px}
+  .cue i::after{top:6px;height:6px}
+  @keyframes cue{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+  .steps{transition:opacity .4s}
+  .story-pin:not(.started) .steps{opacity:0;pointer-events:none}
+}
+@media (min-aspect-ratio:11/10) and (max-height:560px){.cue{bottom:10px;flex-direction:row}.cue i{width:18px;height:28px}}
 /* ---------- page flow above the stage ---------- */
 .flow{position:relative;z-index:2;background:var(--bg)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform 1s var(--out)}
@@ -543,7 +563,7 @@ body,.flow{background:var(--bg)}
   .mosaic .person .ph img{opacity:1;translate:none}
 }
 </style>
-<noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
+<noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story,.cue{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#vision">Přeskočit na obsah</a>
@@ -586,7 +606,6 @@ body,.flow{background:var(--bg)}
         <a class="btn" href="#ventures">Poznat naše firmy <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="link" href="#contact">Spolupracovat s námi</a>
       </div>
-      <span class="hint"><i></i>Posuňte a podívejte se blíž</span>
     </div>
     <div class="ch" data-fig="Snímek očního pozadí" data-src="bodů z fotografie">
       <span class="step"><img class="s-l" src="../../assets/brand/aireen-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="../../assets/brand/aireen-symbol-white.svg" alt="" width="26" height="26"><b>Sítnice</b> · Aireen</span>
@@ -628,6 +647,7 @@ body,.flow{background:var(--bg)}
       <button type="button" data-go="5">Platforma</button>
     </div>
     <a class="skip-story" href="#vision">Přeskočit příběh ↓</a>
+    <button type="button" class="cue" id="cue"><span class="cue-t">Posuňte a podívejte se blíž</span><i aria-hidden="true"></i></button>
   </div>
 </section>
 
@@ -1122,11 +1142,13 @@ function setActive(k){
 }
 function storyFrame(now){
   P=storyP();
+  const st=P>.12;if(pin._st!==st){pin._st=st;pin.classList.toggle('started',st)}
   const near=Math.round(P);setActive(Math.abs(P-near)<.24?near:-1);
   steps.forEach((b,i)=>{const f=i===0?'1':clamp(P-i+1,0,1).toFixed(2);if(b._f!==f){b._f=f;b.style.setProperty('--f',f)}});
 }
 function goTo(k){const d=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+d*Math.min(1,(k+.12)/SPAN),behavior:RM?'auto':'smooth'})}
 steps.forEach(b=>b.addEventListener('click',()=>goTo(+b.dataset.go)));
+D.getElementById('cue').addEventListener('click',()=>goTo(1));
 
 function bgFor(dk){const a=[255,255,255],b=[6,16,12];return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*dk)).join(',')+')'}
 const tgt={P:0,dark:0,ox:.3,oy:0,sc:.8,fade:1,rx:0,ry:0,mx:9,my:9};
