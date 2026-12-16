@@ -104,7 +104,7 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ch>*{opacity:0;transform:translateY(22px);transition:opacity .45s var(--ease),transform .7s var(--out)}
 .ch.on>*{opacity:1;transform:none}
 .ch.on>*:nth-child(2){transition-delay:.06s}.ch.on>*:nth-child(3){transition-delay:.12s}.ch.on>*:nth-child(4){transition-delay:.18s}.ch.on>*:nth-child(5){transition-delay:.24s}
-.ch h1{font-size:clamp(44px,5.4vw,84px);line-height:.98;max-width:12ch;margin:18px 0 24px}
+.ch h1{font-size:clamp(44px,5.4vw,84px);line-height:.98;max-width:12ch;margin:18px 0 24px;text-wrap:balance}
 .ch h2{font-size:clamp(36px,3.9vw,60px);margin:18px 0 20px;max-width:13ch}
 .ch p{font-size:clamp(16px,1.15vw,18px);line-height:1.55;max-width:44ch;color:inherit;opacity:.78}
 .ch.on p{opacity:.78}
@@ -600,7 +600,7 @@ body,.flow{background:var(--bg)}
 <section class="story" id="top" aria-label="Jeden pacient, čtyři vrstvy">
   <div class="story-pin" id="pin">
     <div class="ch on" data-fig="Portrét pacientky" data-src="bodů z fotografie">
-      <h1>Chronická nemoc zachycená včas má jiný průběh.</h1>
+      <h1>Vidíme nemoc dřív.</h1>
       <p>Channel Lab vyvíjí a certifikuje zdravotnické prostředky s umělou inteligencí, které čtou první signály v oku, mozku, domácí lékárničce a genomu. Čtyři firmy, jeden pacient.</p>
       <div class="ctas">
         <a class="btn" href="#ventures">Poznat naše firmy <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
