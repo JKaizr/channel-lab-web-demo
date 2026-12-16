@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s ease,transform .5s var(--ease)}
 .panel.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .2s var(--ease),transform .8s .2s var(--ease)}
 .panel.out{transform:translateY(-24px)}
-.panel h1{font-size:clamp(44px,5vw,76px);line-height:1;max-width:15ch;text-wrap:balance}
+.panel h1{font-size:clamp(40px,4.1vw,58px);line-height:1;max-width:none;text-wrap:balance}
 .panel h2{font-size:clamp(38px,4.2vw,64px);line-height:1.03;max-width:12ch}
 .panel p{font-size:clamp(17px,1.35vw,20px);color:var(--grey);max-width:28em;margin-top:24px;line-height:1.45}
 .panel .ctas{display:flex;align-items:center;gap:28px;margin-top:36px}
@@ -154,7 +154,7 @@ a:focus-visible,button:focus-visible,.vx-item:focus-visible{outline:2px solid va
   .orb-stage{width:min(72vw,46vh,400px)}
   .panels{height:auto;min-height:300px}
   .panel{justify-content:flex-start}
-  .panel h1{font-size:clamp(36px,8.6vw,56px)}
+  .panel h1{font-size:clamp(28px,calc((100vw - 48px)/10),56px)}
   .panel h2{font-size:clamp(30px,7vw,46px)}
   .panel p{margin-top:14px;font-size:16px}
   .panel .ctas{margin-top:22px}
@@ -599,14 +599,14 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
   .story-grid{grid-template-columns:1fr 1fr;grid-template-rows:none;align-items:center;gap:32px;padding-top:76px}
   .panels{height:min(500px,66vh);min-height:0}
   .panel{justify-content:center}
-  .panel h1{font-size:clamp(40px,5vw,56px)}.panel h2{font-size:clamp(32px,4vw,44px)}
+  .panel h1{font-size:clamp(34px,4.4vw,46px)}.panel h2{font-size:clamp(32px,4vw,44px)}
   .orb-stage{width:min(44vw,64vh)}
   .story-pin .dna{opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 62%);mask-image:linear-gradient(90deg,transparent 30%,#000 62%)}
   .chip-v small{display:block}
 }
 @media (max-width:1024px){.orb-stage{width:max(190px,min(72vw,400px,calc(100svh - var(--ph,380px) - 90px)))}.story-pin .dna{opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 14%,transparent 55%,#000 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 14%,transparent 55%,#000 72%)}.goal,.goal.alt{grid-template-columns:1fr}.goal.alt .goal-media{order:0}.goal-body{padding:0 4px 8px}.road ol{grid-template-columns:1fr;gap:18px}.road-line{right:auto;top:8px;bottom:8px;width:2px;height:auto}.road-line i{transform:scaleY(0);transform-origin:top}.goal.in .road-line i{transform:none}.road li{flex-direction:row;align-items:flex-start}.road li::before{flex:none}.f-grid{grid-template-columns:1fr 1fr}.f-logo{grid-column:1/-1;justify-self:end;order:-1}.nav ul{display:none}.nav .wrap{grid-template-columns:1fr auto 1fr}}
-@media (max-width:600px) and (max-height:620px){.progress{display:none}.fact-line{display:none}.panel h2{font-size:26px!important}.panel p{font-size:14px!important}.panel[data-i="0"] p{display:none}.panel h1{font-size:30px!important}.orb-stage{width:max(160px,min(72vw,400px,calc(100svh - var(--ph,380px) - 80px)))!important}}
-@media (max-width:600px) and (max-height:760px){.panel h1{font-size:34px}.panel h2{font-size:29px}.panel p{font-size:15px;margin-top:10px}.panel .ctas{margin-top:16px}.panel .ctas .btn{height:42px}.step{margin-bottom:8px}.progress{padding-bottom:10px}}
+@media (max-width:600px) and (max-height:620px){.progress{display:none}.fact-line{display:none}.panel h2{font-size:26px!important}.panel p{font-size:14px!important}.panel[data-i="0"] p{display:none}.panel h1{font-size:min(30px,calc((100vw - 48px)/10))!important}.orb-stage{width:max(160px,min(72vw,400px,calc(100svh - var(--ph,380px) - 80px)))!important}}
+@media (max-width:600px) and (max-height:760px){.panel h1{font-size:min(34px,calc((100vw - 48px)/10))}.panel h2{font-size:29px}.panel p{font-size:15px;margin-top:10px}.panel .ctas{margin-top:16px}.panel .ctas .btn{height:42px}.step{margin-bottom:8px}.progress{padding-bottom:10px}}
 @media (max-width:600px){.goal h3{font-size:clamp(25px,8vw,32px)}.goal .btn{white-space:normal;height:auto;min-height:46px;padding:12px 20px;text-align:left;line-height:1.25}.goal-body{padding:24px}.f-grid{grid-template-columns:1fr}.btn{white-space:nowrap}.panel .ctas{flex-wrap:wrap;gap:16px 20px}.story-pin .dna{opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 18%,transparent 52%,#000 70%);mask-image:linear-gradient(180deg,#000 0%,transparent 18%,transparent 52%,#000 70%)}}
 </style>
 </head>
@@ -642,7 +642,7 @@ h3,h4,.pillar h3,.path h3,.pr h3,.person h4,.step b,.chip-v,.btn,.label,.lang b,
     <div class="wrap story-grid">
       <div class="panels">
         <div class="panel on" data-i="0">
-          <h1>Vidíme nemoc dřív.</h1>
+          <h1>Zachytit nemoc včas.<br> Změnit její průběh.</h1>
           <p>Channel Lab vyvíjí a certifikuje zdravotnické prostředky s umělou inteligencí, které čtou první signály v oku, mozku, domácí lékárničce a genomu. Čtyři firmy, jeden pacient.</p>
           <div class="ctas">
             <a class="btn" href="#ventures">Poznat naše firmy <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
