@@ -912,7 +912,7 @@ precision highp float;
 attribute vec3 p0;attribute vec3 p1;attribute vec3 p2;attribute vec3 p3;
 attribute vec3 c0;attribute vec3 c1;attribute vec3 c2;attribute vec3 c3;
 attribute vec4 rn;
-uniform float uP,uT,uIntro,uPx,uAspect,uScale,uDark,uFade;
+uniform float uA,uB,uM,uT,uIntro,uPx,uAspect,uScale,uDark,uFade;
 uniform vec2 uMouse,uRot,uOff;
 varying vec3 vC;varying float vA;varying float vD;
 const vec3 INK=vec3(.07,.08,.075);
@@ -944,9 +944,9 @@ void st(float k,out vec3 p,out vec3 c){
   else{p=p0;c=c0*.92;}
 }
 void main(){
-  float i=floor(uP);float f=uP-i;
+  float f=uM;
   float t=clamp((f-rn.x*.35)/.65,0.,1.);t=t*t*(3.-2.*t);
-  vec3 pa,ca,pb,cb;st(i,pa,ca);st(min(i+1.,5.),pb,cb);
+  vec3 pa,ca,pb,cb;st(uA,pa,ca);st(uB,pb,cb);
   vec3 p=mix(pa,pb,t);vec3 c=mix(ca,cb,t);
   float sw=sin(3.14159*t);
   vec3 n=vec3(sin(pa.y*3.1+uT*.6+rn.y*6.28),sin(pb.z*3.3+pa.x*2.+uT*.5+rn.z*6.28),sin(pa.x*2.9+pb.y*1.7+uT*.7+rn.w*6.28));
@@ -981,7 +981,7 @@ void main(){
   const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return null}
   gl.useProgram(pr);
-  const U={};['uP','uT','uIntro','uPx','uAspect','uScale','uDark','uFade','uMouse','uRot','uOff'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const U={};['uA','uB','uM','uT','uIntro','uPx','uAspect','uScale','uDark','uFade','uMouse','uRot','uOff'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 
   const small=Math.min(innerWidth,innerHeight)<560;
   const N=LITE?(small?9000:14000):((navigator.hardwareConcurrency||8)<=4?22000:36000);
@@ -1064,11 +1064,38 @@ void main(){
   }
   resize(true);addEventListener('resize',()=>resize(false));
   gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.clearColor(0,0,0,0);
+  /* morph state: from layer A to layer B, progress m (0..1) */
+  const ms={A:0,B:0,m:0};
+  const darkOf=k=>k>=1&&k<=4?1:0;
   const cur={P:0,dark:0,ox:0,oy:0,sc:.8,fade:1,rx:0,ry:0,mx:9,my:9};
   let t0=0,introStart=0,lastNow=0,slow=0,frames=0,lost=false;
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;H.classList.add('no-gl')});
+  /* Scroll gives a target T (0..5). The picture never moves faster than SCRUB layers/s; if T is more than
+     one layer away (a fast fling, e.g. a free-spinning wheel) it does not play the layers in between but
+     goes straight from the current layer to the nearest layer of T in one transition. */
+  const SCRUB=2.2, JUMP=1.25;
+  function morph(T,dt,kp){
+    T=clamp(T,0,5);
+    if(ms.m<=0){
+      const d=T-ms.A;
+      if(Math.abs(d)<.002)return;
+      if(Math.abs(d)<=1)ms.B=ms.A+Math.sign(d);
+      else{let b=Math.round(T);if(b===ms.A)b=ms.A+Math.sign(d);ms.B=b}
+    }
+    const adj=Math.abs(ms.B-ms.A)===1;
+    let want;
+    if(adj)want=clamp((T-ms.A)/(ms.B-ms.A),0,1);
+    else want=Math.round(T)===ms.B?1:(ms.m<.5?0:1); /* changed mind mid-jump: go back first, then on to the new layer */
+    const lim=(adj?SCRUB:JUMP)*dt;
+    ms.m+=clamp((want-ms.m)*Math.max(kp,.12),-lim,lim);
+    if(ms.m>=.998){ms.A=ms.B;ms.m=0}
+    else if(ms.m<=.002){ms.m=0;ms.B=ms.A}
+  }
   return{
     N,get ready(){return ready},readyP,
+    /* the layer the picture has settled on, or -1 while it is moving */
+    get settled(){return ms.m<.12?ms.A:ms.m>.88?ms.B:-1},
+    get state(){return{...ms}},
     get dark(){return cur.dark},
     get aspect(){return asp},
     /* ?debug only: render n frames, wait for the GPU, return ms per frame */
@@ -1076,16 +1103,18 @@ void main(){
     frame(now,tg){
       if(!ready||lost)return;
       if(!introStart)introStart=now;
-      const dt=Math.min(.05,(now-(lastNow||now))/1000);lastNow=now;
+      const dt=clamp((now-(lastNow||now))/1000,0,.05);lastNow=now;
       /* adaptive quality: if frames stay slow, draw fewer points */
       if(dt>0){frames++;slow=slow*.96+(dt>.026?1:0)*.04;if(frames>90&&slow>.55&&draw>N*.45){draw=Math.round(draw*.75);slow=0;frames=0}}
       const k=1-Math.pow(.0016,dt), kp=1-Math.pow(.004,dt);
-      cur.P+=(tg.P-cur.P)*kp;cur.dark+=(tg.dark-cur.dark)*k;
+      morph(tg.P,dt,kp);
+      const sdk=darkOf(ms.A)+(darkOf(ms.B)-darkOf(ms.A))*ss(.15,.85,ms.m);
+      cur.dark+=((tg.force!=null?tg.force:sdk)-cur.dark)*k;
       cur.ox+=(tg.ox-cur.ox)*k;cur.oy+=(tg.oy-cur.oy)*k;cur.sc+=(tg.sc-cur.sc)*k;cur.fade+=(tg.fade-cur.fade)*k;
       cur.rx+=(tg.rx-cur.rx)*k*.6;cur.ry+=(tg.ry-cur.ry)*k*.6;
       cur.mx+=(tg.mx-cur.mx)*.25;cur.my+=(tg.my-cur.my)*.25;
       const intro=clamp((now-introStart)/2600,0,1);
-      gl.uniform1f(U.uP,cur.P);gl.uniform1f(U.uT,now/1000);gl.uniform1f(U.uIntro,intro);
+      gl.uniform1f(U.uA,ms.A);gl.uniform1f(U.uB,ms.B);gl.uniform1f(U.uM,ms.m);gl.uniform1f(U.uT,now/1000);gl.uniform1f(U.uIntro,intro);
       gl.uniform1f(U.uPx,dpr*clamp(1.55*Math.sqrt(36000/N)*.62,1.55,2.6)*(cur.dark>.5?1.6:1));
       gl.uniform1f(U.uAspect,asp);gl.uniform1f(U.uScale,cur.sc);gl.uniform1f(U.uDark,cur.dark);gl.uniform1f(U.uFade,cur.fade);
       gl.uniform2f(U.uMouse,cur.mx,cur.my);gl.uniform2f(U.uRot,cur.rx,cur.ry);gl.uniform2f(U.uOff,cur.ox,cur.oy);
@@ -1143,7 +1172,8 @@ function setActive(k){
 function storyFrame(now){
   P=storyP();
   const st=P>.12;if(pin._st!==st){pin._st=st;pin.classList.toggle('started',st)}
-  const near=Math.round(P);setActive(Math.abs(P-near)<.24?near:-1);
+  if(engine&&engine.ready){const s=engine.settled;setActive(s>=0&&Math.abs(P-s)<.6?s:-1)}
+  else{const near=Math.round(P);setActive(Math.abs(P-near)<.24?near:-1)}
   steps.forEach((b,i)=>{const f=i===0?'1':clamp(P-i+1,0,1).toFixed(2);if(b._f!==f){b._f=f;b.style.setProperty('--f',f)}});
 }
 function goTo(k){const d=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+d*Math.min(1,(k+.12)/SPAN),behavior:RM?'auto':'smooth'})}
@@ -1236,14 +1266,14 @@ function loop(now){
   if(storyVis)storyFrame(now);
   const mode=contactVis&&!storyVis?'contact':'story';
   const L=layout(mode);Object.assign(tgt,L);if(stage._m!==mode){stage._m=mode;stage.classList.toggle('cmode',mode==='contact')}
-  if(mode==='contact'){tgt.P=4;tgt.dark=1}else{tgt.P=P;tgt.dark=ss(.3,.82,P)*(1-ss(4.25,4.85,P))}
+  if(mode==='contact'){tgt.P=4;tgt.dark=1;tgt.force=1}else{tgt.P=P;tgt.dark=ss(.3,.82,P)*(1-ss(4.25,4.85,P));tgt.force=null}
   if(FINE){tgt.rx=mouse.nx*.32+(mode==='contact'?0:0);tgt.ry=mouse.ny*.16;tgt.mx=mouse.x;tgt.my=mouse.y}
   else{const t=now/1000;tgt.rx=Math.sin(t*.25)*.26;tgt.ry=Math.sin(t*.17)*.06;tgt.mx=9;tgt.my=9}
   const dk=engine?(mode==='contact'?1:engine.dark):tgt.dark;
   if(storyVis||contactVis){
     const dq=Math.round(dk*100)/100,bg=bgFor(dq);if(bg!==lastBg){lastBg=bg;stage.style.background=bg;}
     const dkOn=dk>.5;if(pin._dk!==dkOn){pin._dk=dkOn;pin.classList.toggle('dark',dkOn)}
-    if(engine&&!stage.classList.contains('off'))engine.frame(now,tgt);
+    if(engine&&!stage.classList.contains('off')&&!(window.__wow&&__wow.pause))engine.frame(now,tgt);
   }
   vFrame();qFrame();dnaFrame(now,dk);
 }
