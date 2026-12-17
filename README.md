@@ -2,12 +2,14 @@
 
 A design proposal for the Channel Lab homepage. Static HTML, CSS and JavaScript, no build step and no dependencies.
 
-**Live demo:** https://jkaizr.github.io/channel-lab-web-demo/ · Czech version: https://jkaizr.github.io/channel-lab-web-demo/cs/
+**Live demo:** https://jkaizr.github.io/channel-lab-web-demo/ · Czech version: https://jkaizr.github.io/channel-lab-web-demo/cs/ · v2 with subpages: https://jkaizr.github.io/channel-lab-web-demo/v2/
 
 ## What's inside
 
 - `index.html`: the English page (all styles and scripts inline)
 - `cs/index.html`: the Czech page
+- `v2/`: the experimental particle-story version with its subpages (ventures and one page per venture, science, vision, team, press, contact, privacy), in English and Czech (`v2/cs/`)
+- `assets/v2/`: styles and scripts shared by all v2 pages
 - `assets/`: brand font and logos, photos, video, partner logos
 
 ## Run locally
