@@ -97,6 +97,14 @@ main .btn:focus-visible,.close .btn:focus-visible{outline:2px solid #2fc4a5;outl
 .close .flu i:nth-child(1){background:#3a4a47}
 .close .flu i:nth-child(2){background:#1a2422}
 .close .flu i:nth-child(3){background:#70E2CB;opacity:.22}
+/* performance: the soft light used filter:blur(80px) on a layer 1.5x the section, repainted on every frame
+   of its animation on all pages. Same look from soft radial gradients, no filter; paused off screen (site.js) */
+.close .flu{filter:none}
+.close .flu i{transform-origin:50% 50%}
+.close .flu i:nth-child(1){background:radial-gradient(closest-side,#3a4a47 20%,rgba(58,74,71,.5) 62%,rgba(58,74,71,0))}
+.close .flu i:nth-child(2){background:radial-gradient(closest-side,#1a2422 20%,rgba(26,36,34,.5) 62%,rgba(26,36,34,0))}
+.close .flu i:nth-child(3){background:radial-gradient(closest-side,#70E2CB 20%,rgba(112,226,203,.5) 62%,rgba(112,226,203,0))}
+.close:not(.flu-on) .flu i{animation-play-state:paused}
 .close canvas.dna{opacity:.35}
 /* CID: Lufga only from 32 px, the path titles are set in Inter */
 .close-paths h3{font-family:var(--font)!important;letter-spacing:-.01em}

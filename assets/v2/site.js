@@ -121,6 +121,9 @@ const fields=[...D.querySelectorAll('canvas[data-dna]')].map(cv=>{
   new IntersectionObserver(([e])=>{f.vis=e.isIntersecting},{rootMargin:'10% 0px'}).observe(cv);return f;
 });
 
+/* closing section: its soft light animates only while it is on screen */
+D.querySelectorAll('.close').forEach(c=>new IntersectionObserver(([e])=>c.classList.toggle('flu-on',e.isIntersecting)).observe(c));
+
 /* ---------- filters: <div data-filter="name"> buttons with data-f, items with data-tags ---------- */
 D.querySelectorAll('[data-filter]').forEach(bar=>{
   const scope=D.getElementById(bar.dataset.filter);if(!scope)return;
