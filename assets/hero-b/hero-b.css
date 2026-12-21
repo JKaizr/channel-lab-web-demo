@@ -1,4 +1,4 @@
-/* Hero varianta B: koule polí s klinickými snímky. Jen pro v2/hero-b/ a v2/cs/hero-b/. */
+/* Hero varianta B, 2. verze: koule z plochých karet s barevnými snímky. Jen pro v2/hero-b/ a v2/cs/hero-b/. */
 /* hero není připíchnutá: scroll plyne normálně, koule se scrollem roztočí a při odjezdu zaostává (hero-b.js) */
 @property --dim{syntax:'<number>';inherits:true;initial-value:1}
 @property --cap{syntax:'<number>';inherits:true;initial-value:1}
@@ -14,23 +14,20 @@
 /* DNA vzor jako v úvodu Portfolia a Médií (site.js, DNAField), jen v pravém horním rohu za koulí, k textu mizí */
 .hb-dna{z-index:0;-webkit-mask-image:radial-gradient(ellipse 78% 105% at 100% 0%,#000 0,#000 22%,rgba(0,0,0,.5) 55%,transparent 82%);mask-image:radial-gradient(ellipse 78% 105% at 100% 0%,#000 0,#000 22%,rgba(0,0,0,.5) 55%,transparent 82%);opacity:calc(1 - var(--exit) * 1.5)}
 
-/* koule: --r je poloměr, pole má šířku ~0.5 r (4:3) */
+/* koule z plochých karet (2. verze): karty se neohýbají, míří k divákovi a hero-b.js mění jen polohu, velikost a pořadí v hloubce */
 /* .hb-orbit je plocha pro kouli; poloměr se počítá z jejího místa (kontejnerové jednotky), takže koule nikdy nepřejede text */
 .hb-orbit{position:absolute;z-index:1;left:max(46%,calc(var(--pad) + 560px));right:0;top:96px;bottom:72px;container-type:size;pointer-events:none;
-  transform:translateZ(0);isolation:isolate;animation:hbSphereIn 1.6s var(--out) .1s both}
-@keyframes hbSphereIn{from{opacity:0;scale:.82}} /* vlastní plochá vrstva: v Safari pak koule nepřerůstá přes menu */
-/* zadní pole skrývá hero-b.js (opacity a visibility podle natočení), ne backface-visibility: Safari ji ve vnořeném 3D počítá jinak */
-.hb-stage{--r:min(40cqw,44cqh,340px);position:absolute;left:50%;top:50%;width:0;height:0;perspective:calc(var(--r) * 4.6);
+  isolation:isolate;animation:hbSphereIn 1.6s var(--out) .1s both}
+@keyframes hbSphereIn{from{opacity:0;scale:.82}}
+.hb-stage{--r:min(38cqw,40cqh,330px);position:absolute;left:50%;top:50%;width:0;height:0;
   transform:translateY(calc(var(--exit) * 32vh)) scale(calc(1 - var(--exit) * .14));opacity:calc((1 - var(--exit) * .6) * var(--dim))}
-.hb-sphere{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform;transform:translateZ(calc(var(--r) * -1)) rotateX(-12deg)}
-.hb-tile{--tw:calc(var(--r) * .52);position:absolute;left:calc(var(--tw) / -2);top:calc(var(--tw) * -.375);width:var(--tw);aspect-ratio:4/3;margin:0;
-  border-radius:calc(var(--r) * .03);overflow:hidden;background:#F3F3F3;
-  transform:rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--r))}
+.hb-r{position:absolute;width:var(--r);height:0;visibility:hidden}
+.hb-sphere{position:absolute;left:0;top:0}
+.hb-tile{--tw:calc(var(--r) * .4);position:absolute;left:calc(var(--tw) / -2);top:calc(var(--tw) * -.375);width:var(--tw);aspect-ratio:4/3;margin:0;
+  border-radius:3px;overflow:hidden;background:#F3F3F3;will-change:transform;backface-visibility:hidden}
 .hb-tile img,.hb-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-/* fotky a snímky podle CID: černobílé se zeleným přechodem; vlastní grafika (t-own) a aplikace (t-ui) beze změny */
-.hb-tile:not(.t-own):not(.t-ui) img,.hb-fimg:not(.t-own):not(.t-ui) :is(img,video){filter:grayscale(1) contrast(1.06)}
-.hb-tile:not(.t-own):not(.t-ui)::after,.hb-fimg:not(.t-own):not(.t-ui)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(112,226,203,.6),transparent 62%);mix-blend-mode:multiply;pointer-events:none}
-.hb-tile.t-ui{box-shadow:inset 0 0 0 1px #E7E6E3}
+/* video na výšku v rámečku telefonu na plakátu (kompozice z _build/hero_b_img.py, funkce phone) */
+:is(.hb-tile,.hb-fimg).t-phone video{inset:auto;left:26.25%;top:11.667%;width:47.5%;height:auto;object-fit:initial;border-radius:9% 9% 0 0/4.1% 4.1% 0 0}
 
 /* přiblížení: karta vyroste z pole vepředu do středu koule, ostatní pole se ztlumí (hero-b.js) */
 .hb.focusing{--dim:.32}
@@ -38,19 +35,11 @@
   background:#fff;border-radius:16px;padding:8px 8px 14px;box-shadow:0 30px 80px rgba(16,16,17,.16),0 0 0 1px rgba(16,16,17,.06);
   transform-origin:50% 50%;visibility:hidden;pointer-events:none}
 .hb-focus.on{visibility:visible}
-.hb-fimg{position:relative;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#F3F3F3}
+.hb-fimg{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#F3F3F3}
 .hb-fimg img,.hb-fimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hb-fimg.t-ui{box-shadow:inset 0 0 0 1px #E7E6E3}
 .hb-fcap{margin:12px 6px 0;font-size:13px;line-height:1.55;color:var(--grey);opacity:var(--cap)}
 .hb-fcap .hb-no{color:var(--ink);font-weight:600}
 .hb.focusing .hb-hud{opacity:0}
-
-/* linka od pole vepředu k popisku (hero-b.js, LEADER); zmizí s popiskem při přiblížení, výměně a odjezdu */
-.hb-lead{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;transition:opacity .25s;opacity:calc(1 - var(--exit) * 4)}
-.hb-lead path{stroke:var(--mint);stroke-width:1.25}
-.hb-lead circle{fill:var(--mint);stroke:#fff;stroke-width:2}
-.hb-lead-under{z-index:0} /* čára za koulí: nad DNA vzorem, pod .hb-orbit */
-.hb.lead-off .hb-lead,.hb.hud-swap .hb-lead,.hb.focusing .hb-lead{opacity:0}
 
 /* popisek pole vepředu, stejný jazyk jako „Fig.“ v původní hero */
 .hb-hud{transition:opacity .16s;position:absolute;z-index:2;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));bottom:34px;text-align:right;font-size:13px;line-height:1.6;color:var(--grey);font-variant-numeric:tabular-nums}
@@ -74,7 +63,7 @@
   .hb-copy p{font-size:15px}
   .hb-copy .ctas{margin-top:18px}
   .hb-copy .ctas .btn{height:46px;padding:0 20px}
-  .hb-stage{--r:min(46cqw,45cqh)}
+  .hb-stage{--r:min(42cqw,40cqh)}
   .hb-focus{width:min(320px,74cqw,calc((100cqh - 84px) * 1.3333));padding:6px 6px 10px;border-radius:14px}
   .hb-fcap{font-size:12px;margin:8px 4px 0}
   .hb-hud{position:relative;right:auto;bottom:auto;text-align:left;font-size:12px;padding:0 0 16px}
@@ -83,15 +72,12 @@
 @media (max-width:760px) and (max-height:700px){.hb-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 
 /* prefers-reduced-motion: statická mřížka místo koule */
-.hb:has(.hb-static){height:auto}
-.hb:has(.hb-static) .hb-pin{position:relative}
-.hb-stage.hb-static{left:50%;top:50%;width:min(620px,92cqw);height:auto;transform:translate(-50%,-50%);perspective:none;opacity:1}
+.hb-stage.hb-static{left:50%;top:50%;width:min(620px,92cqw);height:auto;transform:translate(-50%,-50%);opacity:1}
 .hb-static .hb-sphere{position:static;transform:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.hb-static .hb-tile{position:relative;left:auto;top:auto;width:auto;transform:none;border-radius:8px}
+.hb-static .hb-tile{position:relative;left:auto;top:auto;width:auto;transform:none;border-radius:6px}
 @media (max-width:760px){
   .hb-stage.hb-static{width:calc(100% - 2 * var(--pad))}
-  .hb-static .hb-sphere{grid-template-columns:repeat(3,1fr);gap:6px}
-  .hb-static .hb-tile:nth-child(n+10){display:none}
+  .hb-static .hb-sphere{gap:6px}
 }
 .hb:has(.hb-static) .hb-hud{display:none}
 
