@@ -1,0 +1,77 @@
+/* Hero varianta C: globus s mřížkou a snímky v buňkách (WebGL, hero-c.js). Jen pro v2/hero-c/ a v2/cs/hero-c/. */
+/* hero není připíchnutá: scroll plyne normálně, globus se scrollem popožene a při odjezdu zaostává (--exit z hero-c.js) */
+@property --dim{syntax:'<number>';inherits:true;initial-value:1}
+@property --cap{syntax:'<number>';inherits:true;initial-value:1}
+.hc{--exit:0;--dim:1;transition:--dim .7s var(--ease);position:relative;z-index:1;height:100vh;height:100svh;min-height:620px;background:#fff}
+.hc-pin{position:relative;height:100%;overflow:hidden}
+/* kompozice na střed: text a tlačítka nahoře uprostřed, globus pod nimi jako kopule (poloměr a místo počítá hero-c.js) */
+.hc-copy{position:absolute;z-index:2;left:0;right:0;top:max(112px,13.5vh);margin:0 auto;width:min(880px,calc(100% - 2 * var(--pad)));text-align:center;pointer-events:none}
+.hc-copy>*{pointer-events:auto}
+.hc-copy h1{font-size:clamp(40px,4.3vw,64px);line-height:.98;margin:0 0 22px;text-wrap:balance}
+.hc-copy p{font-size:clamp(16px,1.2vw,19px);line-height:1.55;max-width:54ch;margin:0 auto;opacity:.78;text-wrap:pretty}
+.hc-copy .ctas{justify-content:center;margin-top:28px}
+/* úvod: nejdřív jen globus přes celou plochu; text vyjede, až globus klesne pod něj (třída ready z hero-c.js) */
+.hc.intro .hc-copy>*{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform 1.1s var(--out)}
+.hc.intro.ready .hc-copy>*{opacity:1;transform:none}
+.hc.intro.ready .hc-copy>p{opacity:.78}
+.hc.intro .hc-copy>:nth-child(2){transition-delay:.09s}.hc.intro .hc-copy>:nth-child(3){transition-delay:.18s}
+
+/* DNA vzor jako v úvodu Portfolia a Médií (site.js, DNAField): v obou horních rozích vedle kopule, k textu uprostřed mizí */
+.hc-dna{z-index:0;--m:radial-gradient(ellipse 24% 52% at 100% 12%,#000 0,rgba(0,0,0,.4) 45%,transparent 100%),radial-gradient(ellipse 24% 52% at 0% 12%,#000 0,rgba(0,0,0,.4) 45%,transparent 100%);
+  -webkit-mask-image:var(--m);mask-image:var(--m);opacity:calc(.5 - var(--exit) * 1.5)}
+
+/* globus: canvas přes celou plochu úvodu; poloměr a místo počítá hero-c.js podle textu (nikdy ho nepřekryje) */
+.hc-globe{position:absolute;inset:0;z-index:1;pointer-events:none;animation:hcGlobeIn 1.8s var(--out) .1s both}
+@keyframes hcGlobeIn{from{opacity:0;translate:0 7vh}}
+.hc-world{position:absolute;inset:0;transform:translateY(calc(var(--exit) * 26vh))}
+.hc-world>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:var(--dim)} /* odjezd: přechod do ztracena kreslí hero-c.js */
+
+/* přiblížení: karta vyroste ze snímku na globu, globus se ztlumí (hero-c.js) */
+.hc.focusing{--dim:.3}
+.hc-focus{position:absolute;z-index:3;margin:0;translate:-50% -50%;background:#fff;border-radius:16px;padding:8px 8px 14px;
+  box-shadow:0 30px 80px rgba(16,16,17,.16),0 0 0 1px rgba(16,16,17,.06);transform-origin:50% 50%;visibility:hidden;pointer-events:none}
+.hc-focus.on{visibility:visible}
+.hc-fimg{position:relative;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#F3F3F3}
+.hc-fimg img,.hc-fimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* fotky podle CID: černobílé se zeleným přechodem; vlastní grafika (t-own) a aplikace (t-ui) beze změny */
+.hc-fimg:not(.t-own):not(.t-ui) :is(img,video){filter:grayscale(1) contrast(1.06)}
+.hc-fimg:not(.t-own):not(.t-ui)::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(112,226,203,.6),transparent 62%);mix-blend-mode:multiply;pointer-events:none}
+.hc-fimg.t-ui{box-shadow:inset 0 0 0 1px #E7E6E3}
+.hc-fcap{margin:12px 6px 0;font-size:13px;line-height:1.55;color:var(--grey);opacity:var(--cap)}
+.hc-fcap .hc-no{color:var(--ink);font-weight:600;margin-right:6px} /* bez tečky mezi číslem a popisem: odděluje je tučné písmo */
+.hc-proj{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--mint-ink)}
+.hc-proj img{width:16px;height:16px}
+
+/* pozadí: tmavé (jako reference; jen pro porovnání přes ?bg=dark, George 21. 12. vybral světlé) */
+.hc[data-bg=dark]{background:#101011;color:#fff}
+.hc[data-bg=dark] .hc-copy p{opacity:.72}
+.hc[data-bg=dark] .hc-copy .link{color:#fff}
+.hc[data-bg=dark] .hc-focus{background:#1B1B1D;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+.hc[data-bg=dark] .hc-fcap{color:#979797}
+.hc[data-bg=dark] .hc-fcap .hc-no{color:#fff}
+.hc[data-bg=dark] .hc-proj{color:var(--mint)}
+.hc[data-bg=dark] .hc-fimg{background:#222225}
+
+/* mobil: text nahoře, globus pod ním, širší než obrazovka */
+@media (max-width:859px){
+  .hc-copy{top:calc(82px + 3svh)}
+  .hc-copy h1{font-size:clamp(30px,8.8vw,46px);margin:0 0 12px}
+  .hc-copy p{font-size:15px}
+  .hc-copy .ctas{margin-top:18px}
+  .hc-copy .ctas .btn{height:46px;padding:0 20px}
+  .hc-focus{padding:6px 6px 10px;border-radius:14px}
+  .hc-fcap{font-size:12px;margin:8px 4px 0}
+  .hc-dna{-webkit-mask-image:none;mask-image:none;display:none} /* na mobilu globus zabírá celý spodek, vzor by šel jen pod text */
+}
+@media (max-width:859px) and (max-height:700px){.hc-copy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+
+/* prefers-reduced-motion a ?rm=1: globus stojí (hero-c.js), bez náběhových animací */
+@media (prefers-reduced-motion:reduce){.hc-globe{animation:none}}
+.hc-rm .hc-globe{animation:none}
+.hc-rm .hc-world{transform:none}
+
+/* záloha bez WebGL2: statická mřížka snímků vpravo / pod textem */
+.hc-static{position:absolute;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:50%;translate:0 -50%;width:min(620px,48vw);display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hc-static img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#F3F3F3}
+.hc-static img.t-photo{filter:grayscale(1) contrast(1.06)}
+@media (max-width:859px){.hc-static{right:var(--pad);left:var(--pad);top:auto;bottom:24px;translate:none;width:auto;grid-template-columns:repeat(3,1fr);gap:6px}.hc-static img:nth-child(n+10){display:none}}
