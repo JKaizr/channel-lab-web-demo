@@ -1,0 +1,4 @@
+# Demo: indexing is off (every page also has <meta name="robots" content="noindex">).
+# Production: run _build/seo.py with INDEX=1 and SITE_URL set; this file then allows crawling and names the sitemap.
+User-agent: *
+Allow: /
