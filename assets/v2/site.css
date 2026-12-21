@@ -182,3 +182,12 @@ html{scroll-behavior:auto}
    section and on Science); a button next to a text link 24 px, so the link does not stick to the button */
 html body :is(.ctas,.close-acts,.sh-ctas,.sec-more,.team-foot){column-gap:12px!important;row-gap:12px!important}
 html body :is(.ctas,.close-acts,.sh-ctas,.sec-more,.team-foot):has(> .link){column-gap:24px!important}
+
+/* v3.6 page entrance and exit (21. 12.): the content fades in instead of appearing at once, the menu stays put.
+   CSS only, opacity and transform on the compositor, fill "backwards" so nothing is held after the animation;
+   nothing waits for JS. Exit: site.js adds .pg-out on a click to another page; the navigation is not delayed. */
+@keyframes pgIn{from{opacity:0}}
+@keyframes pgRise{from{transform:translate3d(0,16px,0)}}
+body>main,body>main~footer{animation:pgIn .6s cubic-bezier(.22,.7,.12,1) backwards}
+body>main>section:first-of-type>.wrap{animation:pgRise .9s cubic-bezier(.22,.7,.12,1) backwards}
+.pg-out body>main,.pg-out body>main~footer{opacity:0;transition:opacity .22s ease-in}

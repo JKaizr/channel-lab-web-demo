@@ -204,3 +204,21 @@ window.CL={RM,LITE,FINE,clamp,ss,decode,DNAField};
       el.focus({preventScroll:true})});
   });
 })();
+
+/* ---------- page exit + prefetch (v3.6) ----------
+   A click to another page of the site fades the content out (site.css .pg-out) while the browser is already
+   loading the next page: nothing is delayed. Back/forward from the cache removes the fade. In Chromium the next
+   page is prefetched when a link is hovered (speculation rules), so it usually arrives before the fade ends. */
+(()=>{const R=document.documentElement;
+  addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+    const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;
+    if(u.pathname===location.pathname&&u.search===location.search)return;
+    if(/\.(zip|pdf|jpe?g|png|webp|svg|mp4|webm)$/i.test(u.pathname))return;
+    R.classList.add('pg-out')});
+  addEventListener('pageshow',e=>{if(e.persisted)R.classList.remove('pg-out')});
+  if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){
+    const s=document.createElement('script');s.type='speculationrules';
+    s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/*.(zip|pdf|jpg|png|webp|mp4)'}},{not:{selector_matches:'[download],[target=_blank]'}}]},eagerness:'moderate'}]});
+    document.head.appendChild(s)}
+})();

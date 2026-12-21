@@ -13,15 +13,15 @@
 /* DNA pattern only behind the title, fading out before the photo and the hiring card */
 .pe-hero canvas.dna{height:min(560px,70%);opacity:.8;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 100%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 100%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}
 
-/* everyone in one grid (client's structure): heading with the head count, project filter, tiles */
-.pe-tiers{padding-top:16px}
+/* everyone in one grid (client's structure): project filter, then the tiles; no dividers around the filter */
+.pe-tiers{padding-top:32px}
 /* careers follows straight after: .block+.block in pages.css would drop its top padding, so both are set here */
 section.block.pe-tiers{padding-bottom:96px}
 .pe-tiers [hidden]{display:none!important}
 .pe-tiers span[id]{display:block;scroll-margin-top:96px}
 
 /* project filter: the logos are the buttons; "Channel Lab" = everyone; no sticky, wraps on narrow screens */
-.pe-fs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pe-fs{display:flex;flex-wrap:wrap;gap:8px}
 .pe-f{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .25s,background .25s}
 .pe-f img{display:block;height:28px;width:auto;filter:grayscale(1);opacity:.6;transition:opacity .25s}
 .pe-f[data-f=""] img{height:15px}
@@ -31,7 +31,7 @@ section.block.pe-tiers{padding-bottom:96px}
 .pe-f[aria-pressed="true"]{border-color:var(--ink);background:#F3F3F3}
 .pe-f[aria-pressed="true"] img{opacity:1}
 .pe-f[aria-pressed="true"] .pe-c{color:var(--ink)}
-.pe-grid{margin-top:40px}
+.pe-grid{margin-top:32px}
 
 /* everyone at one tile size */
 .ppl.sm{grid-template-columns:repeat(6,1fr);gap:24px 12px}
@@ -71,7 +71,7 @@ section.block.pe-join{padding:96px 0;border-top:1px solid var(--line);scroll-mar
   .pe-f img{height:24px}
   .pe-f[data-f=""] img{height:13px}
   .pe-f[data-f=""]{grid-column:1/-1}
-  .pe-grid{margin-top:32px}
+  .pe-grid{margin-top:24px}
   .ppl.sm{grid-template-columns:repeat(3,1fr);gap:20px 8px}
   .ppl.sm h3{font-size:13px}
   .ppl.sm span{font-size:12px}
