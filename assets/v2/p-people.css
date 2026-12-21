@@ -13,27 +13,27 @@
 /* DNA pattern only behind the title, fading out before the photo and the hiring card */
 .pe-hero canvas.dna{height:min(560px,70%);opacity:.8;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 100%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 100%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}
 
-/* company filter: the logos are the buttons; it stays in place (no sticky) and wraps on narrow screens */
-.pe-bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:72px}
-.pe-fs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+/* everyone in one grid (client's structure): heading with the head count, project filter, tiles */
+.pe-tiers{padding-top:16px}
+/* careers follows straight after: .block+.block in pages.css would drop its top padding, so both are set here */
+section.block.pe-tiers{padding-bottom:96px}
+.pe-tiers [hidden]{display:none!important}
+.pe-tiers span[id]{display:block;scroll-margin-top:96px}
+
+/* project filter: the logos are the buttons; "Channel Lab" = everyone; no sticky, wraps on narrow screens */
+.pe-fs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pe-f{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .25s,background .25s}
 .pe-f img{display:block;height:28px;width:auto;filter:grayscale(1);opacity:.6;transition:opacity .25s}
-.pe-f[data-f="cl"] img{height:15px}
+.pe-f[data-f=""] img{height:15px}
 .pe-f .pe-c{font-size:13px;font-weight:500;color:var(--grey);font-variant-numeric:tabular-nums}
 .pe-f:hover{border-color:#C9C8C4}
 .pe-f:hover img{opacity:1}
 .pe-f[aria-pressed="true"]{border-color:var(--ink);background:#F3F3F3}
 .pe-f[aria-pressed="true"] img{opacity:1}
 .pe-f[aria-pressed="true"] .pe-c{color:var(--ink)}
+.pe-grid{margin-top:40px}
 
-.pe-tiers{padding-top:48px}
-.pe-tiers .tier[id]{scroll-margin-top:96px}
-.pe-tiers [hidden]{display:none!important}
-.pe-tiers .tier.pe-first{padding-top:0}
-/* the filter band already draws a line: no second hairline above the first visible group */
-.pe-tiers .tier:first-child .tier-h,.pe-tiers .tier.pe-first .tier-h{border-top:0;padding-top:0}
-
-/* shared research and engineering team: smaller tiles */
+/* everyone at one tile size */
 .ppl.sm{grid-template-columns:repeat(6,1fr);gap:24px 12px}
 .ppl.sm .ph{border-radius:12px}
 .ppl.sm h3{margin-top:8px;font-size:14px}
@@ -42,7 +42,7 @@
 .ppl.sm .ph .li svg{width:12px;height:12px}
 
 /* careers */
-.pe-join{padding:96px 0;border-top:1px solid var(--line);scroll-margin-top:72px}
+section.block.pe-join{padding:96px 0;border-top:1px solid var(--line);scroll-margin-top:72px}
 .pe-join-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:start}
 .pe-mail{margin-top:32px}
 /* e-mail button, the same as on Science and Media (.sres-mail in p-science.css) */
@@ -66,14 +66,16 @@
 @media (max-width:820px){
   .pe-hire{padding:24px;gap:24px}
   .pe-hero canvas.dna{height:min(420px,45%);opacity:.6}
-  .pe-fs{display:grid;grid-template-columns:1fr 1fr;padding:16px 0}
+  .pe-fs{display:grid;grid-template-columns:1fr 1fr}
   .pe-f{height:44px;padding:0 14px;gap:8px;justify-content:space-between}
   .pe-f img{height:24px}
-  .pe-f[data-f="cl"] img{height:13px}
+  .pe-f[data-f=""] img{height:13px}
+  .pe-f[data-f=""]{grid-column:1/-1}
+  .pe-grid{margin-top:32px}
   .ppl.sm{grid-template-columns:repeat(3,1fr);gap:20px 8px}
   .ppl.sm h3{font-size:13px}
   .ppl.sm span{font-size:12px}
-  .pe-join{padding:64px 0}
-  .pe-tiers .tier-h{flex-direction:column;align-items:flex-start;gap:4px}
+  section.block.pe-join{padding:64px 0}
+  section.block.pe-tiers{padding-bottom:64px}
+  .pe-tiers{padding-top:16px}
 }
-.pe-tiers .textlist:not(:has(li:not([hidden]))){display:none}

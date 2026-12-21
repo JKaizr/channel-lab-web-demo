@@ -37,7 +37,7 @@
 <!-- /seo -->
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/Lufga-SemiBold.woff2" crossorigin>
 <link rel="preload" as="image" href="../assets/img/patient.jpg">
-<link rel="stylesheet" href="../assets/v2/site.css?v=43">
+<link rel="stylesheet" href="../assets/v2/site.css?v=44">
 <style>
 
 .big,.mail,.fact b,.v-stat b,.goal h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1}
@@ -633,7 +633,7 @@ cite b{color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){.path4 li{opacity:1;transform:none}.path4::after{transform:none}.car-track{scroll-behavior:auto}}
 /* ---------- v3.2: ventures, goals and press from the hp demo (port 8799), scoped to their sections ---------- */
 /* ventures: pinned horizontal track, cards open as they enter, the vision card grows into a DNA screen */
-#ventures.hx{position:relative;height:480vh;background:var(--surface);--cw:clamp(300px,27vw,420px);--ch:clamp(420px,56vh,540px)}
+#ventures.hx{position:relative;height:440vh;background:var(--surface);--cw:clamp(300px,27vw,420px);--ch:clamp(420px,56vh,540px)}
 #ventures .hx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
 #ventures .hx-bg{position:absolute;inset:0;background:#101011;opacity:0;pointer-events:none;z-index:0}
 #ventures .hx-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(20px,3.6vh,40px);width:100%}
@@ -781,6 +781,96 @@ cite b{color:var(--ink);font-weight:600}
 #press .px-ven{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px;font-size:13px;color:var(--grey)}
 @media (max-width:1024px){#press .px-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){#press .px-grid{grid-template-columns:1fr}}
+
+/* v3.5 HP review 21. 12.: founder quote joined to the stats, shorter venture cards */
+.why-q{display:grid;grid-template-columns:160px minmax(0,1fr);gap:48px;align-items:start;margin-top:96px;padding-top:64px;border-top:1px solid var(--line)}
+.why-q .portrait{width:160px;background:var(--surface)}
+.why-q blockquote{font-size:clamp(32px,3.6vw,56px)}
+.why-q cite{margin-top:24px}
+#ventures .vx-body p{font-size:18px;font-weight:500;line-height:1.35;color:#fff;margin-top:12px;max-width:22em}
+#ventures .vx-meta{margin-top:16px;padding-top:12px}
+#ventures .hxc-st{margin-left:0}
+@media (max-height:760px) and (min-width:1025px){#ventures .hxc:not(.hxc-vision) .vx-body p{display:block;font-size:16px}}
+/* goals cards (review 21. 12.: black too heavy, full light too bright). Variants for comparison: ?gx=teal (default) | graphite | light */
+/* teal: CID mint-ink as the card, lighter than the black section, text stays white */
+#goals.gx-teal .gx{background:linear-gradient(180deg,#2E5A63,#24474E);box-shadow:inset 0 0 0 1px rgba(186,255,232,.14)}
+#goals.gx-teal .gx-media{background:radial-gradient(ellipse 70% 65% at 50% 46%,rgba(186,255,232,.28),rgba(186,255,232,0) 72%);box-shadow:inset 0 -1px 0 rgba(186,255,232,.14)}
+#goals.gx-teal .gx-orb{background:#1B3A40;box-shadow:0 0 0 1.5px rgba(186,255,232,.9),0 24px 48px -20px rgba(0,0,0,.45)}
+#goals.gx-teal .gx-orb img{filter:grayscale(1) contrast(1.05)}
+#goals.gx-teal .gx-orb::before{opacity:.4}
+#goals.gx-teal .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.22),rgba(255,255,255,0) 30%)}
+#goals.gx-teal .gx-tag{background:rgba(255,255,255,.12);box-shadow:none;color:#fff}
+#goals.gx-teal .gx-body p{color:rgba(255,255,255,.78)}
+#goals.gx-teal .gx-body p small{color:rgba(255,255,255,.6)}
+#goals.gx-teal .gx-road-line{background:rgba(255,255,255,.2)}
+#goals.gx-teal .gx-road li{color:rgba(255,255,255,.9)}
+#goals.gx-teal .gx-road li b{color:rgba(255,255,255,.6)}
+#goals.gx-teal .gx-road li::before{background:#2A5259;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+/* graphite: one step lighter than the section, light mint picture area */
+#goals.gx-graphite .gx{background:#2A2A2C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#goals.gx-graphite .gx-media{background:linear-gradient(160deg,rgba(186,255,232,.85),rgba(112,226,203,.55));box-shadow:none}
+#goals.gx-graphite .gx-orb{background:#fff;box-shadow:0 0 0 2px #fff,0 24px 48px -24px rgba(46,90,99,.5)}
+#goals.gx-graphite .gx-orb img{filter:grayscale(1) contrast(1.05)}
+#goals.gx-graphite .gx-orb::before{opacity:.35}
+#goals.gx-graphite .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.3),rgba(255,255,255,0) 32%)}
+#goals.gx-graphite .gx-tag{background:#fff;box-shadow:none;color:var(--ink)}
+#goals.gx-graphite .gx-no{color:var(--ink)}
+#goals.gx-graphite .gx-body p{color:rgba(255,255,255,.72)}
+/* light: the previous round */
+#goals.gx-light .gx{background:#F3F3F3;box-shadow:none;color:var(--ink)}
+#goals.gx-light .gx-media{background:linear-gradient(160deg,rgba(186,255,232,.7),rgba(112,226,203,.35));box-shadow:none}
+#goals.gx-light .gx-orb{background:#fff;box-shadow:0 0 0 2px #fff,0 24px 48px -24px rgba(46,90,99,.5)}
+#goals.gx-light .gx-orb img{filter:grayscale(1) contrast(1.05)}
+#goals.gx-light .gx-orb::before{opacity:.35}
+#goals.gx-light .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.3),rgba(255,255,255,0) 32%)}
+#goals.gx-light .gx-tag{background:#fff;box-shadow:none;color:var(--ink)}
+#goals.gx-light .gx-no{color:var(--ink)}
+#goals.gx-light .gx-body p,#goals.gx-light .gx-body p small{color:var(--grey)}
+#goals.gx-light .gx-road-line{background:rgba(16,16,17,.12)}
+#goals.gx-light .gx-road li{color:var(--ink-2)}
+#goals.gx-light .gx-road li::before{background:#F3F3F3;box-shadow:inset 0 0 0 2px rgba(16,16,17,.2)}
+#goals.gx-light .gx-road li b{color:var(--grey)}
+#goals.gx-light .gx .btn-light{background:var(--ink);color:#fff}
+#goals.gx-light .gx .btn-light:hover{background:#000}
+#goals .gx.in .gx-road li::before{background:var(--mint);box-shadow:0 0 0 4px rgba(112,226,203,.25)}
+/* partners strip instead of the science section (review 21. 12.: show, don't tell) */
+#partners{padding:96px 0;border-top:1px solid var(--line)}
+#partners .pt-cap{text-align:center;font-size:15px;color:var(--grey)}
+#partners .plogos{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:40px 72px}
+#partners .plogos img{display:block;width:auto;filter:grayscale(1);opacity:.72;mix-blend-mode:multiply;transition:opacity .25s}
+#partners .plogos li:hover img{opacity:1}
+#partners .h-2lf img,#partners .h-fit img,#partners .h-fnmh img{height:34px}
+#partners .h-oulu img{height:58px;margin:-12px 0}#partners .h-ms img{height:48px}
+#partners .pt-more{margin-top:40px;text-align:center}
+@media (max-width:760px){#partners{padding:64px 0}#partners .plogos{gap:24px 40px}#partners .h-2lf img,#partners .h-fit img,#partners .h-fnmh img{height:28px}#partners .h-oulu img{height:46px;margin:-10px 0}#partners .h-ms img{height:38px}}
+/* goals: no giant 01/02 (the number sits in the label), even dark rhythm: the stage above is dark too, so less on top, more before the white */
+#goals.goals{padding:96px 0 128px}
+@media (max-width:1024px){#goals.goals{padding:80px 0 96px}}
+@media (max-width:760px){#goals.goals{padding:64px 0 80px}}
+/* one fixed DNA layer behind the Life stage and the goals: the pattern stays put while the ring, the heading and the boxes scroll over it.
+   It sits inside the pinned stage (under the ring), so the goals section above it turns transparent once the script runs */
+.dna-fix{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:3;background:#101011;pointer-events:none;visibility:hidden}
+#ventures .hx-stage{background:transparent}
+#goals.has-fix{background:transparent}
+#goals>.wrap{z-index:4}
+#press{position:relative;z-index:5}
+/* goal boxes rise in with the scroll, one after the other (after umanodesign.studio); no clip, no timer */
+#goals .gx{clip-path:none;transition:none}
+#goals .gx-wrap{will-change:transform,opacity}
+/* goals: more air below the boxes before the white (128 section + 64) */
+#goals .gx-grid{margin-bottom:64px}
+@media (max-width:1024px){#goals .gx-grid{margin-bottom:48px}}
+@media (max-width:760px){#goals .gx-grid{margin-bottom:32px}}
+/* venture cards: the mint tint used to stop hard at 62 % of the photo; now it fades out softly and the dark base for the text rises in small, eased steps */
+#ventures .hxc-ph::after{height:100%;background:linear-gradient(180deg,rgba(112,226,203,.55) 0%,rgba(112,226,203,.42) 30%,rgba(112,226,203,.22) 52%,rgba(112,226,203,.06) 68%,rgba(112,226,203,0) 80%);transition:opacity .6s}
+#ventures .hxc:hover .hxc-ph::after{height:100%}
+#ventures .hxc::before{background:linear-gradient(180deg,rgba(16,16,17,.22) 0%,rgba(16,16,17,0) 14%,rgba(16,16,17,0) 32%,rgba(16,16,17,.08) 40%,rgba(16,16,17,.22) 48%,rgba(16,16,17,.42) 56%,rgba(16,16,17,.62) 63%,rgba(16,16,17,.78) 70%,rgba(16,16,17,.88) 78%,rgba(16,16,17,.94) 88%,rgba(16,16,17,.96) 100%)}
+@media (min-width:761px){.why-q+.sec-more{margin-left:208px}}
+@media (max-width:760px){
+  .why-q{grid-template-columns:1fr;gap:24px;margin-top:64px;padding-top:48px}
+  .why-q .portrait{width:96px}
+  #ventures .vx-body p{font-size:16px}
+}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story,.cue{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.lead-grid .ph img{opacity:1;translate:none}.crew-list li::before{transform:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
 <noscript><style>#ventures.hx{height:auto}#ventures .hx-pin{position:relative;height:auto;padding:120px 0}#ventures .hx-track{overflow-x:auto}#ventures .hx-stage{display:none}#ventures .hxc-vision{background:#101011}#ventures .vx-body>*,#ventures .vx-go{opacity:1;transform:none}#goals .gx{clip-path:none}</style></noscript>
@@ -792,15 +882,15 @@ cite b{color:var(--ink);font-weight:600}
 <body class="hp">
 <a class="skip-link" href="#vision">Skip to content</a>
 
-<div class="mmenu" id="mmenu" hidden><nav aria-label="Mobile"><div class="mm-row"><div class="mm-top"><a href="./">home</a></div></div><div class="mm-row"><div class="mm-top"><a href="vision/">vision</a></div></div><div class="mm-row"><div class="mm-top"><a href="science/">science</a><button type="button" aria-expanded="false" aria-label="Show science pages">+</button></div><div class="mm-sub"><a href="science/#publications">Studies and milestones</a><a href="science/#research">Bring us your research</a></div></div><div class="mm-row"><div class="mm-top"><a href="portfolio/">portfolio</a><button type="button" aria-expanded="false" aria-label="Show portfolio pages">+</button></div><div class="mm-sub"><a href="portfolio/#aireen">Aireen</a><a href="portfolio/#neurona">Neurona</a><a href="portfolio/#molecula">Molecula</a><a href="portfolio/#genome-x">Genome X</a></div></div><div class="mm-row"><div class="mm-top"><a href="people/">people</a><button type="button" aria-expanded="false" aria-label="Show people pages">+</button></div><div class="mm-sub"><a href="people/#leadership">Leadership</a><a href="people/#advisors">Advisors</a><a href="people/#careers">Join us</a></div></div><div class="mm-row"><div class="mm-top"><a href="media/">media</a><button type="button" aria-expanded="false" aria-label="Show media pages">+</button></div><div class="mm-sub"><a href="media/#quotes">Quotes</a><a href="media/#podcasts">Podcasts and broadcasts</a><a href="media/#y2026">2026</a><a href="media/#y2025">2025</a><a href="media/#y2023">2023</a><a href="media/#kit">Press kit</a></div></div><div class="mm-row"><div class="mm-top"><a href="contact/">contact</a></div></div></nav><div class="mm-foot"><a class="mm-li" href="https://www.linkedin.com/company/channel-plus/" target="_blank" rel="noopener">Follow us on LinkedIn ↗</a><a class="mm-lang" href="cs/" hreflang="cs" lang="cs">Čeština</a></div></div>
+<div class="mmenu" id="mmenu" hidden><nav aria-label="Mobile"><div class="mm-row"><div class="mm-top"><a href="./">home</a></div></div><div class="mm-row"><div class="mm-top"><a href="vision/">vision</a></div></div><div class="mm-row"><div class="mm-top"><a href="science/">science</a><button type="button" aria-expanded="false" aria-label="Show science pages">+</button></div><div class="mm-sub"><a href="science/#publications">Studies and milestones</a><a href="science/#research">Bring us your research</a></div></div><div class="mm-row"><div class="mm-top"><a href="portfolio/">ventures</a><button type="button" aria-expanded="false" aria-label="Show ventures pages">+</button></div><div class="mm-sub"><a href="portfolio/#aireen">Aireen</a><a href="portfolio/#neurona">Neurona</a><a href="portfolio/#molecula">Molecula</a><a href="portfolio/#genome-x">Genome X</a></div></div><div class="mm-row"><div class="mm-top"><a href="people/">people</a><button type="button" aria-expanded="false" aria-label="Show people pages">+</button></div><div class="mm-sub"><a href="people/#leadership">Leadership</a><a href="people/#advisors">Advisors</a><a href="people/#careers">Join us</a></div></div><div class="mm-row"><div class="mm-top"><a href="media/">media</a><button type="button" aria-expanded="false" aria-label="Show media pages">+</button></div><div class="mm-sub"><a href="media/#quotes">Quotes</a><a href="media/#podcasts">Podcasts and broadcasts</a><a href="media/#y2026">2026</a><a href="media/#y2025">2025</a><a href="media/#y2023">2023</a><a href="media/#kit">Press kit</a></div></div><div class="mm-row"><div class="mm-top"><a href="contact/">contact</a></div></div></nav><div class="mm-foot"><a class="mm-li" href="https://www.linkedin.com/company/channel-plus/" target="_blank" rel="noopener">Follow us on LinkedIn ↗</a><a class="mm-lang" href="cs/" hreflang="cs" lang="cs">Čeština</a></div></div>
 <div class="mg-dim" aria-hidden="true"></div>
 <nav class="nav nav3" id="nav" aria-label="Main">
   <div class="wrap">
-    <ul><li><a class="it" href="vision/">vision</a></li><li><button class="it" type="button" data-mg="science" aria-expanded="false">science</button></li><li><button class="it" type="button" data-mg="portfolio" aria-expanded="false">portfolio</button></li></ul>
+    <ul><li><a class="it" href="vision/">vision</a></li><li><button class="it" type="button" data-mg="science" aria-expanded="false">science</button></li><li><button class="it" type="button" data-mg="portfolio" aria-expanded="false">ventures</button></li></ul>
     <a href="./" class="logo" aria-label="Channel Lab, home"><img src="../assets/brand/channel-lab-white.svg" alt="Channel Lab" width="172" height="21"></a>
     <div class="nav-r"><ul><li><button class="it" type="button" data-mg="people" aria-expanded="false">people</button></li><li><button class="it" type="button" data-mg="media" aria-expanded="false">media</button></li><li><a class="it" href="contact/">contact</a></li><li><a class="it lsw" href="cs/" hreflang="cs" lang="cs" aria-label="Česká verze">cs</a></li></ul><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mmenu" aria-label="Menu"><span></span><span></span></button></div>
   </div>
-  <div class="mg" id="mg-science"><div class="mg-main"><div class="mg-grid"><a href="science/#publications"><b>Studies and milestones</b><span>Peer-reviewed evidence and what our companies achieved.</span></a><a href="science/#research"><b>Bring us your research</b><span>How we work with scientists and hospitals.</span></a></div><a class="mg-all" href="science/">All of Science</a></div><a class="mg-card" href="contact/#science"><span class="mg-vis mg-photo"><img src="../assets/img/menu/retina.jpg" alt=""></span><span class="mg-txt"><small>For scientists and hospitals</small><b>Let's set up a clinical collaboration</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="mg" id="mg-portfolio"><div class="mg-main"><div class="mg-grid"><a href="portfolio/#aireen"><b>Aireen<img class="mg-sym" src="../assets/brand/aireen-symbol.svg" alt=""></b><span>Autonomous screening of the retina.</span></a><a href="portfolio/#neurona"><b>Neurona<img class="mg-sym" src="../assets/brand/neurona-symbol.svg" alt=""></b><span>Voice, brain imaging and cognitive AI.</span></a><a href="portfolio/#molecula"><b>Molecula<img class="mg-sym" src="../assets/brand/molecula-symbol.svg" alt=""></b><span>Every medicine in the family, checked together.</span></a><a href="portfolio/#genome-x"><b>Genome X<img class="mg-sym" src="../assets/brand/genome-symbol.svg" alt=""></b><span>Whole-genome sequencing paired with AI.</span></a></div><a class="mg-all" href="portfolio/">The whole portfolio</a></div><a class="mg-card" href="contact/#investors"><span class="mg-vis mg-grad"><span class="mg-syms"><img src="../assets/brand/aireen-symbol.svg" alt=""><img src="../assets/brand/neurona-symbol.svg" alt=""><img src="../assets/brand/molecula-symbol.svg" alt=""><img src="../assets/brand/genome-symbol.svg" alt=""></span></span><span class="mg-txt"><small>For investors and partners</small><b>Build the next company with us</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="mg" id="mg-people"><div class="mg-main"><div class="mg-grid"><a href="people/#leadership"><b>Leadership</b><span>The people who run Channel Lab and its projects.</span></a><a href="people/#advisors"><b>Advisors</b><span>Clinicians and scientists who advise us.</span></a><a href="people/#careers"><b>Join us</b><span>Doctors, scientists, engineers and designers.</span></a></div><a class="mg-all" href="people/">Everyone at Channel Lab</a></div><a class="mg-card" href="people/#careers"><span class="mg-vis mg-photo"><img src="../assets/img/menu/team.jpg" alt=""></span><span class="mg-txt"><small>Careers</small><b>We're looking for new talent and experts</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="mg" id="mg-media"><div class="mg-main"><div class="mg-grid"><a href="media/#quotes"><b>Quotes</b><span>What our people said in the press.</span></a><a href="media/#podcasts"><b>Podcasts and broadcasts</b><span>Four episodes with our doctors and scientists.</span></a><a href="media/#y2026"><b>2026</b><span>10 articles and interviews about our projects</span></a><a href="media/#y2025"><b>2025</b><span>6 articles, interviews and broadcasts</span></a><a href="media/#y2023"><b>2023</b><span>1 article</span></a><a href="media/#kit"><b>Press kit</b><span>Logos, portraits, visuals and quotes.</span></a></div><a class="mg-all" href="media/">All media</a></div><a class="mg-card" href="media/#podcasts"><span class="mg-vis mg-faces"><img src="../assets/team/people/pavlik.webp" alt=""><img src="../assets/team/people/cerman.webp" alt=""></span><span class="mg-txt"><small>Latest podcast · CzechCrunch</small><b>Earlier diagnosis, more years without symptoms</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+  <div class="mg" id="mg-science"><div class="mg-main"><div class="mg-grid"><a href="science/#publications"><b>Studies and milestones</b><span>Peer-reviewed evidence and what our companies achieved.</span></a><a href="science/#research"><b>Bring us your research</b><span>How we work with scientists and hospitals.</span></a></div><a class="mg-all" href="science/">All of Science</a></div><a class="mg-card" href="contact/#science"><span class="mg-vis mg-photo"><img src="../assets/img/menu/retina.jpg" alt=""></span><span class="mg-txt"><small>For scientists and hospitals</small><b>Let's set up a clinical collaboration</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="mg" id="mg-portfolio"><div class="mg-main"><div class="mg-grid"><a href="portfolio/#aireen"><b>Aireen<img class="mg-sym" src="../assets/brand/aireen-symbol.svg" alt=""></b><span>Autonomous screening of the retina.</span></a><a href="portfolio/#neurona"><b>Neurona<img class="mg-sym" src="../assets/brand/neurona-symbol.svg" alt=""></b><span>Voice, brain imaging and cognitive AI.</span></a><a href="portfolio/#molecula"><b>Molecula<img class="mg-sym" src="../assets/brand/molecula-symbol.svg" alt=""></b><span>Every medicine in the family, checked together.</span></a><a href="portfolio/#genome-x"><b>Genome X<img class="mg-sym" src="../assets/brand/genome-symbol.svg" alt=""></b><span>Whole-genome sequencing paired with AI.</span></a></div><a class="mg-all" href="portfolio/">All ventures</a></div><a class="mg-card" href="contact/#investors"><span class="mg-vis mg-grad"><span class="mg-syms"><img src="../assets/brand/aireen-symbol.svg" alt=""><img src="../assets/brand/neurona-symbol.svg" alt=""><img src="../assets/brand/molecula-symbol.svg" alt=""><img src="../assets/brand/genome-symbol.svg" alt=""></span></span><span class="mg-txt"><small>For investors and partners</small><b>Build the next company with us</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="mg" id="mg-people"><div class="mg-main"><div class="mg-grid"><a href="people/#leadership"><b>Leadership</b><span>The people who run Channel Lab and its projects.</span></a><a href="people/#advisors"><b>Advisors</b><span>Clinicians and scientists who advise us.</span></a><a href="people/#careers"><b>Join us</b><span>Doctors, scientists, engineers and designers.</span></a></div><a class="mg-all" href="people/">Everyone at Channel Lab</a></div><a class="mg-card" href="people/#careers"><span class="mg-vis mg-photo"><img src="../assets/img/menu/team.jpg" alt=""></span><span class="mg-txt"><small>Careers</small><b>We're looking for new talent and experts</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="mg" id="mg-media"><div class="mg-main"><div class="mg-grid"><a href="media/#quotes"><b>Quotes</b><span>What our people said in the press.</span></a><a href="media/#podcasts"><b>Podcasts and broadcasts</b><span>Four episodes with our doctors and scientists.</span></a><a href="media/#y2026"><b>2026</b><span>10 articles and interviews about our projects</span></a><a href="media/#y2025"><b>2025</b><span>6 articles, interviews and broadcasts</span></a><a href="media/#y2023"><b>2023</b><span>1 article</span></a><a href="media/#kit"><b>Press kit</b><span>Logos, portraits, visuals and quotes.</span></a></div><a class="mg-all" href="media/">All media</a></div><a class="mg-card" href="media/#podcasts"><span class="mg-vis mg-faces"><img src="../assets/team/people/pavlik.webp" alt=""><img src="../assets/team/people/cerman.webp" alt=""></span><span class="mg-txt"><small>Latest podcast · CzechCrunch</small><b>Earlier diagnosis, more years without symptoms</b></span><span class="mg-go"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </nav>
 
 <div class="stage" id="stage" aria-hidden="true">
@@ -821,10 +911,10 @@ cite b{color:var(--ink);font-weight:600}
 <section class="story" id="top" aria-label="One patient, four layers">
   <div class="story-pin" id="pin">
     <div class="ch on" data-fig="A patient" data-src="points sampled from a portrait">
-      <h1>One patient. Four layers of precision medicine.</h1>
-      <p>Channel Lab is an innovation and investment group that turns science into medical companies. Each of them reads a different layer of the same patient: the eye, the brain, the medicine cabinet and the genome.</p>
+      <h1>Welcome to more predictive healthcare.</h1>
+      <p><b>We are Channel Lab Group.</b> We develop precision medicine technologies for earlier diagnosis &amp; more precise care.</p>
       <div class="ctas">
-        <a class="btn btn-mint" href="#ventures">See the portfolio <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a class="btn btn-mint" href="#ventures">See our ventures <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="link" href="#contact">Partner with us</a>
       </div>
     </div>
@@ -832,7 +922,7 @@ cite b{color:var(--ink);font-weight:600}
       <span class="step"><b>Retina</b> · Aireen<span class="st-sym"><img class="s-l" src="../assets/brand/aireen-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="../assets/brand/aireen-symbol-white.svg" alt="" width="26" height="26"></span></span>
       <h2>The eye shows what the body hides.</h2>
       <p>The retina is the only place where we can see blood vessels and nerve tissue without a single incision. Aireen reads one photo of it on its own and flags diabetic retinopathy and signs of macular degeneration.</p>
-      <div class="fact-line">92.1% sensitivity in a real-world study of 1,274 patients <a href="#science">The study</a></div>
+      <div class="fact-line">92.1% sensitivity in a real-world study of 1,274 patients <a href="https://www.dovepress.com/comparison-of-the-aireen-system-with-telemedicine-evaluation-by-an-oph-peer-reviewed-fulltext-article-OPTH" target="_blank" rel="noopener">The study</a></div>
     </div>
     <div class="ch" data-fig="Speech waveform" data-src="points sampled from a voice signal">
       <span class="step"><b>Brain</b> · Neurona<span class="st-sym"><img class="s-l" src="../assets/brand/neurona-symbol.svg" alt="" width="26" height="26"><img class="s-d" src="../assets/brand/neurona-symbol-white.svg" alt="" width="26" height="26"></span></span>
@@ -855,18 +945,10 @@ cite b{color:var(--ink);font-weight:600}
     <div class="ch" data-fig="The patient across the care cycle" data-src="points sampled from a portrait, in colour">
       <h2>One patient. Four layers. One group that builds them.</h2>
       <p>Each company has its own leadership, brand and regulatory path. Channel Lab co-founds them, builds their teams, finances them and prepares them for certification and scale.</p>
-      <div class="ctas"><a class="btn btn-mint" href="#ventures">See the portfolio</a></div>
+      <div class="ctas"><a class="btn btn-mint" href="#ventures">See our ventures</a></div>
     </div>
 
     <div class="hud" aria-hidden="true"><span id="figNo" data-w="Fig.">Fig. 1</span> · <span id="figT">A patient</span><br><b id="figN">0</b> <span id="figS">points sampled from a portrait</span></div>
-    <div class="steps" role="group" aria-label="Story chapters">
-      <button type="button" data-go="0" aria-current="true">Patient</button>
-      <button type="button" data-go="1">Retina</button>
-      <button type="button" data-go="2">Brain</button>
-      <button type="button" data-go="3">Medication</button>
-      <button type="button" data-go="4">Genome</button>
-      <button type="button" data-go="5">Together</button>
-    </div>
     <a class="skip-story" href="#vision">Skip the story ↓</a>
     <button type="button" class="cue" id="cue"><span class="cue-t">Scroll to look closer</span><i aria-hidden="true"></i></button>
   </div>
@@ -892,81 +974,60 @@ cite b{color:var(--ink);font-weight:600}
       <div class="fact rv"><b><span data-decode>4.7</span><small>yrs</small></b><p>The average wait for a rare disease diagnosis in Europe. Children wait even longer.<small>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/38755315/" target="_blank" rel="noopener">EURORDIS Rare Barometer, Eur J Hum Genet 2024</a></small></p></div>
       <div class="fact rv"><b><span data-decode>1.1</span><small>M</small></b><p>People under 75 who died in the EU in 2022 of causes that prevention or timely treatment could have avoided.<small>Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Preventable_and_treatable_mortality_statistics" target="_blank" rel="noopener">Eurostat</a></small></p></div>
     </div>
+    <figure class="why-q">
+      <div class="portrait rv"><img src="../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></div>
+      <div>
+        <blockquote id="quote" data-lit>“Curing a chronic illness doesn't begin with a pill. It begins with when and how we read the disease.”</blockquote>
+        <cite class="rv"><b>David Navrátil</b>, founder of Channel Lab</cite>
+      </div>
+    </figure>
     <div class="sec-more rv"><a class="btn" href="vision/">Read our vision</a></div>
   </div>
 </section>
 
-<section class="band" id="founder">
-  <canvas class="dna" id="dnaBand" aria-hidden="true" data-dna='{"zone": [0.02, 0.2], "spot": 140, "k": 0.8, "words": ["EARLY", "RETINA", "GENOME", "LONGEVITY", "AIREEN", "NEURONA", "MOLECULA"]}'></canvas>
+<section class="partners" id="partners" aria-label="Research and clinical partners">
   <div class="wrap">
-    <div class="portrait rv"><img src="../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></div>
-    <div>
-      <blockquote id="quote" data-lit>“Curing a chronic illness doesn't begin with a pill. It begins with when and how we read the disease.”</blockquote>
-      <cite class="rv"><b>David Navrátil</b>, founder of Channel Lab</cite>
-    </div>
+    <p class="pt-cap rv">Research and clinical partners</p>
+    <ul class="plogos rv"><li class="h-2lf"><img src="../assets/logos/partners/2lf-uk.png" alt="Second Faculty of Medicine, Charles University" loading="lazy"></li><li class="h-fit"><img src="../assets/logos/partners/fit-ctu.svg" alt="Faculty of Information Technology, Czech Technical University in Prague" loading="lazy"></li><li class="h-fnmh"><img src="../assets/logos/partners/fnmh.png" alt="FNM+H" loading="lazy"></li><li class="h-oulu"><img src="../assets/logos/partners/university-of-oulu.png" alt="University of Oulu" loading="lazy"></li><li class="h-ms"><img src="../assets/logos/partners/microsoft-for-startups.png" alt="Microsoft for Startups" loading="lazy"></li></ul>
+    <div class="pt-more rv"><a class="link" href="science/">How we work with hospitals</a></div>
   </div>
 </section>
 
-<section class="sec sci" id="science">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="label rv">Science</span><h2 data-split>From research to the clinic.</h2></div>
-      <p class="rv">Channel Lab brings scientists, hospitals and investors together. Every company starts from research and is validated with clinicians before it reaches patients.</p>
-    </div>
-    <div class="journey" id="journey">
-      <p class="jr-cap">One path for every company. Shown here on Aireen.</p>
-      <div class="jr-line" aria-hidden="true"><i></i><b></b></div>
-      <ol class="jr">
-        <li><span class="jr-node" aria-hidden="true"></span><h3>Science</h3><p>Each company starts from research with clinicians and scientists, in neurology, ophthalmology, pharmacology and genetics.</p><span class="jr-proof"><b>Aireen</b><img src="../assets/brand/aireen-symbol.svg" alt="" width="18" height="18">Built with ophthalmologists and diabetologists on about a million retinal images.</span></li>
-        <li><span class="jr-node" aria-hidden="true"></span><h3>Company</h3><p>We co-found the company, build its team and finance it. It keeps its own leadership and brand.</p><span class="jr-proof"><b>Aireen</b><img src="../assets/brand/aireen-symbol.svg" alt="" width="18" height="18">New funding and its own team, led by CEO Jiří Kuchyňa.</span></li>
-        <li><span class="jr-node" aria-hidden="true"></span><h3>Clinic</h3><p>Products are validated with clinicians at FN Motol, Na Homolce Hospital, the Military University Hospital Prague and Charles University.</p><span class="jr-proof"><b>Aireen</b><img src="../assets/brand/aireen-symbol.svg" alt="" width="18" height="18">A real-world study of 1,274 patients, published in 2025.</span></li>
-        <li><span class="jr-node" aria-hidden="true"></span><h3>Scale</h3><p>We prepare each company for certification, a business model and new markets. The certificate and the intended purpose belong to the company.</p><span class="jr-proof"><b>Aireen</b><img src="../assets/brand/aireen-symbol.svg" alt="" width="18" height="18">EU MDR Class IIb, reimbursed in Czechia, Optomed partnership in 2026.</span></li>
-      </ol>
-    </div>
-    <a class="proof rv" href="https://www.dovepress.com/comparison-of-the-aireen-system-with-telemedicine-evaluation-by-an-oph-peer-reviewed-fulltext-article-OPTH" target="_blank" rel="noopener">
-      <span class="proof-n">92.1%</span>
-      <span class="proof-t">Sensitivity of Aireen in a real-world multicenter study of 1,274 patients, against 87.0% for ophthalmologists reading the same images.<small>Šín et al., Clinical Ophthalmology, 2025</small></span>
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6"/></svg>
-    </a>
-    <div class="sec-more rv"><a class="btn" href="science/">How we work with hospitals</a><a class="link" href="science/#research">Bring us your research</a></div>
-  </div>
-</section>
-
-<section class="hx" id="ventures" aria-label="Portfolio">
+<section class="hx" id="ventures" aria-label="Ventures">
   <div class="hx-pin">
     <div class="hx-bg" aria-hidden="true"></div>
     <div class="wrap hx-head">
-      <div><span class="label">Portfolio</span><h2 data-split>Four layers, four companies.</h2></div>
+      <div><span class="label">Ventures</span><h2 data-split>Four layers, four companies.</h2></div>
       <p>Each is its own company, with its own leadership, brand and regulatory path. We co-found them, build their teams and finance them.</p>
-      <div class="hx-side"><span class="hx-count" aria-hidden="true"><b>01</b> / 04</span><a class="link" href="portfolio/">See the whole portfolio</a></div>
+      <div class="hx-side"><a class="link" href="portfolio/">All ventures</a></div>
     </div>
     <div class="hx-track">
       <a class="hx-card hxc" id="v-aireen" href="portfolio/aireen/">
         <span class="hxc-ph"><img src="../assets/img/ventures/aireen.jpg" alt="A clinician at a retinal camera" loading="lazy"></span><canvas aria-hidden="true"></canvas>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/aireen-white.svg" alt="Aireen"></h3><span class="hxc-layer">Retina</span>
-          <p>Autonomous AI screening of the retina for diabetic retinopathy and signs of macular degeneration.</p><div class="vx-meta"><div><b data-vxnum>5,000+</b><small>patients in whom it has helped detect diabetic retinopathy</small></div><span class="hxc-st"><i></i>EU MDR Class IIb</span></div>
+          <p>Autonomous AI that reads a photo of the retina for diabetic eye disease.</p><div class="vx-meta"><span class="hxc-st"><i></i>EU MDR Class IIb</span></div>
         </div>
       </a>
       <a class="hx-card hxc" id="v-neurona" href="portfolio/neurona/">
         <span class="hxc-ph"><img src="../assets/img/ventures/neurona.jpg" alt="A patient in a scanner" loading="lazy"></span><canvas aria-hidden="true"></canvas>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/neurona-white.svg" alt="Neurona"></h3><span class="hxc-layer">Brain</span>
-          <p>Voice, brain imaging and cognitive AI that find Alzheimer's and Parkinson's earlier and follow them over time.</p><div class="vx-meta"><div><b data-vxnum>3 apps</b><small>VOX, PET and ARIA</small></div><span class="hxc-st"><i></i>Clinically validated</span></div>
+          <p>Looks for the first signs of Alzheimer's and Parkinson's in a person's voice.</p><div class="vx-meta"><span class="hxc-st"><i></i>Clinically validated</span></div>
         </div>
       </a>
       <a class="hx-card hxc" id="v-molecula" href="portfolio/molecula/">
         <span class="hxc-ph"><img src="../assets/img/ventures/molecula.jpg" alt="A hand takes a tablet from a weekly pill organizer" loading="lazy"></span><canvas aria-hidden="true"></canvas>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/molecula-white.svg" alt="Molecula"></h3><span class="hxc-layer">Medication</span>
-          <p>A free app for families that points out potential interactions and duplicates between medicines, to discuss with a doctor or pharmacist.</p><div class="vx-meta"><div><b data-vxnum>~30,000</b><small>people in its first year</small></div><span class="hxc-st"><i></i>Available in Czechia, free</span></div>
+          <p>A free app that flags possible clashes between the medicines a family takes.</p><div class="vx-meta"><span class="hxc-st"><i></i>Available in Czechia, free</span></div>
         </div>
       </a>
       <a class="hx-card hxc" id="v-genomex" href="portfolio/genome-x/">
         <span class="hxc-ph"><img src="../assets/img/ventures/genomex.jpg" alt="A scientist pipetting a sample in a laboratory" loading="lazy"></span><canvas aria-hidden="true"></canvas>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
         <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/genome-white.svg" alt="Genome X"></h3><span class="hxc-layer">Genome</span>
-          <p>Whole-genome sequencing paired with AI, for a faster diagnosis of rare diseases.</p><div class="vx-meta"><div><b data-vxnum>2025</b><small>founded, laboratory in preparation</small></div><span class="hxc-st dev"><i></i>In development</span></div>
+          <p>Whole-genome sequencing with AI, for a faster rare disease diagnosis.</p><div class="vx-meta"><span class="hxc-st dev"><i></i>In development</span></div>
         </div>
       </a>
       <a class="hx-card hxc hxc-vision" id="v-vision" href="vision/">
@@ -976,12 +1037,11 @@ cite b{color:var(--ink);font-weight:600}
         </div>
       </a>
     </div>
-    <div class="hx-stage" aria-hidden="true"><canvas class="hx-dna"></canvas><canvas class="hx-dna hx-dna-in"></canvas><div class="hx-life"><b>Life<i>.</i></b></div><p class="hx-vcap">One patient. Four layers of precision medicine.</p></div>
+    <canvas class="dna-fix" id="dnaFix" aria-hidden="true"></canvas><div class="hx-stage" aria-hidden="true"><div class="hx-life"><b>Life<i>.</i></b></div><p class="hx-vcap">One patient. Four layers of precision medicine.</p></div>
   </div>
 </section>
 
-<section class="sec goals dark-sec" id="goals">
-  <canvas class="dna" id="dnaGoals" aria-hidden="true" data-dna='{"cell": 20, "zone": [0.06, 0.94], "spot": 120, "k": 0.85, "words": ["BIOBANK", "VUS", "CRISPR", "GENOME", "FUTURE"]}'></canvas>
+<section class="sec goals dark-sec gx-teal" id="goals">
   <div class="wrap">
     <div class="gx-head">
       <span class="label">What we're building toward</span><h2 data-split>Our ultimate goals</h2>
@@ -989,41 +1049,24 @@ cite b{color:var(--ink);font-weight:600}
     </div>
     <div class="gx-grid">
       <div class="gx-wrap"><article class="gx">
-        <div class="gx-media"><div class="gx-orb"><img src="../assets/goals/biobank.png" alt="Hand entering a sample code into a phone app" loading="lazy"></div><span class="gx-tag">Genome X</span><span class="gx-no" aria-hidden="true">01</span></div>
+        <div class="gx-media"><div class="gx-orb"><img src="../assets/goals/biobank.png" alt="Hand entering a sample code into a phone app" loading="lazy"></div><span class="gx-tag">Goal 1 · Genome X</span></div>
         <div class="gx-body">
           <h3>DNA biobank</h3>
           <p>Turning variants of uncertain significance into answers. Today about a third of genetic variants in the largest public database still can't be called harmful or harmless.<small>Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10806733" target="_blank" rel="noopener">ClinVar, 2023</a></small></p>
-          <div class="gx-road"><div class="gx-road-line"><i></i></div><ol><li><b>01</b>Informed consent for every sample</li><li><b>02</b>Pseudonymized data that grows into a biobank</li><li><b>03</b>AI that classifies uncertain variants</li></ol></div>
+          <div class="gx-road"><div class="gx-road-line"><i></i></div><ol><li><b>1</b>Informed consent for every sample</li><li><b>2</b>Pseudonymized data that grows into a biobank</li><li><b>3</b>AI that classifies uncertain variants</li></ol></div>
           <a class="btn btn-light" href="vision/">Read our vision</a>
         </div>
       </article></div>
       <div class="gx-wrap"><article class="gx">
-        <div class="gx-media"><div class="gx-orb"><img src="../assets/goals/gene-editing.png" alt="Early human embryo under a microscope" loading="lazy"></div><span class="gx-tag">Research</span><span class="gx-no" aria-hidden="true">02</span></div>
+        <div class="gx-media"><div class="gx-orb"><img src="../assets/goals/gene-editing.png" alt="Early human embryo under a microscope" loading="lazy"></div><span class="gx-tag">Goal 2 · Research</span></div>
         <div class="gx-body">
           <h3>AI for gene editing prediction</h3>
           <p>Predicting whether a gene therapy will work for a specific patient, and pinpointing edits that land in the wrong place in their DNA.</p>
-          <div class="gx-road"><div class="gx-road-line"><i></i></div><ol><li><b>01</b>First release for academic research</li><li><b>02</b>Then certification for clinical use</li><li><b>03</b>In vitro validation</li></ol></div>
+          <div class="gx-road"><div class="gx-road-line"><i></i></div><ol><li><b>1</b>First release for academic research</li><li><b>2</b>Then certification for clinical use</li><li><b>3</b>In vitro validation</li></ol></div>
           <a class="btn btn-light" href="mailto:hello@channel-lab.com?subject=Gene%20editing%20research">Talk to our research team</a>
         </div>
       </article></div>
     </div>
-  </div>
-</section>
-
-<section class="sec evidence" id="track">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="label rv">Track record</span><h2 data-split>What our companies have done so far.</h2></div>
-      <p class="rv">Studies, certifications and partnerships, each linked to its source. Regulatory status always belongs to the individual project.</p>
-    </div>
-    <div class="ev-list">
-      <a class="ev rv" href="https://www.dovepress.com/comparison-of-the-aireen-system-with-telemedicine-evaluation-by-an-oph-peer-reviewed-fulltext-article-OPTH" target="_blank" rel="noopener"><time>2025</time><span class="v">Aireen</span><h4>Comparison of the Aireen system with telemedicine evaluation by an ophthalmologist: a real-world multicenter study of 1,274 patients</h4><span class="t">Study</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      <a class="ev rv" href="https://www.lupa.cz/aktuality/cesky-medicinsky-startup-ma-klinicky-overenou-funkcnost-algoritmu-hledajicich-alzheimerovu-nemoc/" target="_blank" rel="noopener"><time>2026</time><span class="v">Neurona</span><h4>Algorithms that look for Alzheimer's disease clinically validated</h4><span class="t">Validation</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      <a class="ev rv" href="https://www.lupa.cz/aktuality/ceska-umela-inteligence-bude-ve-finskych-zdravotnickych-pristrojich/" target="_blank" rel="noopener"><time>2026</time><span class="v">Aireen</span><h4>Optomed Lumo handheld fundus camera approved for integration with Aireen in the EU</h4><span class="t">Partnership</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      <a class="ev rv" href="https://cc.cz/cesky-startup-ma-dalsi-certifikaci-jeho-umela-inteligence-umi-detekovat-zavazna-ocni-onemocneni/" target="_blank" rel="noopener"><time>2023</time><span class="v">Aireen</span><h4>EU MDR Class IIb certification for diabetic retinopathy, later extended to macular degeneration</h4><span class="t cert">Certification</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-      <a class="ev rv" href="https://cc.cz/vymysleli-software-ktery-pozna-nemoc-pohledem-do-vasich-oci-ted-oznamuji-nove-miliony-i-certifikaci/" target="_blank" rel="noopener"><time>2023</time><span class="v">Aireen</span><h4>Screening reimbursed by Czech health insurers for patients with diabetes</h4><span class="t cert">Reimbursement</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    </div>
-    <div class="sec-more rv"><a class="btn" href="science/#publications">All studies and milestones</a></div>
   </div>
 </section>
 
@@ -1034,11 +1077,11 @@ cite b{color:var(--ink);font-weight:600}
       <p class="rv">Coverage in Czech media. Headlines translated from Czech.</p>
     </div>
     <div class="press-wrap">
-      <a class="pr pr-feat" href="https://forbes.cz/mobil-postaci-cesky-startup-se-snazi-z-vaseho-hlasu-vycist-alzheimera-ci-parkinsona/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/p1.webp" alt="" loading="lazy"><span class="pr-chip">Forbes Česko</span><img class="pr-sym" src="../assets/brand/neurona-symbol-white.svg" alt=""></span><span class="pr-body"><h3>“A phone is enough”: a Czech startup is trying to read Alzheimer's and Parkinson's from your voice</h3><span class="ven">Neurona</span></span></a>
+      <a class="pr pr-feat" href="https://www.hrot24.cz/clanek/ceska-ai-alzheimerova-choroba-analyza-hlasu-HzhSK" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-hrot24-neurona.webp" alt="" loading="lazy"><span class="pr-chip">Hrot24</span><img class="pr-sym" src="../assets/brand/neurona-symbol-white.svg" alt=""></span><span class="pr-body"><h3>“Czech AI wants to detect Alzheimer's before it shows. Voice analysis can help”</h3><span class="ven">Neurona</span></span></a>
       <div class="pr-list">
-      <a class="pr pr-row" href="https://cc.cz/vymysleli-software-ktery-pozna-nemoc-pohledem-do-vasich-oci-ted-oznamuji-nove-miliony-i-certifikaci/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/p2.jpg" alt="" style="object-position:50% 25%" loading="lazy"><span class="pr-chip">CzechCrunch</span><img class="pr-sym" src="../assets/brand/aireen-symbol-white.svg" alt=""></span><span class="pr-body"><h3>They built software that recognizes disease by looking into your eyes</h3><span class="ven">Aireen</span></span></a>
-      <a class="pr pr-row" href="https://cc.cz/spatne-uzivane-leky-v-cesku-zabiji-vic-lidi-nez-nehody-na-silnicich-rikaji-autori-nove-aplikace-molecula/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/p3.jpg" alt="" loading="lazy"><span class="pr-chip">CzechCrunch</span><img class="pr-sym" src="../assets/brand/molecula-symbol-white.svg" alt=""></span><span class="pr-body"><h3>Misused medicines kill more people in Czechia than road accidents, say the makers of Molecula</h3><span class="ven">Molecula</span></span></a>
-      <a class="pr pr-row" href="https://www.lupa.cz/aktuality/cesky-medicinsky-startup-ma-klinicky-overenou-funkcnost-algoritmu-hledajicich-alzheimerovu-nemoc/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/p4.jpg" alt="" loading="lazy"><span class="pr-chip">Lupa.cz</span><img class="pr-sym" src="../assets/brand/neurona-symbol-white.svg" alt=""></span><span class="pr-body"><h3>Czech medical startup has clinically validated algorithms that look for Alzheimer's</h3><span class="ven">Neurona</span></span></a>
+      <a class="pr pr-row" href="https://www.denik.cz/zdravotnictvi/cesko-zdravi-jak-kombinovat-leky-aplikace-molecula/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-denik-molecula.webp" alt="" loading="lazy"><span class="pr-chip">Deník</span><img class="pr-sym" src="../assets/brand/molecula-symbol-white.svg" alt=""></span><span class="pr-body"><h3>Are you combining your medicines correctly? A free app from Czech developers can help</h3><span class="ven">Molecula</span></span></a>
+      <a class="pr pr-row" href="https://cc.cz/lekari-casto-leci-jako-pres-kopirak-cesky-startup-na-to-jde-pres-genetiku-a-detailni-analyzu-dna/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-cc-genomex.webp" alt="" loading="lazy"><span class="pr-chip">CzechCrunch</span><img class="pr-sym" src="../assets/brand/genome-symbol-white.svg" alt=""></span><span class="pr-body"><h3>Doctors often treat patients as if by carbon copy. A Czech startup turns to genetics and detailed DNA analysis</h3><span class="ven">Genome X · Molecula · partner content</span></span></a>
+      <a class="pr pr-row" href="https://cc.cz/special/telo-jako-spickova-technologie-co-moderni-medicina-vycte-z-vasich-oci-genu-i-mozku/jeden-snimek-oka-odhali-vic-nez-ruzna-vysetreni-ai-meni-zpusob-jakym-chodime-k-lekari/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-cc-aireen.webp" alt="" loading="lazy"><span class="pr-chip">CzechCrunch</span><img class="pr-sym" src="../assets/brand/aireen-symbol-white.svg" alt=""></span><span class="pr-body"><h3>One image of the eye reveals more than several examinations. AI is changing how we see a doctor</h3><span class="ven">Aireen · partner content</span></span></a>
       </div>
     </div>
     <div class="sec-more rv"><a class="btn" href="media/#coverage">All articles and podcasts</a></div>
@@ -1084,7 +1127,7 @@ cite b{color:var(--ink);font-weight:600}
 <footer class="f3">
   <div class="wrap">
     <div class="f3-grid">
-      <div><h5>Portfolio</h5><a class="f-p" href="portfolio/aireen/">Aireen<img src="../assets/brand/aireen-symbol-white.svg" alt="" width="20" height="20"></a><a class="f-p" href="portfolio/neurona/">Neurona<img src="../assets/brand/neurona-symbol-white.svg" alt="" width="20" height="20"></a><a class="f-p" href="portfolio/molecula/">Molecula<img src="../assets/brand/molecula-symbol-white.svg" alt="" width="20" height="20"></a><a class="f-p" href="portfolio/genome-x/">Genome X<img src="../assets/brand/genome-symbol-white.svg" alt="" width="20" height="20"></a></div>
+      <div><h5>Ventures</h5><a class="f-p" href="portfolio/aireen/">Aireen<img src="../assets/brand/aireen-symbol-white.svg" alt="" width="20" height="20"></a><a class="f-p" href="portfolio/neurona/">Neurona<img src="../assets/brand/neurona-symbol-white.svg" alt="" width="20" height="20"></a><a class="f-p" href="portfolio/molecula/">Molecula<img src="../assets/brand/molecula-symbol-white.svg" alt="" width="20" height="20"></a><a class="f-p" href="portfolio/genome-x/">Genome X<img src="../assets/brand/genome-symbol-white.svg" alt="" width="20" height="20"></a></div>
       <div><h5>Company</h5><a href="vision/">Vision</a><a href="science/">Science</a><a href="people/">People</a><a href="media/">Media</a><a href="contact/">Contact</a></div>
       <div><h5>Work with us</h5><a href="mailto:hello@channel-lab.com?subject=Science%20and%20clinical%20collaboration">Research and clinics</a><a href="mailto:hello@channel-lab.com?subject=Investors%20and%20partners">Investors and partners</a><a href="mailto:hello@channel-lab.com?subject=Media">Press</a><a href="mailto:hr@channel-lab.com">Careers</a></div>
       <div><h5>Contact</h5><a href="mailto:hello@channel-lab.com">hello@channel-lab.com</a><a href="tel:+420777000200">+420 777 000 200</a><p>Vodičkova 736/17<br>110 00 Prague 1</p><a href="https://www.linkedin.com/company/channel-plus/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
@@ -1094,7 +1137,7 @@ cite b{color:var(--ink);font-weight:600}
   </div>
 </footer>
 
-<script src="../assets/v2/site.js?v=37"></script>
+<script src="../assets/v2/site.js?v=40"></script>
 <script>
 (() => {
 'use strict';
@@ -1438,9 +1481,13 @@ if(!CL)return;
 const {RM,LITE,DNAField,decode}=CL;
 const sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
 
-/* goals: the boxes are clipped to zero height before they open, so watch the unclipped wrapper */
-const gIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.firstElementChild.classList.add('in');gIO.unobserve(e.target)}}),{threshold:.15});
-D.querySelectorAll('#goals .gx-wrap').forEach(w=>RM?w.firstElementChild.classList.add('in'):gIO.observe(w));
+/* goals: the two boxes rise in with the scroll, the second a little later (after umanodesign.studio) */
+const gWraps=[...D.querySelectorAll('#goals .gx-wrap')];
+if(RM)gWraps.forEach(w=>w.firstElementChild.classList.add('in'));else{
+  const gUp=()=>{const ih=innerHeight,wide=innerWidth>1024;gWraps.forEach((w,i)=>{const top=w.getBoundingClientRect().top-(w._s||0);let q=(ih-top)/(ih*.55)-(wide?i*.14:0);q=q<0?0:q>1?1:q;const e=q*q*(3-2*q),s=(1-e)*64;
+    if(w._e!==e){w._e=e;w._s=s;w.style.opacity=e.toFixed(3);w.style.transform=e>=1?'':'translate3d(0,'+s.toFixed(1)+'px,0)'}if(e>.7)w.firstElementChild.classList.add('in')})};
+  let gQ=false;addEventListener('scroll',()=>{if(!gQ){gQ=true;requestAnimationFrame(()=>{gQ=false;gUp()})}},{passive:true});addEventListener('resize',gUp);gUp();
+}
 
 const hx=D.getElementById('ventures');
 if(!hx||!hx.classList.contains('hx'))return;
@@ -1455,14 +1502,16 @@ if(RM){hx.classList.add('hx-rm');cards.forEach(c=>c.classList.add('on'));return}
 const cardIO=new IntersectionObserver(es=>es.forEach(e=>{const on=e.intersectionRatio>.5,el=e.target;if(on&&!el.classList.contains('on'))decodeNum(el);el.classList.toggle('on',on)}),{threshold:[0,.5,.8]});
 cards.forEach(c=>cardIO.observe(c));
 
-/* DNA: a scan over the top of each open card; on the stage the rain outside the ring and mint letters inside it */
+/* DNA: a scan over the top of each open card; on the stage one field whose letters light up mint inside the ring (as in the POC) */
 const cardF=cards.filter(c=>c!==vis).map(c=>({c,f:DNAField(c.querySelector('canvas'),{cell:18,words:[c.querySelector('h3 img').alt.toUpperCase()],zone:[.15,.85],spot:120,fps:20})}));
-const [cvOut,cvIn]=stage.querySelectorAll('canvas');
-const fOut=DNAField(cvOut,{cell:20,words:['RETINA','BRAIN','MEDICATION','GENOME','PATIENT'],zone:[.08,.92],fps:30});
-const fIn=DNAField(cvIn,{cell:20,ink:'112,226,203',base:.42,spotCol:'186,255,232',fps:30});
+const fix=D.getElementById('dnaFix'),goalsEl=D.getElementById('goals');
+goalsEl.classList.add('has-fix');
+let ring={x:0,y:0,r:0,a:0},stageClip='',fixOn=false;
+/* one fixed DNA layer: inside the vision card while it grows, then behind the whole stage and the goals; letters inside the ring turn mint */
+const fOut=DNAField(fix,{words:['RETINA','BRAIN','MEDICATION','GENOME','PATIENT'],zone:[.68,.97],fade:false,focus:()=>ring});
 
-const HA=.64,HB=.86; // 0..HA the track moves, HA..HB the vision card fills the screen, HB..1 the ring fades and the goals arrive
-let max=0,P=-1,E=0,stageOn=false,ring={x:0,y:0,r:0,a:0};
+const HA=.64,HB=.86; // 0..HA the track moves, HA..HB the vision card fills the screen, HB..1 a hold; then the ring scrolls away over the fixed pattern and the goals follow
+let max=0,P=-1,E=0,stageOn=false;
 function size(){
   track.style.transform='none';
   const r=vis.getBoundingClientRect(),pr=pin.getBoundingClientRect();
@@ -1471,45 +1520,41 @@ function size(){
 function update(){
   const r=hx.getBoundingClientRect(),total=hx.offsetHeight-innerHeight,p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
   if(p===P)return;P=p;
-  const a=sm(0,HA,p),e=sm(HA,HB,p),c=sm(HB+.01,.97,p);E=e;
+  const a=sm(0,HA,p),e=sm(HA,HB,p),c=0;E=e;
   track.style.transform='translate3d('+(-max*a).toFixed(1)+'px,0,0)';
-  count.textContent='0'+Math.min(4,1+Math.floor(a*4.6));
+  if(count)count.textContent='0'+Math.min(4,1+Math.floor(a*4.6));
   const W=pin.clientWidth,H=pin.clientHeight,pr=pin.getBoundingClientRect(),q=vis.getBoundingClientRect(),k=1-e;
   const t=(q.top-pr.top)*k,l=(q.left-pr.left)*k,rr=(W-(q.right-pr.left))*k,b=(H-(q.bottom-pr.top))*k;
-  stage.style.clipPath='inset('+t.toFixed(1)+'px '+rr.toFixed(1)+'px '+b.toFixed(1)+'px '+l.toFixed(1)+'px round '+(22*k).toFixed(1)+'px)';
+  stage.style.clipPath=stageClip='inset('+t.toFixed(1)+'px '+rr.toFixed(1)+'px '+b.toFixed(1)+'px '+l.toFixed(1)+'px round '+(22*k).toFixed(1)+'px)';
   const cw=W-l-rr,ch=H-t-b,d=Math.min(cw*.62,ch*.46)*k+Math.min(cw,ch)*.42*e,cx=l+cw/2,cy=t+ch/2-ch*.17*k;
   stageOn=cw>2&&ch>2&&q.left-pr.left<W;
   life.style.transform='translate('+(cx-W/2).toFixed(1)+'px,'+(cy-H/2).toFixed(1)+'px) scale('+(Math.max(0,d)/200*(1-.35*c)).toFixed(3)+')';
   life.style.opacity=(1-c).toFixed(3);
-  cap.style.opacity=(sm(HA+.12,HB,p)*(1-sm(HB+.02,HB+.1,p))).toFixed(3);
+  cap.style.opacity=sm(HA+.12,HB,p).toFixed(3);
   bg.style.opacity=e.toFixed(3);head.style.opacity=(1-sm(HA-.04,HA+.06,p)).toFixed(3);
   const fo=1-sm(HA,HA+.08,p);cards.forEach(x=>{x.style.opacity=fo.toFixed(3);x.style.visibility=fo<.01?'hidden':''});
-  /* letters inside the ring turn mint: two fields, each masked to its side of the ring */
-  ring={x:cx,y:cy,r:Math.max(0,d/2*(1-c)),a:1-c};
-  const R=ring.r.toFixed(1),at=' at '+cx.toFixed(1)+'px '+cy.toFixed(1)+'px,',
-    mIn='radial-gradient(circle '+R+'px'+at+'#000 '+Math.max(0,ring.r-1).toFixed(1)+'px,transparent '+R+'px)',
-    mOut='radial-gradient(circle '+R+'px'+at+'transparent '+Math.max(0,ring.r-1).toFixed(1)+'px,#000 '+R+'px)';
-  cvIn.style.webkitMaskImage=cvIn.style.maskImage=mIn;
-  cvOut.style.webkitMaskImage=cvOut.style.maskImage=mOut;
 }
 let upQ=false;
-addEventListener('scroll',()=>{if(!upQ){upQ=true;requestAnimationFrame(()=>{upQ=false;update()})}},{passive:true});
+/* the fixed layer follows the card while the stage is pinned, then covers the screen down to the end of the goals */
+function fixClip(){const g=goalsEl.getBoundingClientRect(),on=(P<1?stageOn:true)&&g.bottom>0;
+  if(on)fix.style.clipPath=P<1?stageClip:'inset(0 0 '+Math.max(0,innerHeight-g.bottom).toFixed(1)+'px 0)';
+  if(on!==fixOn){fixOn=on;fix.style.visibility=on?'visible':'hidden';if(!on)fOut.clear();else kick()}}
+addEventListener('scroll',()=>{if(!upQ){upQ=true;requestAnimationFrame(()=>{upQ=false;update();fixClip()})}},{passive:true});
 addEventListener('resize',size);
-D.fonts&&D.fonts.ready.then(size);
+D.fonts&&D.fonts.ready.then(()=>{size();fixClip()});
 size();
 
 /* one loop while the section is on screen */
-let secVis=false,running=false,inOn=false;
+let secVis=false,running=false;
 function loop(t){
-  if(!secVis){running=false;return}
+  if(!secVis&&!fixOn){running=false;return}
   requestAnimationFrame(loop);
-  cardF.forEach(o=>{if(o.c.classList.contains('on'))o.f.tick(t,.5)});
-  if(stageOn){
-    fOut.tick(t,.55+.45*E);
-    if(ring.a>.01&&ring.r>2){fIn.tick(t,ring.a);inOn=true}else if(inOn){fIn.clear();inOn=false}
-  }
+  if(secVis)cardF.forEach(o=>{if(o.c.classList.contains('on'))o.f.tick(t,.5)});
+  if(fixOn){const lr=life.getBoundingClientRect();ring={x:lr.left+lr.width/2,y:lr.top+lr.height/2,r:Math.max(0,lr.width/2-4),a:lr.bottom>0&&lr.top<innerHeight?1:0};fOut.tick(t,.55+.45*E)}
 }
-new IntersectionObserver(([en])=>{secVis=en.isIntersecting;if(secVis&&!running){running=true;requestAnimationFrame(loop)}}).observe(hx);
+function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
+new IntersectionObserver(([en])=>{secVis=en.isIntersecting;if(secVis)kick()}).observe(hx);
+fixClip();
 
 /* links to a card (#v-neurona) and keyboard focus scroll the page to where that card sits on the track */
 function goCard(el,smooth){
@@ -1542,5 +1587,6 @@ const f=()=>{const r=j.getBoundingClientRect(),h=innerHeight;let p=RM?1:Math.min
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',f);f();
 })();
 </script>
+<script>/* goals card variant for comparison: ?gx=teal|graphite|light */(()=>{const v=new URLSearchParams(location.search).get("gx"),g=document.getElementById("goals");if(g&&/^(teal|graphite|light)$/.test(v||"")){g.classList.remove("gx-teal");g.classList.add("gx-"+v)}})();</script>
 </body>
 </html>

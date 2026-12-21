@@ -40,7 +40,7 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .link:hover{color:var(--mint-ink)}
 
 /* nav (brand rule: logo centred) */
-.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),1400px);border-radius:18px;overflow:hidden;background:rgba(16,16,17,.96);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),1080px);border-radius:18px;overflow:hidden;background:rgba(16,16,17,.96);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;gap:24px;max-width:none;padding:0 12px}
 .nav ul{grid-column:1;display:flex;gap:28px;font-size:15px;padding-left:14px}
 .nav ul a{position:relative;color:rgba(255,255,255,.66);transition:color .2s}

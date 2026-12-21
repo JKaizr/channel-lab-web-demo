@@ -68,69 +68,71 @@ function qFrame(){
 const ptr={x:-9999,y:-9999};addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
 let scrollingUntil=0;addEventListener('scroll',()=>{scrollingUntil=performance.now()+140},{passive:true});
 function DNAField(cv,o){
-  /* irregular field (after the client POC): every cell has its own brightness from a slow-moving noise,
-     so letters cluster and thin out; only some columns rain, with different speeds and trail lengths;
-     random cells flare up and fade; words appear now and then; the cursor lights the letters around it. */
-  o=Object.assign({cell:22,words:[],zone:[.6,.95],spot:150,fps:24,ink:'220,235,228',base:.1},o);if(LITE){o.fps=14;o.cell=Math.max(o.cell,25)}
-  const ctx=cv.getContext('2d');let W=0,Hh=0,cols=0,rows=0,grid=[],seed=null,sdF=null,nb=null,glow=null,drops=[],sparks=[],word=null,last=0,k=1,tm=Math.random()*100,dpr=1,np=0;
-  const INK=o.ink,SPOT=o.spotCol||'94,207,168';
-  const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
-  const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
-    const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
-  const newDrop=()=>({c:Math.random()*cols|0,y:-Math.random()*rows*.6,v:.05+Math.random()*.32,len:3+(Math.random()*15|0)});
-  /* performance: every letter is drawn once into a small sprite per colour and then copied with drawImage
-     (fillText per cell was the most expensive part of the site on slower machines); the noise field is
-     refreshed every third paint; no allocations per frame */
-  let sprites=new Map(),bA=null;const bcv=D.createElement('canvas'),bctx=bcv.getContext('2d');
-  function sprite(ch,col){const key=col+ch;let s=sprites.get(key);if(s)return s;
-    const n=Math.ceil(o.cell*dpr);s=D.createElement('canvas');s.width=s.height=n;const g=s.getContext('2d');
-    g.font='500 '+(Math.round(o.cell*.55)*dpr)+'px "Inter",monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgb('+col+')';g.fillText(ch,n/2,n/2);
-    sprites.set(key,s);return s}
-  function size(r){const d=Math.min(devicePixelRatio||1,1.5);r=r||cv.getBoundingClientRect();if(Math.abs(r.width-W)<2&&Math.abs(r.height-Hh)<140&&W)return;W=r.width;Hh=r.height;if(!W||!Hh)return;dpr=d;cv.width=bcv.width=W*d;cv.height=bcv.height=Hh*d;ctx.setTransform(d,0,0,d,0,0);bctx.setTransform(d,0,0,d,0,0);
-    cols=Math.ceil(W/o.cell);rows=Math.ceil(Hh/o.cell);const N=cols*rows;grid=Array.from({length:N},()=>'ACGT'[Math.random()*4|0]);
-    seed=new Float32Array(N);sdF=new Float32Array(N);for(let i=0;i<N;i++){const q=Math.random();seed[i]=q;sdF[i]=q<.16?0:o.base*(1.9+q*.8)}
-    nb=new Float32Array(N);glow=new Float32Array(N);bA=new Float32Array(N);np=0;sprites=new Map();
-    drops=Array.from({length:Math.max(3,Math.round(cols*.28))},()=>{const q=newDrop();q.y=Math.random()*rows;return q});sparks=[];word=null}
-  function newWord(){if(!o.words.length)return null;const w=o.words[Math.random()*o.words.length|0];const c0=Math.floor(cols*o.zone[0]),c1=Math.max(c0+1,Math.floor(cols*o.zone[1])-w.length);return{w,c:c0+(Math.random()*(c1-c0)|0),r:2+(Math.random()*Math.max(1,rows-4)|0),life:0}}
+  /* DNA pattern after Patrik's POC (channel-lab-poc.vercel.app/membrane, component DnaMatrix), the same on every page:
+     a full grid of A C G T, 45 columns across a screen at least 1200 px wide, rows at 0.61 of a column; brightness waves
+     run down each column at their own speed and phase and every letter keeps a faint base glow; words are typed letter
+     by letter in mint inside o.zone (share of the columns), in the part of the field that is on screen; the field fades
+     out towards the bottom (o.fade); the cursor lights the letters around it (o.spot); o.quiet dims it behind a heading; o.focus() can return a ring
+     {x,y,r,a} inside which the letters light up mint while the rest dims, as in the POC's cards-to-DNA transition.
+     Performance: letters are pre-drawn sprites in 8 brightness steps copied with drawImage, max 30 fps (15 in lite mode),
+     a frame is skipped while a touch device scrolls, static with prefers-reduced-motion. */
+  o=Object.assign({words:[],zone:[.6,.95],spot:150,fps:30,ink:'220,235,228',fade:true,rain:.5,type:.15},o);if(LITE)o.fps=15;
+  const ctx=cv.getContext('2d'),STEPS=8;
+  const rgb=s=>String(s).split(',').map(Number),inkS=String(o.ink).replace(/\s/g,''),ink=rgb(inkS);
+  const dark=.3*ink[0]+.59*ink[1]+.11*ink[2]>128,custom=!/^(220,235,228|17,19,18)$/.test(inkS);
+  const LO=custom?ink:dark?[80,80,80]:[28,40,36],HI=custom&&o.spotCol?rgb(o.spotCol):dark?[127,234,200]:[38,170,134];
+  const A0=dark?.5:.22,A1=dark?.5:.78,HIs='rgb('+HI.join(',')+')';
+  const words=(o.words||[]).map(w=>String(w).trim().toUpperCase()).filter(Boolean);
+  const hash=e=>{const t=43758.5453*Math.sin(127.1*e+311.7);return t-Math.floor(t)};
+  let W=0,Hh=0,dpr=1,cw=0,rh=0,cols=0,rows=0,chs=null,fd=null,ph=null,sp=null,sprites=[],k=1,last=0,Z=Math.random()*20,Y=0,next=.4,live=[],seed=(Math.random()*4294967296)>>>0;
+  const rnd=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296;
+  const font=px=>'400 '+px+'px ui-monospace,"SF Mono",Menlo,Consolas,monospace';
+  function makeSprites(){sprites=[];const n=Math.ceil(cw*dpr),m=Math.ceil(rh*dpr),fp=Math.max(8,Math.round(cw*.34*dpr));
+    for(let s=0;s<STEPS;s++){const q=s/(STEPS-1),col='rgb('+[0,1,2].map(i=>LO[i]+(HI[i]-LO[i])*q|0).join(',')+')',row=[];
+      for(let l=0;l<4;l++){const c=D.createElement('canvas');c.width=n;c.height=m;const g=c.getContext('2d');g.font=font(fp);g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText('ACGT'[l],n/2,m/2);row.push(c)}
+      sprites.push(row)}}
+  function size(r){if(Math.abs(r.width-W)<2&&Math.abs(r.height-Hh)<140&&W)return;W=r.width;Hh=r.height;if(!W||!Hh)return;
+    dpr=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
+    cw=Math.max(innerWidth,1200)/45;rh=cw*.608;cols=Math.ceil(W/cw)+1;rows=Math.ceil(Hh/rh)+1;const N=cols*rows;
+    chs=new Uint8Array(N);fd=new Float32Array(N);ph=new Float32Array(cols);sp=new Float32Array(cols);
+    for(let c=0;c<cols;c++){ph[c]=6.283*hash(c+1);sp[c]=.35+1.1*hash(3.7*c)}
+    const hd=o.quiet&&(cv.closest('section')||cv.parentElement).querySelector(o.quiet),hr=hd&&hd.getBoundingClientRect();
+    const hx=hr?hr.left-r.left+hr.width/2:0,hy=hr?hr.top-r.top+hr.height/2:0,ax=hr?hr.width/2+cw*2:1,ay=hr?hr.height/2+rh*2:1;
+    for(let rr=0;rr<rows;rr++)for(let c=0;c<cols;c++){const id=rr*cols+c,x=(c+.5)*cw,y=(rr+.5)*rh;chs[id]=rnd()*4|0;
+      let f=o.fade?1-.75*clamp((y/Hh-.55)/.45,0,1):1;if(hr){const d=Math.hypot((x-hx)/ax,(y-hy)/ay);f*=1-.65*clamp(1.6-d*1.2,0,1)}fd[id]=f}
+    makeSprites();live=[]}
+  function spawn(r){if(!words.length||live.length>=3)return;
+    const c0=Math.max(1,Math.floor(cols*o.zone[0])),c1=Math.min(cols-1,Math.floor(cols*o.zone[1]));
+    const r0=Math.max(1,Math.ceil((96-r.top)/rh)),r1=Math.min(rows-2,Math.floor((innerHeight-48-r.top)/rh),Math.floor(rows*.85));if(r1<r0)return;
+    const busy=new Set();live.forEach(w=>w.ids.forEach(i=>busy.add(i)));
+    for(let t=0;t<24;t++){const w=words[rnd()*words.length|0];if(w.length>c1-c0)continue;
+      const rr=r0+(rnd()*(r1-r0+1)|0),c=c0+(rnd()*(c1-c0-w.length+1)|0),ids=Array.from(w,(_,i)=>rr*cols+c+i);
+      if(ids.some(id=>[-cols-1,-cols,-cols+1,-1,0,1,cols-1,cols,cols+1].some(d=>busy.has(id+d))))continue;
+      live.push({ids,w,born:Y,life:RM?1e9:3+.09*w.length});return}}
   function paint(r){
-    const px=ptr.x-r.left,py=ptr.y-r.top,cell=o.cell,h=cell/2,SP=o.spot;
-    ctx.clearRect(0,0,W,Hh);if(k<.02)return;
-    if(!RM)tm+=.004;
-    if(!word||word.life>130)word=newWord();if(word)word.life++;
-    // patchy base: noise clusters. It drifts very slowly, so it lives in an offscreen layer where each paint
-    // redraws every third column (without the cells under the cursor and the word); the layer is copied whole
-    {const ph=np++%3;
-      for(let c=ph;c<cols;c+=3){const x=c*cell+h,dx=x-px;bctx.clearRect(c*cell,0,cell,Hh);for(let rr=0;rr<rows;rr++){const id=rr*cols+c,y=rr*cell+h;
-        const n=Math.pow(noise(c*.13+tm,rr*.13-tm*.6),1.6);nb[id]=n;let b=sdF[id]*n*k;
-        if(b<.03||(Math.abs(dx)<SP+cell&&Math.abs(y-py)<SP+cell)||(word&&rr===word.r&&c>=word.c&&c<word.c+word.w.length)){bA[id]=0;continue}
-        bA[id]=b;bctx.globalAlpha=b>1?1:b;bctx.drawImage(sprite(grid[id],INK),x-h,y-h,cell,cell)}}
-      bctx.globalAlpha=1}
-    ctx.drawImage(bcv,0,0,W,Hh);
-    // rain: a few columns at a time, each drop with its own speed and trail
-    glow.fill(0);
-    for(const dr of drops){if(!RM)dr.y+=dr.v;if(dr.y-dr.len>rows){Object.assign(dr,newDrop())}
-      for(let i=0;i<dr.len;i++){const rr=Math.floor(dr.y)-i;if(rr<0||rr>=rows)continue;const g=Math.pow(1-i/dr.len,1.8)*.7;const id=rr*cols+dr.c;if(g>glow[id])glow[id]=g}}
-    // sparks: random cells that flare up and fade
-    if(!RM&&Math.random()<cols*rows/4000)sparks.push({id:Math.random()*cols*rows|0,t:0,d:20+Math.random()*50});
-    sparks=sparks.filter(sp=>{sp.t++;const q=Math.sin(Math.PI*sp.t/sp.d);if(q*.8>glow[sp.id])glow[sp.id]=q*.8;return sp.t<sp.d});
-    const wr=word?word.r:-1,wc0=word?word.c:0,wc1=word?word.c+word.w.length:0,wq=word?Math.min(1,word.life/20)*Math.min(1,(130-word.life)/20):0;
-    for(let c=0;c<cols;c++){
-      if(Math.random()<.015)grid[(Math.random()*rows|0)*cols+c]='ACGT'[Math.random()*4|0];
-      const x=c*cell+h,dx=x-px,nearX=dx<SP&&dx>-SP;
-      for(let rr=0;rr<rows;rr++){const id=rr*cols+c,y=rr*cell+h;
-        let a=sdF[id]*nb[id],act=false;const gl=glow[id];
-        if(gl>0){act=true;if(o.base+gl*.62>a)a=o.base+gl*.62}
-        a*=k;let col=INK,ch=grid[id];
-        if(gl>.55&&seed[id]>.7)col=SPOT;
-        if(nearX){const dy=y-py;if(dy<SP&&dy>-SP){const dd=Math.sqrt(dx*dx+dy*dy);
-          if(dd<SP){act=true;const s=(1-dd/SP)*(1-dd/SP);a=Math.max(a,(.2+.8*s)*k);col=SPOT;if(Math.random()<.06*s){ch='ACGT'[Math.random()*4|0];grid[id]=ch}}}}
-        if(rr===wr&&c>=wc0&&c<wc1){act=true;ch=word.w[c-wc0];col=SPOT;a=Math.max(a,(.15+.85*wq)*Math.max(k,.5))}
-        // quiet cells are already in the base layer; active ones are drawn on top so the sum matches the old brightness
-        if(!act||a<.03)continue;const b=bA[id];if(a>1)a=1;if(a<=b)continue;ctx.globalAlpha=(a-b)/(1-b);ctx.drawImage(sprite(ch,col),x-h,y-h,cell,cell)}}
-    ctx.globalAlpha=1;
-  }
-  addEventListener('resize',()=>size());D.fonts&&D.fonts.ready.then(()=>{W=0;size()});size();
-  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(t-last<1000/o.fps)return;if(LITE&&performance.now()<scrollingUntil)return;last=t;const r=cv.getBoundingClientRect();size(r);if(W)paint(r)},clear(){if(W)ctx.clearRect(0,0,W,Hh)}};
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(k<.02)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+    live=live.filter(w=>Y<w.born+w.life+.05*w.w.length+.6);if(Y>=next){spawn(r);next=Y+.7+1.4*rnd()}
+    const on=new Map();for(const w of live)w.ids.forEach((id,i)=>{const a=clamp((Y-w.born-.09*i)/.25,0,1)*(1-clamp((Y-w.born-w.life-.05*i)/.5,0,1));if(a>0)on.set(id,a)});
+    const px=ptr.x-r.left,py=ptr.y-r.top,SP=o.spot,hw=cw/2,hh=rh/2,base=.1*.5;
+    const fc=o.focus&&o.focus(),fA=fc&&fc.r>2?fc.a:0,fR=fA?fc.r:1,fx=fA?fc.x:0,fy=fA?fc.y:0,dim=1-.35*fA;
+    for(let c=0;c<cols;c++){const x=(c+.5)*cw,dx=x-px,nearX=SP>0&&dx<SP&&dx>-SP,a2=Z*sp[c]*2+ph[c],b2=.7*Z+2*ph[c];
+      for(let rr=0;rr<rows;rr++){const id=rr*cols+c,f=fd[id];if(f<.01)continue;const y=(rr+.5)*rh;
+        let s=Math.sin(a2-.5*rr);s=s>0?s*s*s*s*s*s*s*s*s:0;const tw=base+base*Math.sin(b2+rr);if(tw>s)s=tw;
+        if(nearX){const dy=y-py;if(dy<SP&&dy>-SP){const d=Math.sqrt(dx*dx+dy*dy);if(d<SP){const q=(1-d/SP);if(q*q>s)s=q*q}}}
+        let g=1;if(fA){const ux=(x-fx)/fR,uy=(y-fy)/fR,dd=ux*ux+uy*uy;if(dd<1){const q=fA*(1-dd*.3)*(.7+.3*Math.sin(1.4*Z+ph[c]));if(q>s)s=q}else g=dim}
+        let a=(A0+s*A1)*f*k*g;if(on.has(id))a*=.15;if(a<.01)continue;ctx.globalAlpha=a>1?1:a;
+        ctx.drawImage(sprites[Math.round(s*(STEPS-1))][chs[id]],x-hw,y-hh,cw,rh)}}
+    if(on.size){ctx.font=font(Math.max(8,Math.round(cw*.34)));ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=HIs;
+      if(dark){ctx.shadowColor='rgba('+HI.join(',')+',.55)';ctx.shadowBlur=8}
+      for(const w of live)w.ids.forEach((id,i)=>{const a=clamp((Y-w.born-.09*i)/.25,0,1)*(1-clamp((Y-w.born-w.life-.05*i)/.5,0,1));if(a<=0)return;
+        ctx.globalAlpha=a*Math.max(k,.5)*fd[id]**.5;ctx.fillText(w.w[i],(id%cols+.5)*cw,(Math.floor(id/cols)+.5)*rh)});
+      ctx.shadowBlur=0}
+    ctx.globalAlpha=1}
+  addEventListener('resize',()=>{W=0});D.fonts&&D.fonts.ready.then(()=>{W=0});
+  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(last&&t-last<1000/o.fps-2)return;if(LITE&&performance.now()<scrollingUntil)return;
+      const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(!RM){Z+=dt*o.rain;Y+=dt*o.type}else if(!live.length)Y=1;
+      const r=cv.getBoundingClientRect();size(r);if(W)paint(r)},
+    clear(){if(W){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)}}};
 }
 /* canvases declared in markup: <canvas class="dna" data-dna='{"words":[...],"k":.8}'> */
 const fields=[...D.querySelectorAll('canvas[data-dna]')].map(cv=>{
