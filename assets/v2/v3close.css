@@ -1,0 +1,128 @@
+/* cross-page view transitions are off on every page: the homepage hero is revealed before a transition
+   can start, so the browser aborted it on each navigation and logged an error */
+@view-transition{navigation:none}
+/* v3: closing call to action and footer */
+.close{position:relative;overflow:hidden;background:#0B0D0C;color:#fff;padding:128px 0 96px;isolation:isolate}
+.close .flu{position:absolute;inset:-25%;z-index:-2;filter:blur(80px);opacity:.55}
+.close .flu i{position:absolute;border-radius:50%}
+.close .flu i:nth-child(1){width:46%;height:60%;left:8%;top:18%;background:#70E2CB;animation:cf1 20s ease-in-out infinite alternate}
+.close .flu i:nth-child(2){width:38%;height:50%;right:6%;top:6%;background:#2f8f7c;animation:cf2 24s ease-in-out infinite alternate}
+.close .flu i:nth-child(3){width:34%;height:44%;left:40%;bottom:0;background:#a9efe0;opacity:.6;animation:cf3 18s ease-in-out infinite alternate}
+@keyframes cf1{to{transform:translate(28%,12%) scale(1.15)}}
+@keyframes cf2{to{transform:translate(-36%,22%) scale(.85)}}
+@keyframes cf3{to{transform:translate(-22%,-26%) scale(1.2)}}
+.close canvas.dna{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.close .wrap{position:relative}
+.close-top{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}
+.close h2{font-size:clamp(48px,6.4vw,104px);line-height:.96;letter-spacing:-.03em;max-width:11em}
+.close-lead{font-size:20px;line-height:1.5;color:rgba(255,255,255,.72);max-width:28em}
+.close-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.close-acts .btn-mint{background:#70E2CB;color:#0B0D0C}
+.close-paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:80px}
+.close-paths a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:220px;padding:24px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:background .35s,border-color .35s,transform .45s cubic-bezier(.2,.7,.1,1)}
+.close-paths a:hover{background:#70E2CB;border-color:#70E2CB;color:#0B0D0C;transform:translateY(-4px)}
+.close-paths h3{font:600 22px/1.2 var(--display);letter-spacing:-.01em}
+.close-paths p{margin-top:12px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.62);transition:color .35s}
+.close-paths a:hover p{color:rgba(11,13,12,.75)}
+.close-paths .go{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.close-paths .go i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;font-style:normal;transition:transform .35s}
+.close-paths a:hover .go i{transform:rotate(-45deg)}
+.close-line{display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:rgba(255,255,255,.62)}
+.close-line a{color:#fff}
+.close-line a:hover{color:#70E2CB}
+@media (max-width:1100px){.close-paths{grid-template-columns:1fr 1fr}}
+@media (max-width:800px){.close{padding:96px 0 64px}.close-top{grid-template-columns:1fr;gap:24px}.close-paths{grid-template-columns:1fr;margin-top:48px}.close-paths a{min-height:0}}
+@media (prefers-reduced-motion:reduce){.close .flu i{animation:none}}
+/* footer: continues the dark closing section */
+footer.f3{border-top:1px solid rgba(255,255,255,.08)}
+.f3-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-top:64px}
+.f3-grid h5{margin:0 0 16px;font-size:13px;font-weight:500;color:rgba(255,255,255,.5)}
+.f3-grid a,.f3-grid p{display:block;margin:0 0 8px;color:#fff;font-size:15px;line-height:1.5}
+.f3-grid p{color:rgba(255,255,255,.72)}
+.f3-grid a:hover{color:#70E2CB}
+.f3-grid .f-p{display:flex;align-items:center;gap:10px}
+.f3-grid .f-p img{width:20px;height:20px}
+@media (max-width:800px){.f3-grid{grid-template-columns:1fr 1fr;gap:32px}}
+/* AI slop pass (homepage): no eyebrow over every section, no generic fade-ins.
+   Kept on purpose: the hero chapters, ventures track, roadmaps, quote lighting and number decoding, which explain something. */
+
+main .rv{opacity:1!important;transform:none!important;transition:none!important}
+main [data-split] .w>span{transform:none!important;transition:none!important}
+
+/* section heads: big heading on the left, the supporting line on the right, both on one baseline (editorial grid) */
+.hp main .sec-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(32px,5vw,96px);row-gap:20px;align-items:end}
+.hp main .sec-head .label{display:none}
+.hp main .sec-head h2{grid-column:1;grid-row:1;max-width:15ch;font-size:clamp(44px,5.4vw,88px);line-height:.98;letter-spacing:-.03em}
+.hp main .sec-head>p,main .sec-head>div.rv{grid-column:2;grid-row:1;max-width:38ch;align-self:end;padding-bottom:.4em}
+@media (max-width:900px){.hp main .sec-head{grid-template-columns:1fr}main .sec-head h2,.hp main .sec-head>p,main .sec-head>div.rv{grid-column:1;grid-row:auto}}
+/* research-to-clinic path: no numbering; a line fills with scroll and each stage shows a real example (Aireen) */
+.journey{--p:0;position:relative;margin-top:8px}
+.jr-cap{font-size:14px;color:var(--grey);margin-bottom:28px}
+.jr-line{position:relative;height:2px;background:var(--line);margin:0 0 0 6px}
+.jr-line i{position:absolute;inset:0;background:#0B0D0C;transform-origin:left;transform:scaleX(var(--p))}
+.jr-line b{position:absolute;top:50%;left:calc(var(--p) * 100%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#70E2CB;box-shadow:0 0 0 6px rgba(112,226,203,.25)}
+.jr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.jr li{position:relative;padding-top:36px;color:var(--grey);transition:color .5s}
+.jr-node{position:absolute;left:0;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:border-color .4s,background .4s}
+.jr li.on .jr-node{border-color:#0B0D0C;background:#0B0D0C}
+.jr h3{font:600 clamp(28px,2.6vw,40px)/1 var(--display);letter-spacing:-.02em;color:#b9bcbf;transition:color .5s}
+.jr li.on h3{color:#0B0D0C}
+.jr p{margin-top:14px;font-size:15px;line-height:1.55;max-width:30ch}
+.jr li.on p{color:#46494d}
+.jr-proof{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:#0B0D0C;opacity:0;transform:translateY(8px);transition:opacity .5s .15s,transform .6s .15s}
+.jr-proof img{flex:none;margin-top:1px}
+.jr li.on .jr-proof{opacity:1;transform:none}
+@media (max-width:900px){.jr-line{display:none}.jr{grid-template-columns:1fr;gap:0;border-left:2px solid var(--line);margin-left:6px}.jr li{padding:0 0 32px 28px}.jr-node{left:-8px;top:6px}}
+/* buttons: one primary action per view in mint, everything else secondary (outline) */
+main .btn{background:transparent;color:#0B0D0C;box-shadow:inset 0 0 0 1.5px #0B0D0C;transition:background-color .25s,color .25s,box-shadow .25s,transform .25s}
+main .btn:hover{background:#0B0D0C;color:#fff}
+main .btn.btn-mint,.close .btn.btn-mint{background:#70E2CB;color:#0B0D0C;box-shadow:none}
+main .btn.btn-mint:hover,.close .btn.btn-mint:hover{background:#0B0D0C;color:#70E2CB}
+.close .btn.btn-mint:hover{background:#fff;color:#0B0D0C}
+main .dark-sec .btn,main .btn.btn-light,.close .btn.btn-out{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+main .dark-sec .btn:hover,main .btn.btn-light:hover,.close .btn.btn-out:hover{background:#fff;color:#0B0D0C;box-shadow:inset 0 0 0 1.5px #fff}
+main .btn:active,.close .btn:active{transform:scale(.98)}
+main .btn:focus-visible,.close .btn:focus-visible{outline:2px solid #2fc4a5;outline-offset:3px}
+/* closing section: ink first, mint only as a soft light */
+.close .flu{opacity:.32}
+.close .flu i:nth-child(1){background:#2f8f7c}
+.close .flu i:nth-child(2){background:#1b3d36}
+.close .flu i:nth-child(3){background:#70E2CB;opacity:.35}
+.close-paths a{background:rgba(255,255,255,.04)}
+
+/* no eyebrows above section headings anywhere on the homepage: the heading says it */
+.hp main .label{display:none!important}
+/* closing section, calmer: ink with a faint light, mint only on interaction */
+.close .flu{opacity:.18}
+.close .flu i:nth-child(1){background:#3a4a47}
+.close .flu i:nth-child(2){background:#1a2422}
+.close .flu i:nth-child(3){background:#70E2CB;opacity:.22}
+.close canvas.dna{opacity:.35}
+/* CID: Lufga only from 32 px, the path titles are set in Inter */
+.close-paths h3{font-family:var(--font)!important;letter-spacing:-.01em}
+/* closing section and footer, airier (21. 12.): the call to action gets equal room above and below
+   and a heading that fits in three lines; the footer is its own block with a calm column rhythm,
+   the wordmark stays bottom right (brand rule) with clear space above it. Spacing scale only. */
+.close{padding:128px 0}
+.close h2{font-size:clamp(44px,5.2vw,80px);line-height:1;max-width:none}
+.close-top{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px}
+footer.f3{padding:0 0 32px}
+.f3-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 32px;padding-top:96px}
+.f3-grid>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.f3-grid h5{margin:0 0 8px}
+.f3-grid a,.f3-grid p{margin:0}
+.f3 .f-logo{padding:128px 0 0}
+.f3 .f-bottom{margin-top:48px;padding-top:24px}
+.f3 .f-bottom a{white-space:nowrap}
+@media (max-width:1100px){.f3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){
+  .close{padding:96px 0}
+  .close h2{font-size:40px}
+  .close-top{grid-template-columns:1fr;gap:24px}
+  .f3-grid{gap:40px 24px;padding-top:64px}
+  .f3-grid>div:last-child{grid-column:1/-1}
+  .f3 .f-logo{padding:80px 0 0}
+  .f3 .f-bottom{flex-direction:column;gap:12px;margin-top:40px}
+}
+.f3 .f-up{margin-left:24px}
+@media (max-width:800px){.f3 .f-up{display:block;width:max-content;margin:12px 0 0}}

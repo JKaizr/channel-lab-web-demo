@@ -1,0 +1,76 @@
+/* v3: menu after the client demo (dark bar, lowercase, mint dot, mega panels) */
+.nav.nav3{overflow:visible}
+.nav3 ul{gap:28px;list-style:none;margin:0;padding-left:14px}
+.nav3 .nav-r ul{padding-left:0;display:flex;gap:28px;align-items:center}
+.nav3 .it{background:none;border:0;padding:8px 12px;margin:0 -12px;border-radius:999px;font:inherit;font-size:15px;color:rgba(255,255,255,.66);cursor:pointer;display:inline-flex;align-items:baseline;transition:color .2s,background .2s;text-decoration:none}
+.nav3 .it:hover,.nav3 .it[aria-expanded="true"],.nav3 .it[aria-current]{color:#fff}
+/* the open item gets a pill, the current page keeps the mint dot, so the two never look alike */
+.nav3 .it[aria-expanded="true"]{background:rgba(255,255,255,.1)}
+.nav3 .it[aria-current]::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);margin-left:4px;position:static;transform:none}
+.nav3 .nav-r{gap:28px;padding-right:14px}
+/* mega panel: links on the left, a card with a photo and one call to action on the right */
+.mg{position:absolute;left:0;right:0;top:calc(100% + 8px);background:rgba(16,16,17,.97);border-radius:22px;padding:32px;display:grid;grid-template-columns:1fr minmax(300px,360px);gap:48px;color:#fff;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .35s cubic-bezier(.2,.7,.1,1),visibility .22s;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.mg::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.mg.open{opacity:1;visibility:visible;transform:none}
+.nav3.mg-sw .mg{transform:none;transition:opacity .16s,visibility .16s}
+.mg-main{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
+.mg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;align-content:start}
+.mg-grid a{display:block;border-radius:12px;padding:12px;margin:-12px;transition:background .2s}
+.mg-grid a:hover,.mg-grid a:focus-visible{background:rgba(255,255,255,.07)}
+.mg-grid b{display:flex;align-items:center;gap:6px;font-weight:600}
+.mg-grid .mg-sym{width:16px;height:16px;filter:invert(1)}
+.mg-grid span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)}
+.mg-all{display:block;border-radius:12px;padding:16px 20px;background:rgba(255,255,255,.06);font-size:15px;font-weight:600;color:#fff;transition:background .2s}
+.mg-all:hover,.mg-all:focus-visible{background:rgba(255,255,255,.12)}
+.mg-card{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;color:#fff;isolation:isolate}
+.mg-vis{position:absolute;inset:0;z-index:-1}
+.mg-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,16,17,.86) 0%,rgba(16,16,17,.35) 45%,rgba(16,16,17,0) 70%)}
+.mg-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+/* black and white photo with a green detail (brief): mint light from the bottom */
+.mg-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(112,226,203,.5),rgba(112,226,203,0) 55%);mix-blend-mode:multiply;pointer-events:none}
+.mg-card:hover .mg-photo img{transform:scale(1.04)}
+.mg-grad{background:linear-gradient(135deg,#BAFFE8,#70E2CB)}
+.mg-grad::after{display:none}
+.mg-card:has(.mg-grad){color:#101011}
+.mg-card:has(.mg-grad) .mg-txt small{color:rgba(16,16,17,.68)}
+.mg-card:has(.mg-grad) .mg-go{background:#101011;color:#fff}
+.mg-card:has(.mg-grad):hover .mg-go{background:#fff;color:#101011}
+.mg-grad .mg-syms{position:absolute;top:24px;left:24px;display:flex;gap:10px}
+.mg-grad .mg-syms img{width:36px;height:36px}
+.mg-faces{background:radial-gradient(70% 80% at 50% 70%,#2E5A63 0%,#101011 75%);display:flex;justify-content:center;align-items:flex-end;gap:0}
+.mg-faces img{width:46%;height:auto;margin:0 -4%;filter:grayscale(1);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.mg-card:hover .mg-faces img{transform:translateY(-4px)}
+.mg-txt{position:absolute;left:20px;right:72px;bottom:18px;display:flex;flex-direction:column;gap:4px}
+.mg-txt small{font-size:13px;line-height:1.35;color:rgba(255,255,255,.72)}
+.mg-txt b{font-size:18px;line-height:1.3;font-weight:600}
+.mg-go{position:absolute;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;background:#fff;color:#101011;display:grid;place-items:center;transition:background .25s,transform .25s}
+.mg-card:hover .mg-go,.mg-card:focus-visible .mg-go{background:var(--mint);transform:translateX(2px)}
+/* page behind an open panel is dimmed; a click there closes it */
+.mg-dim{position:fixed;inset:0;z-index:38;background:rgba(16,16,17,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mg-dim.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.mg,.mg-photo img,.mg-faces img,.mg-go{transition:none}.mg{transform:none}}
+@media (max-width:1180px){.mg{grid-template-columns:1fr}.mg-card{display:none}.nav3 ul,.nav3 .nav-r ul{gap:18px}}
+@media (max-width:1024px){.mg,.mg-dim{display:none}.nav3 .nav-r ul{display:none}}
+/* mobile menu rows with sub-pages */
+.mmenu nav .mm-row{border-bottom:1px solid rgba(255,255,255,.12)}
+.mmenu nav .mm-top{display:flex;justify-content:space-between;align-items:center}
+.mmenu nav .mm-top a{font-size:34px;line-height:1.3;padding:6px 0}
+.mmenu nav .mm-top button{background:none;border:0;color:#fff;font-size:28px;width:44px;height:44px;cursor:pointer;transition:transform .3s}
+.mmenu nav .mm-top button[aria-expanded="true"]{transform:rotate(45deg)}
+.mmenu nav .mm-sub{display:none;padding:0 0 16px}
+.mmenu nav .mm-sub.open{display:block}
+.mmenu nav .mm-sub a{display:block;font:400 17px/1.5 var(--text,Inter,sans-serif);letter-spacing:0;color:rgba(255,255,255,.7);padding:6px 0}
+.mmenu .mm-li{display:inline-flex;align-self:flex-start;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 20px;font-weight:600;color:#fff}
+/* photos: black and white with a green detail (client brief) */
+.v-img img,.vfloat img,.vcard .ph img,.hero-media img{filter:grayscale(1) contrast(1.05)}
+.v-img,.vcard .ph,.hero-media{position:relative}
+.v-img::after,.vcard .ph::after,.hero-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,rgba(112,226,203,.55),transparent);mix-blend-mode:multiply;pointer-events:none;transition:height .5s}
+.vrow:hover .v-img::after,.vcard:hover .ph::after{height:100%}
+/* generated imaging (formula, waveform, sequence) keeps its mint and is shown whole */
+.v-img img[src*="/gen/"],.vfloat img[src*="/gen/"],.vcard .ph img[src*="/gen/"],.hero-media img[src*="/gen/"]{filter:none;object-fit:contain;background:#101011;padding:8%}
+.v-img:has(img[src*="/gen/"])::after,.vcard .ph:has(img[src*="/gen/"])::after,.hero-media:has(img[src*="/gen/"])::after{display:none}
+/* v3.1: language switch */
+.nav3 .lsw{font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;margin-left:-8px}
+.nav3 .lsw:hover{border-color:#fff}
+.mmenu .mm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.mmenu .mm-lang{font-size:17px;font-weight:600;color:#fff;border-bottom:1.5px solid var(--mint);padding-bottom:2px}

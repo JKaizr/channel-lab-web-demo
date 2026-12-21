@@ -1,0 +1,194 @@
+/* Media page (v3.3, 21. 12. 2026), following the developer's demo: quotes slider, podcast slider,
+   coverage cards with the outlet's name (no publisher photos), light press kit, expert section.
+   Loaded only by /media/ (EN and CS). */
+
+.m-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- sliders: a track that moves sideways (drag, swipe, touchpad, arrows, dots); all slides are as tall
+   as the tallest, so the page does not jump; vertical scrolling stays with the browser (script in build_press) */
+.m-slider{outline:none}
+.m-slider:focus-visible{outline:2px solid var(--mint);outline-offset:8px;border-radius:24px}
+.m-view{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.m-drag .m-view{cursor:grabbing}
+.m-view img{-webkit-user-drag:none}
+.m-stack{display:flex;transition:transform .6s var(--out)}
+.m-drag .m-stack{transition:none}
+.m-slide{flex:0 0 100%;min-width:0;transition:opacity .4s}
+.m-slide[aria-hidden=true]{opacity:.25}
+.m-dots{display:flex;justify-content:center;gap:4px;margin-top:32px}
+.m-dots button{width:24px;height:24px;display:grid;place-items:center}
+.m-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .4s var(--out),background .3s}
+.m-dots button[aria-current=true]::before{width:24px;background:var(--ink)}
+.m-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:32px}
+.m-nav .m-dots{margin-top:0}
+.m-prev,.m-next{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,background .2s}
+.m-prev:hover,.m-next:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.m-next svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.m-stack{transition:none}}
+
+/* outlet tag and small portraits above a quote or an episode */
+.m-q-top{display:flex;align-items:center;gap:8px}
+.m-outlet-tag{display:inline-flex;align-items:center;height:48px;padding:0 16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.m-av{width:48px;height:48px;border-radius:12px;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.04);background:radial-gradient(75% 75% at 50% 38%,#BAFFE8 0%,#E2FBF2 45%,#F3F3F3 85%)}
+
+/* ---------- quotes */
+.m-quotes{padding-top:0}
+.m-q{margin:0;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center;max-width:960px;margin-inline:auto}
+.m-q blockquote{font-size:clamp(32px,3.4vw,48px);line-height:1.1;letter-spacing:-.025em;max-width:26ch}
+.m-q figcaption{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;color:var(--grey)}
+.m-q figcaption b{color:var(--ink);font-weight:600}
+.m-q figcaption .link{margin-top:8px;color:var(--ink)}
+.m-q figcaption small{font-size:13px}
+
+/* ---------- podcasts and broadcasts: grey panel as in the demo. The preview is our own picture of the
+   people in the piece (portraits from the People page), never the publisher's thumbnail. */
+.m-pods{padding:48px;border-radius:32px;background:var(--surface)}
+.m-pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.m-pod-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.m-pod-kind{font-size:14px;font-weight:600;color:var(--mint-ink)}
+.m-pod h2{font-size:clamp(32px,3vw,44px);line-height:1.06;letter-spacing:-.02em;max-width:20ch}
+.m-pod-who{font-size:15px;color:var(--grey);margin-top:-8px}
+.m-pod-prev{position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:radial-gradient(70% 60% at 50% 100%,rgba(112,226,203,.55),rgba(112,226,203,0) 70%),#101011}
+.m-pod-faces{position:absolute;left:0;right:0;bottom:0;height:86%;display:flex;justify-content:center;align-items:flex-end}
+.m-pod-faces img{height:100%;width:auto;filter:grayscale(1) contrast(1.05);margin:0 -4%}
+.m-pod-faces.n3 img{height:84%}
+.m-pod-faces.n1 img{height:100%}
+.m-pod-logo{position:absolute;left:16px;top:16px;z-index:2}
+.m-pod-play{position:absolute;right:16px;bottom:16px;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);transition:background .3s,transform .4s var(--out)}
+.m-pod-cap{position:absolute;left:68px;top:16px;height:40px;display:flex;align-items:center;z-index:2;font-size:13px;font-weight:600;color:#fff}
+.m-pod-prev:hover .m-pod-play{background:var(--mint);transform:scale(1.06)}
+.m-tabs{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.m-tabs button{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;text-align:left;font-size:13px;color:var(--grey);border:1px solid transparent;transition:background .3s,border-color .3s}
+.m-tabs button>span:last-child{display:flex;flex-direction:column}
+.m-tabs button b{font-size:15px;font-weight:600;color:var(--ink)}
+.m-tabs button:hover{border-color:var(--line);background:#fff}
+.m-tabs button[aria-current=true]{background:#fff;border-color:var(--ink)}
+
+/* ---------- coverage cards */
+.m-cov-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+.m-filter{display:flex;align-items:center;gap:16px}
+.m-select{position:relative;display:block}
+.m-select::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.m-select select{appearance:none;-webkit-appearance:none;height:48px;padding:0 48px 0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer}
+.m-select select:hover{border-color:var(--ink)}
+.m-select select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.m-count{font-size:14px;color:var(--grey);white-space:nowrap}
+.m-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.m-card{display:flex;flex-direction:column;gap:16px;min-height:240px;padding:24px;border:1px solid var(--line);border-radius:24px;background:#fff;transition:border-color .3s,box-shadow .3s}
+.m-card:hover{border-color:var(--ink)}
+.m-card[hidden]{display:none}
+.m-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.m-outlet{display:inline-flex;align-items:center;height:40px;padding:0 12px;border-radius:10px;background:var(--surface);font-size:14px;font-weight:700;letter-spacing:-.01em}
+.m-card time{font-size:13px;color:var(--grey);font-variant-numeric:tabular-nums}
+.m-card h3{font-size:17px;font-weight:600;line-height:1.35}
+.m-card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.m-card-foot{margin-top:auto;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--grey)}
+.m-part{color:var(--mint-ink);font-weight:600}
+
+/* ---------- press kits as in Figma ("Download Channel Lab Media Kits"): a dark panel inside the page,
+   a cover for each kit in the CID palette, what is inside and the download. The expert section keeps it
+   apart from the dark closing section and footer. */
+.m-kit-panel{padding:80px 48px;border-radius:32px;background:#101011;color:#fff}
+.m-kit-panel .h2{margin:0 auto 64px;text-align:center;max-width:18ch;color:#fff}
+.m-kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+.m-kit-n{display:block;margin-bottom:12px;font-size:15px;color:rgba(243,243,243,.6)}
+.m-kit-card{display:flex;gap:24px;padding:16px;border-radius:24px;border:1px solid rgba(255,255,255,.22);transition:border-color .3s,background .3s}
+.m-kit-card:hover{border-color:var(--mint);background:rgba(112,226,203,.06)}
+.m-cover{position:relative;flex:none;align-self:flex-start;width:112px;aspect-ratio:112/148;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;box-shadow:0 12px 24px rgba(0,0,0,.35);transition:transform .5s var(--out)}
+.m-kit-card:hover .m-cover{transform:translateY(-4px)}
+.cv-white{background:#fff;color:var(--ink)}
+.cv-black{background:#101011;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 12px 24px rgba(0,0,0,.35)}
+.cv-cl{position:absolute;right:8px;top:10px;width:40px;height:auto}
+.cv-logo{width:72px;height:auto}
+.cv-t{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:600;line-height:1.2}
+/* the key visual's open ring: gradient BAFFE8 -> 70E2CB with a gap, as in the logo manual */
+.cv-ring{position:relative;display:grid;place-items:center;width:64px;height:64px}
+.cv-ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 40deg,#BAFFE8,#70E2CB 320deg,transparent 320deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
+.cv-dot{width:24px;height:24px;border-radius:50%;background:#70E2CB}
+.cv-syms{display:grid;grid-template-columns:repeat(2,16px);gap:4px}
+.cv-syms img{width:16px;height:16px}
+.m-kit-body{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:8px 0;min-width:0}
+.m-kit-body ul{margin:0;padding-left:18px;list-style:disc;font-size:15px;line-height:1.5;color:rgba(243,243,243,.86)}
+.m-kit-dl{display:flex;flex-direction:column;font-size:15px;font-weight:600}
+.m-kit-dl small{font-size:13px;font-weight:400;color:rgba(243,243,243,.55)}
+.m-kit-card:hover .m-kit-dl{color:var(--mint)}
+
+/* e-mail button, the same as on the Science page (.sres-mail in p-science.css) */
+.sres-mail{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:600;transition:box-shadow .2s}
+.sres-mail i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint-soft);font-style:normal;color:#101011}
+.sres-mail:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* ---------- experts: text and e-mail left, portraits on rings right (demo) */
+.m-exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.m-exp-txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.m-exp-txt .intro{margin-top:0}
+.m-orbit{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.m-ring{position:absolute;border-radius:50%;border:1px dashed #C9C8C4}
+.m-ring1{inset:6%}
+.m-ring2{inset:26%;border-style:solid;border-color:var(--line)}
+.m-ex{position:absolute;margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:128px;transform:translate(-50%,-50%)}
+.m-ex-ph{display:block;width:88px;height:96px;border-radius:16px;overflow:hidden;background:radial-gradient(85% 65% at 50% 36%,#D2FCEE 0%,#EAFBF4 42%,#F3F3F3 78%);box-shadow:0 0 0 4px #fff}
+.m-ex-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:grayscale(1) contrast(1.04)}
+.m-ex figcaption{font-size:12px;line-height:1.3;color:var(--grey)}
+.m-ex figcaption b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.m-ex0{left:50%;top:50%;width:160px}
+.m-ex0 .m-ex-ph{width:128px;height:140px;border-radius:20px}
+.m-ex1{left:16%;top:22%}
+.m-ex2{left:86%;top:30%}
+.m-ex3{left:30%;top:86%}
+
+@media (max-width:1024px){
+  .m-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-kits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-pod{grid-template-columns:1fr;gap:32px}
+  .m-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-exp{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  /* Lufga only from 32 px: long quotes on phones switch to Inter */
+  .m-q blockquote{font-family:var(--font);font-size:24px;line-height:1.3;letter-spacing:-.01em}
+  .m-pods{padding:24px;border-radius:24px}
+  .m-tabs{margin-top:24px}
+  .m-tabs button{padding:8px;gap:8px}
+  .m-tabs .m-tab-logo{display:none}
+  .m-cards{grid-template-columns:1fr}
+  .m-filter{width:100%}
+  .m-select{flex:1}
+  .m-select select{width:100%}
+  .m-card{min-height:0}
+  .m-kit-panel{padding:48px 16px 24px;border-radius:24px}
+  .m-kit-panel .h2{margin-bottom:40px}
+  .m-kits{grid-template-columns:1fr;gap:24px}
+  .m-kit-card{gap:16px;padding:12px}
+  .m-cover{width:88px}
+  .cv-logo{width:60px}
+  .cv-cl{width:32px}
+  .cv-ring{width:52px;height:52px}
+  .cv-dot{width:20px;height:20px}
+  .m-kit-body ul{font-size:14px}
+  .m-ex{width:104px}
+  .m-ex-ph{width:64px;height:70px;border-radius:12px}
+  .m-ex0{width:120px}
+  .m-ex0 .m-ex-ph{width:96px;height:106px}
+  .m-ex figcaption{font-size:11px}
+  .m-ex figcaption b{font-size:12px}
+}
+
+/* outlet logos (from the demo): square marks fill the tile, wordmarks sit on white */
+.m-logo{padding:0;background:#fff;overflow:hidden}
+.m-logo img{display:block}
+.m-logo-sq{width:40px;border-radius:10px}
+.m-logo-sq img{width:100%;height:100%;object-fit:cover}
+.m-logo-wm{padding:0 12px;border:1px solid var(--line)}
+.m-logo-wm img{height:16px;width:auto;max-width:88px}
+.m-outlet-tag.m-logo-sq{width:48px;border-radius:12px}
+.m-outlet-tag.m-logo-wm{background:#fff;border:1px solid var(--line)}
+.m-outlet-tag.m-logo-wm img{height:18px}
+.m-pod-logo.m-logo-sq,.m-tab-logo.m-logo-sq{width:40px;height:40px}
+.m-tab-logo{flex:none;display:inline-flex;align-items:center;height:40px;border-radius:10px}
+.m-tab-logo.m-logo-wm{padding:0 8px}
+.m-tab-logo.m-logo-wm img{height:12px;max-width:56px}
+.m-pod-logo.m-logo-wm{display:inline-flex;align-items:center;height:40px;border-radius:10px;border:0}
+.m-outlet-tag.m-logo-sq,.m-outlet.m-logo-sq{height:auto;aspect-ratio:1}
+.m-outlet.m-logo-sq{width:40px;padding:0}
+.m-outlet-tag.m-logo-sq{padding:0}

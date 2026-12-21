@@ -1,0 +1,34 @@
+/* v3 subpages: the homepage rules carried over (buttons, headings without eyebrows, no AI numbering) */
+
+/* buttons: secondary outline by default, mint only for the primary action */
+html body .btn{background:transparent;color:#0B0D0C;box-shadow:inset 0 0 0 1.5px #0B0D0C;border:0;transition:background-color .25s,color .25s,box-shadow .25s,transform .25s}
+html body .btn:hover{background:#0B0D0C;color:#fff}
+html body .btn.btn-mint{background:#70E2CB;color:#0B0D0C;box-shadow:none}
+html body .btn.btn-mint:hover{background:#0B0D0C;color:#70E2CB}
+html body .close .btn.btn-mint:hover{background:#fff;color:#0B0D0C}
+html body .dark .btn,html body .dark-sec .btn,html body .next .btn,html body .btn.btn-light,html body .close .btn.btn-out{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+html body .dark .btn:hover,html body .dark-sec .btn:hover,html body .next .btn:hover,html body .btn.btn-light:hover,html body .close .btn.btn-out:hover{background:#fff;color:#0B0D0C;box-shadow:inset 0 0 0 1.5px #fff}
+html body .btn:active{transform:scale(.98)}
+html body .btn:focus-visible{outline:2px solid #2fc4a5;outline-offset:3px}
+
+/* sections: no small eyebrow next to the heading. The statement heading leads, full width, like the homepage.
+   Where a section has no statement heading, its label becomes the heading. */
+.sub .rail{display:block}
+.sub .rail>.label{display:none}
+.sub .rail:not(:has(> .r h2))>.label{display:block;font:600 clamp(32px,3.4vw,52px)/1.02 var(--display);letter-spacing:-.025em;color:var(--ink);padding:0;margin:0 0 32px;max-width:18ch}
+.sub .dark-sec .rail:not(:has(> .r h2))>.label,.sub .dark .rail:not(:has(> .r h2))>.label{color:#fff}
+.sub .rail>.label::before{display:none!important}
+.sub .rail>.r{max-width:none}
+.sub .rail>.r>h2,.sub .rail .r>.h2{font-size:clamp(40px,4.8vw,80px);line-height:.98;letter-spacing:-.03em;max-width:16ch}
+.sub .rail .intro,.sub .rail .prose{max-width:62ch}
+/* page hero: no eyebrow above the page title (the venture hero keeps its logo line) */
+.sub .phero .label:not(.sym){display:none}
+/* AI-style numbering (01, 02 …) off: the order is clear from the list itself */
+.sub .acc summary .n{display:none}
+.sub .acc summary{grid-template-columns:minmax(0,1fr) auto!important}
+html body .close-top h2{font-size:clamp(44px,5.4vw,96px);line-height:.96;max-width:11em}
+/* page hero: one column, title from the left edge like the homepage; the venture line (logo + layer) sits above the title */
+.sub .phero-grid{grid-template-columns:minmax(0,1fr)}
+.sub .phero-grid>*{grid-column:1!important}
+.sub .phero .label.sym{padding-top:0;margin-bottom:-4px}
+.sub .phero h1{max-width:16ch}

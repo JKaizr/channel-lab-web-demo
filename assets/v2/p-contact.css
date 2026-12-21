@@ -1,0 +1,98 @@
+/* Contact, privacy and terms pages only (build_contact / _legal_placeholder in pages.py).
+   Contact v4: the sticky business card on the left (George's pick of variant C), topics on the right.
+   Spacing from the 4/8 scale. */
+
+/* ---------- shared pieces */
+.c-h3{font:600 20px/1.3 var(--font);letter-spacing:-.01em}
+.c-copy{cursor:pointer;font:inherit}
+.c-more{display:inline-block;font-size:15px;color:var(--grey);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.c-more:hover{color:var(--mint-ink);text-decoration-color:var(--mint)}
+.c-time{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:17px;color:var(--ink-2)}
+.c-time::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.c-time b{font-weight:600;font-variant-numeric:tabular-nums}
+.c-bill{margin:0}
+.c-bill>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.c-bill dt{font-size:14px;color:var(--grey)}
+.c-bill dd{margin:0;font-size:17px;line-height:1.45}
+
+/* ---------- layout: card left, topics right */
+.cvc-sec{overflow:visible}
+.cvc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+.cvc-side{position:sticky;top:112px}
+
+/* the card */
+.cvc-card h1{font-size:clamp(48px,5.6vw,88px);max-width:8ch}
+.cvc-street{margin-top:40px;font:600 32px/1.1 var(--display);letter-spacing:-.02em}
+.cvc-main-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:24px;font-size:19px;font-weight:600}
+.cvc-main-links a{border-bottom:1.5px solid var(--mint)}
+.cvc-main-links a:hover{color:var(--mint-ink)}
+.cvc-sub-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:15px}
+.cvc-sub-links a{color:var(--grey)}
+.cvc-sub-links a:hover{color:var(--mint-ink)}
+.cvc-index{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.cvc-index span{display:block;font-size:14px;color:var(--grey);margin-bottom:8px}
+.cvc-index ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.cvc-index a{position:relative;display:inline-block;font-size:17px;line-height:1.6;color:var(--grey);transition:color .2s}
+.cvc-index a::before{content:"";position:absolute;left:-16px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:transparent;transition:background .2s}
+.cvc-index a:hover{color:var(--ink)}
+.cvc-index a[aria-current="true"]{color:var(--ink)}
+.cvc-index a[aria-current="true"]::before{background:var(--mint)}
+
+/* the topics */
+.cvc-main{padding-top:8px}
+.cvc-topic{padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:112px}
+.cvc-topic:first-child{border-top:0;padding-top:0}
+.cvc-topic h2{font:600 clamp(32px,3.2vw,48px)/1.04 var(--display);letter-spacing:-.03em}
+.cvc-topic p{margin-top:16px;font-size:19px;line-height:1.5;color:var(--grey);max-width:44ch}
+.cvc-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+.cvc-mail{font-weight:600;font-size:21px;border-bottom:2px solid var(--mint);padding-bottom:2px}
+.cvc-mail:hover{color:var(--mint-ink)}
+.cvc-copy{border:0;background:none;padding:0;font-size:15px;font-weight:500;color:var(--grey);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.cvc-copy:hover{color:var(--mint-ink);text-decoration-color:var(--mint)}
+.cvc-copy.done{color:var(--mint-ink);text-decoration-color:var(--mint)}
+.cvc-subj{display:block;margin-top:12px;font-size:15px;color:var(--grey)}
+.cvc-topic .c-more{margin-top:16px}
+.cvc-team{margin-top:16px}
+.group-photo.cvc-photo{grid-column:auto;margin:0;max-height:none;border-radius:24px;overflow:hidden;clip-path:inset(0 round 24px);aspect-ratio:3/2}
+.cvc-team p{margin-top:16px;font-size:19px}
+.cvc-team p a{border-bottom:1.5px solid var(--mint)}
+.cvc-team p a:hover{color:var(--mint-ink)}
+.cvc-bill{margin-top:64px}
+.cvc-bill .c-h3{margin-bottom:16px}
+
+/* ---------- legal placeholder note (privacy, terms) */
+.lg .lg-h1{font-size:clamp(48px,4.4vw,72px);max-width:10ch}
+.lg .legal-ph{margin-top:32px;padding:20px 24px;gap:12px 16px}
+.lg .legal-ph p{font-size:15px}
+.lg-other{margin-top:32px}
+.lg-intro{font-size:19px;line-height:1.5;color:var(--grey);margin-bottom:40px}
+.lg-ch{padding:32px 0;border-top:1px solid var(--line);scroll-margin-top:112px}
+.lg-ch h2{font:600 24px/1.25 var(--font);letter-spacing:-.015em}
+.lg-todo{margin-top:12px;font-size:17px;line-height:1.55;color:var(--grey);max-width:56ch}
+.lg-todo span{display:inline-block;margin-right:12px;padding:2px 10px;border-radius:999px;border:1px dashed #BDBCB8;font-size:13px;font-weight:600;color:var(--ink-2);vertical-align:2px}
+.lg .cvc-bill{margin-top:48px}
+.c-bill dd a{border-bottom:1.5px solid var(--mint)}
+.kv .c-more{margin-top:12px;font-size:15px}
+.legal-ph{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:24px 32px;border-radius:24px;background:var(--surface);max-width:880px}
+.legal-ph p{font-size:17px;line-height:1.5;color:var(--ink)}
+.legal-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+
+@media (max-width:1180px){
+  .cvc-grid{gap:48px}
+}
+/* low screens: the card would not fit, so it scrolls with the page */
+@media (max-height:780px){
+  .cvc-side{position:static}
+}
+@media (max-width:900px){
+  .cvc-grid{grid-template-columns:1fr;gap:56px}
+  .cvc-side{position:static}
+  .cvc-index{display:none}
+}
+@media (max-width:760px){
+  .cvc-topic{padding:40px 0}
+  .cvc-topic p{font-size:17px}
+  .cvc-mail{font-size:19px}
+  .c-bill>div{grid-template-columns:1fr;gap:4px}
+  .legal-ph{padding:20px 24px}
+}

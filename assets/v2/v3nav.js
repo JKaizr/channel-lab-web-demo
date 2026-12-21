@@ -1,0 +1,43 @@
+// v3: mega panels and mobile sub-pages
+// Mouse: a panel opens after a short pause on its item (no flicker when the pointer only passes over the bar),
+// switches at once between items while a panel is open, and stays open over the gap and while the pointer
+// travels into the panel. A click on an item opened by hover keeps it open; a second click closes it.
+// Closing: pointer leaves the bar and panel, a plain link or the logo is hovered, Escape, or a click outside.
+(function(){
+  var nav=document.getElementById('nav');if(!nav||!nav.classList.contains('nav3'))return;
+  var dim=document.querySelector('.mg-dim');
+  var open=null,how=null,t,sw;
+  function later(fn,ms){clearTimeout(t);t=setTimeout(fn,ms)}
+  function set(k,by){
+    if(k===open){if(k)how=by||how;return}
+    if(open&&k){nav.classList.add('mg-sw');clearTimeout(sw);sw=setTimeout(function(){nav.classList.remove('mg-sw')},400)}
+    nav.querySelectorAll('[data-mg]').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.mg===k)});
+    nav.querySelectorAll('.mg').forEach(function(m){m.classList.toggle('open',m.id==='mg-'+k)});
+    nav.classList.toggle('mg-on',!!k);if(dim)dim.classList.toggle('on',!!k);
+    open=k;how=k?by:null;
+  }
+  nav.querySelectorAll('[data-mg]').forEach(function(b){
+    var k=b.dataset.mg;
+    b.setAttribute('aria-controls','mg-'+k);
+    b.addEventListener('mouseenter',function(){later(function(){set(k,'hover')},open?60:140)});
+    b.addEventListener('mouseleave',function(){if(!open)clearTimeout(t)});
+    b.addEventListener('click',function(){clearTimeout(t);if(open===k&&how!=='hover')set(null);else set(k,'click')});
+    b.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowDown')return;e.preventDefault();set(k,'key');
+      setTimeout(function(){var f=document.querySelector('#mg-'+k+' a');if(f)f.focus()},40);
+    });
+  });
+  nav.querySelectorAll('a.it,.logo').forEach(function(a){a.addEventListener('mouseenter',function(){if(open)later(function(){set(null)},200)})});
+  nav.addEventListener('mouseenter',function(){if(open)clearTimeout(t)});
+  nav.addEventListener('mouseleave',function(){if(open)later(function(){set(null)},300)});
+  nav.addEventListener('focusout',function(e){if(open&&how!=='hover'&&!nav.contains(e.relatedTarget))set(null)});
+  if(dim)dim.addEventListener('click',function(){set(null)});
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||!open)return;
+    var b=nav.querySelector('[data-mg="'+open+'"]');set(null);if(b)b.focus();
+  });
+  document.addEventListener('click',function(e){if(open&&!e.target.closest('#nav'))set(null)});
+  document.querySelectorAll('.mmenu .mm-top button').forEach(function(b){
+    b.addEventListener('click',function(){var s=b.closest('.mm-row').querySelector('.mm-sub');var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  });
+})();

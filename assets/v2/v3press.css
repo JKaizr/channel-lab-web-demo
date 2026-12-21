@@ -1,0 +1,36 @@
+/* media list after the GitHub v2: featured card + list with thumbnails (scoped to #press) */
+#press .pr{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fff}
+#press .pr:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#press .pr-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--mint-ink)}
+#press .pr-img img:first-child{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);mix-blend-mode:luminosity;opacity:.9;transition:filter .6s,opacity .6s,transform .9s var(--out)}
+#press .pr:hover .pr-img img:first-child{filter:none;opacity:1;mix-blend-mode:normal;transform:scale(1.04)}
+#press .pr-chip{position:absolute;left:14px;top:14px;padding:6px 11px;border-radius:999px;background:#fff;font-size:12px;font-weight:600}
+#press .pr-sym{position:absolute;right:14px;bottom:14px;width:28px;height:28px}
+#press .pr-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+#press .pr h3{font-size:17px;line-height:1.35}
+#press .pr .ven{margin-top:auto;font-size:13px;font-weight:600;color:var(--mint-ink)}
+#press .pr .ven::after{content:"Read in Czech ↗";float:right;color:var(--grey);font-weight:500}
+#press .press-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:16px 40px;align-items:start}
+#press .pr{background:none;border-radius:0}
+#press .pr-feat .pr-img{aspect-ratio:16/11;border-radius:20px}
+#press .pr-feat .pr-body{padding:22px 0 0}
+#press .pr-feat h3{font-family:var(--display);font-size:clamp(26px,2.3vw,36px);line-height:1.08;letter-spacing:-.02em}
+#press .pr-list{border-top:1px solid var(--line)}
+#press .pr-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+#press .pr-row .pr-img{aspect-ratio:4/3;border-radius:12px}
+#press .pr-row .pr-chip{left:8px;top:8px;font-size:11px;padding:4px 8px}
+#press .pr-row .pr-sym{width:20px;height:20px;right:8px;bottom:8px}
+#press .pr-row .pr-body{padding:2px 0 0;gap:12px}
+#press .pr-row h3{font-size:17px}
+#press .pr .pr-img img:first-child{border-radius:inherit}
+#press /* quiet motion: hairlines draw in,#press portraits rise inside their frame,#press the footer logo unveils */
+.ev,#press .vrow a,#press .pr-row{border-top-color:transparent!important;border-bottom-color:transparent!important}
+#press .ev::after,#press .vrow a::after,#press .pr-row::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--out) .1s}
+#press .pr-row{position:relative}
+#press .pr-row::after{bottom:0}
+#press .ev.in::after,#press .vrow.in a::after,#press .pr-row.in::after{transform:none}
+@media (max-width:1024px){#press .press-wrap{grid-template-columns:1fr}}
+@media (max-width:820px){#press .pr-row{grid-template-columns:96px minmax(0,1fr);gap:14px}#press .pr-row .pr-chip{display:none}}
+#press .pr-list{display:block}#press .pr-list .pr-row{width:auto}
+#press .pr{color:#0B0D0C}#press .pr h3{color:#0B0D0C}#press .pr-chip{color:#0B0D0C}#press .pr-feat .pr-img{margin:0}
+#press .pr-feat{padding:0}#press .pr-row{padding:20px 0}

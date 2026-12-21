@@ -1,0 +1,4 @@
+/* Vize: page-specific styles (session cl-vize) */
+#questions .qsub{margin-top:16px;max-width:54ch;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--grey)}
+#questions .qsub + .qgrid{margin-top:48px}
+@media (max-width:760px){#questions .qsub{font-size:17px}}
