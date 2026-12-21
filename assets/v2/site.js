@@ -205,6 +205,24 @@ window.CL={RM,LITE,FINE,clamp,ss,decode,DNAField};
   });
 })();
 
+/* ---------- hero entrance (v3.6): heading and lede rise word by word, timing after the developer demo ----------
+   Words get a decelerating stagger (first gaps long, last short) over 250 ms + 16 ms per word, at most 600 ms;
+   the lede starts when the heading has unfolded, buttons follow (site.css .pgx, --pu). */
+(()=>{const D=document,hero=D.querySelector('main>section:first-of-type');if(!hero)return;
+  const h1=hero.querySelector('h1');if(!h1){hero.classList.add('pgx');return}
+  const wrapWords=el=>{if(el.hasAttribute('data-split'))return[...el.querySelectorAll('.w>span')];const out=[];
+    const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){if(!c.textContent.trim())return;const f=D.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(D.createTextNode(t));return}const s=D.createElement('span');s.className='pw';s.textContent=t;f.appendChild(s);out.push(s)});c.replaceWith(f)}
+      else if(c.nodeType===1&&!/^(SVG|IMG|BR)$/i.test(c.tagName))walk(c)})};walk(el);return out};
+  const stagger=(ws,t0)=>{const n=ws.length,T=Math.min(600,250+16*n);ws.forEach((w,i)=>{w.classList.add('pw');w.style.setProperty('--pd',Math.round(t0+(n>1?T*(1-Math.pow(1-i/(n-1),1.7)):0))+'ms')});return t0+(n>1?T:0)};
+  if(!h1.hasAttribute('aria-label'))h1.setAttribute('aria-label',h1.textContent.trim().replace(/\s+/g,' '));
+  let t=stagger(wrapWords(h1),0);
+  const nx=h1.nextElementSibling,lede=hero.querySelector('.lede')||(nx&&/^(P|H2)$/.test(nx.tagName)?nx:null);
+  if(lede)t=stagger(wrapWords(lede),t);
+  hero.style.setProperty('--pu',Math.round(t+100)+'ms');
+  hero.classList.add('pgx');
+})();
+
 /* ---------- page exit + prefetch (v3.6) ----------
    A click to another page of the site fades the content out (site.css .pg-out) while the browser is already
    loading the next page: nothing is delayed. Back/forward from the cache removes the fade. In Chromium the next
