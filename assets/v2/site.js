@@ -72,47 +72,65 @@ function DNAField(cv,o){
      so letters cluster and thin out; only some columns rain, with different speeds and trail lengths;
      random cells flare up and fade; words appear now and then; the cursor lights the letters around it. */
   o=Object.assign({cell:22,words:[],zone:[.6,.95],spot:150,fps:24,ink:'220,235,228',base:.1},o);if(LITE){o.fps=14;o.cell=Math.max(o.cell,25)}
-  const ctx=cv.getContext('2d');let W=0,Hh=0,cols=0,rows=0,grid=[],seed=[],drops=[],sparks=[],word=null,last=0,k=1,tm=Math.random()*100;
+  const ctx=cv.getContext('2d');let W=0,Hh=0,cols=0,rows=0,grid=[],seed=null,sdF=null,nb=null,glow=null,drops=[],sparks=[],word=null,last=0,k=1,tm=Math.random()*100,dpr=1,np=0;
   const INK=o.ink,SPOT=o.spotCol||'94,207,168';
   const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
   const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
     const a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
   const newDrop=()=>({c:Math.random()*cols|0,y:-Math.random()*rows*.6,v:.05+Math.random()*.32,len:3+(Math.random()*15|0)});
-  function size(){const d=Math.min(devicePixelRatio||1,LITE?1.5:2),r=cv.getBoundingClientRect();if(Math.abs(r.width-W)<2&&Math.abs(r.height-Hh)<140&&W)return;W=r.width;Hh=r.height;if(!W||!Hh)return;cv.width=W*d;cv.height=Hh*d;ctx.setTransform(d,0,0,d,0,0);
-    cols=Math.ceil(W/o.cell);rows=Math.ceil(Hh/o.cell);grid=Array.from({length:cols*rows},()=>'ACGT'[Math.random()*4|0]);
-    seed=Array.from({length:cols*rows},()=>Math.random());
+  /* performance: every letter is drawn once into a small sprite per colour and then copied with drawImage
+     (fillText per cell was the most expensive part of the site on slower machines); the noise field is
+     refreshed every third paint; no allocations per frame */
+  let sprites=new Map(),bA=null;const bcv=D.createElement('canvas'),bctx=bcv.getContext('2d');
+  function sprite(ch,col){const key=col+ch;let s=sprites.get(key);if(s)return s;
+    const n=Math.ceil(o.cell*dpr);s=D.createElement('canvas');s.width=s.height=n;const g=s.getContext('2d');
+    g.font='500 '+(Math.round(o.cell*.55)*dpr)+'px "Inter",monospace';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgb('+col+')';g.fillText(ch,n/2,n/2);
+    sprites.set(key,s);return s}
+  function size(r){const d=Math.min(devicePixelRatio||1,1.5);r=r||cv.getBoundingClientRect();if(Math.abs(r.width-W)<2&&Math.abs(r.height-Hh)<140&&W)return;W=r.width;Hh=r.height;if(!W||!Hh)return;dpr=d;cv.width=bcv.width=W*d;cv.height=bcv.height=Hh*d;ctx.setTransform(d,0,0,d,0,0);bctx.setTransform(d,0,0,d,0,0);
+    cols=Math.ceil(W/o.cell);rows=Math.ceil(Hh/o.cell);const N=cols*rows;grid=Array.from({length:N},()=>'ACGT'[Math.random()*4|0]);
+    seed=new Float32Array(N);sdF=new Float32Array(N);for(let i=0;i<N;i++){const q=Math.random();seed[i]=q;sdF[i]=q<.16?0:o.base*(1.9+q*.8)}
+    nb=new Float32Array(N);glow=new Float32Array(N);bA=new Float32Array(N);np=0;sprites=new Map();
     drops=Array.from({length:Math.max(3,Math.round(cols*.28))},()=>{const q=newDrop();q.y=Math.random()*rows;return q});sparks=[];word=null}
   function newWord(){if(!o.words.length)return null;const w=o.words[Math.random()*o.words.length|0];const c0=Math.floor(cols*o.zone[0]),c1=Math.max(c0+1,Math.floor(cols*o.zone[1])-w.length);return{w,c:c0+(Math.random()*(c1-c0)|0),r:2+(Math.random()*Math.max(1,rows-4)|0),life:0}}
-  function paint(){
-    const r=cv.getBoundingClientRect(),px=ptr.x-r.left,py=ptr.y-r.top;
+  function paint(r){
+    const px=ptr.x-r.left,py=ptr.y-r.top,cell=o.cell,h=cell/2,SP=o.spot;
     ctx.clearRect(0,0,W,Hh);if(k<.02)return;
-    ctx.font='500 '+Math.round(o.cell*.55)+'px "Inter",monospace';ctx.textAlign='center';ctx.textBaseline='middle';
     if(!RM)tm+=.004;
     if(!word||word.life>130)word=newWord();if(word)word.life++;
+    // patchy base: noise clusters. It drifts very slowly, so it lives in an offscreen layer where each paint
+    // redraws every third column (without the cells under the cursor and the word); the layer is copied whole
+    {const ph=np++%3;
+      for(let c=ph;c<cols;c+=3){const x=c*cell+h,dx=x-px;bctx.clearRect(c*cell,0,cell,Hh);for(let rr=0;rr<rows;rr++){const id=rr*cols+c,y=rr*cell+h;
+        const n=Math.pow(noise(c*.13+tm,rr*.13-tm*.6),1.6);nb[id]=n;let b=sdF[id]*n*k;
+        if(b<.03||(Math.abs(dx)<SP+cell&&Math.abs(y-py)<SP+cell)||(word&&rr===word.r&&c>=word.c&&c<word.c+word.w.length)){bA[id]=0;continue}
+        bA[id]=b;bctx.globalAlpha=b>1?1:b;bctx.drawImage(sprite(grid[id],INK),x-h,y-h,cell,cell)}}
+      bctx.globalAlpha=1}
+    ctx.drawImage(bcv,0,0,W,Hh);
     // rain: a few columns at a time, each drop with its own speed and trail
-    const glow=new Float32Array(cols*rows);
+    glow.fill(0);
     for(const dr of drops){if(!RM)dr.y+=dr.v;if(dr.y-dr.len>rows){Object.assign(dr,newDrop())}
       for(let i=0;i<dr.len;i++){const rr=Math.floor(dr.y)-i;if(rr<0||rr>=rows)continue;const g=Math.pow(1-i/dr.len,1.8)*.7;const id=rr*cols+dr.c;if(g>glow[id])glow[id]=g}}
     // sparks: random cells that flare up and fade
     if(!RM&&Math.random()<cols*rows/4000)sparks.push({id:Math.random()*cols*rows|0,t:0,d:20+Math.random()*50});
     sparks=sparks.filter(sp=>{sp.t++;const q=Math.sin(Math.PI*sp.t/sp.d);if(q*.8>glow[sp.id])glow[sp.id]=q*.8;return sp.t<sp.d});
+    const wr=word?word.r:-1,wc0=word?word.c:0,wc1=word?word.c+word.w.length:0,wq=word?Math.min(1,word.life/20)*Math.min(1,(130-word.life)/20):0;
     for(let c=0;c<cols;c++){
       if(Math.random()<.015)grid[(Math.random()*rows|0)*cols+c]='ACGT'[Math.random()*4|0];
-      const x=c*o.cell+o.cell/2,dx=x-px;
-      for(let rr=0;rr<rows;rr++){const id=rr*cols+c,y=rr*o.cell+o.cell/2;
-        // patchy base: noise clusters, plus some empty cells
-        const n=noise(c*.13+tm,rr*.13-tm*.6),sd=seed[id];
-        let a=sd<.16?0:o.base*Math.pow(n,1.6)*(1.9+sd*.8);
-        if(glow[id]>0)a=Math.max(a,o.base+glow[id]*.62);
+      const x=c*cell+h,dx=x-px,nearX=dx<SP&&dx>-SP;
+      for(let rr=0;rr<rows;rr++){const id=rr*cols+c,y=rr*cell+h;
+        let a=sdF[id]*nb[id],act=false;const gl=glow[id];
+        if(gl>0){act=true;if(o.base+gl*.62>a)a=o.base+gl*.62}
         a*=k;let col=INK,ch=grid[id];
-        if(glow[id]>.55&&sd>.7)col=SPOT;
-        const dd=Math.abs(dx)<o.spot&&Math.abs(y-py)<o.spot?Math.hypot(dx,y-py):1e9;
-        if(dd<o.spot){const s=Math.pow(1-dd/o.spot,2);a=Math.max(a,(.2+.8*s)*k);col=SPOT;if(Math.random()<.06*s){ch='ACGT'[Math.random()*4|0];grid[id]=ch}}
-        if(word&&rr===word.r&&c>=word.c&&c<word.c+word.w.length){const q=Math.min(1,word.life/20)*Math.min(1,(130-word.life)/20);ch=word.w[c-word.c];col=SPOT;a=Math.max(a,(.15+.85*q)*Math.max(k,.5))}
-        if(a<.012)continue;ctx.fillStyle='rgba('+col+','+a.toFixed(3)+')';ctx.fillText(ch,x,y)}}
+        if(gl>.55&&seed[id]>.7)col=SPOT;
+        if(nearX){const dy=y-py;if(dy<SP&&dy>-SP){const dd=Math.sqrt(dx*dx+dy*dy);
+          if(dd<SP){act=true;const s=(1-dd/SP)*(1-dd/SP);a=Math.max(a,(.2+.8*s)*k);col=SPOT;if(Math.random()<.06*s){ch='ACGT'[Math.random()*4|0];grid[id]=ch}}}}
+        if(rr===wr&&c>=wc0&&c<wc1){act=true;ch=word.w[c-wc0];col=SPOT;a=Math.max(a,(.15+.85*wq)*Math.max(k,.5))}
+        // quiet cells are already in the base layer; active ones are drawn on top so the sum matches the old brightness
+        if(!act||a<.03)continue;const b=bA[id];if(a>1)a=1;if(a<=b)continue;ctx.globalAlpha=(a-b)/(1-b);ctx.drawImage(sprite(ch,col),x-h,y-h,cell,cell)}}
+    ctx.globalAlpha=1;
   }
-  addEventListener('resize',size);D.fonts&&D.fonts.ready.then(()=>{W=0;size()});size();
-  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(t-last<1000/o.fps)return;if(LITE&&performance.now()<scrollingUntil)return;last=t;size();if(W)paint()},clear(){if(W)ctx.clearRect(0,0,W,Hh)}};
+  addEventListener('resize',()=>size());D.fonts&&D.fonts.ready.then(()=>{W=0;size()});size();
+  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(t-last<1000/o.fps)return;if(LITE&&performance.now()<scrollingUntil)return;last=t;const r=cv.getBoundingClientRect();size(r);if(W)paint(r)},clear(){if(W)ctx.clearRect(0,0,W,Hh)}};
 }
 /* canvases declared in markup: <canvas class="dna" data-dna='{"words":[...],"k":.8}'> */
 const fields=[...D.querySelectorAll('canvas[data-dna]')].map(cv=>{
