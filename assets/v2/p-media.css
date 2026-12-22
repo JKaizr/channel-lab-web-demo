@@ -192,3 +192,16 @@
 .m-outlet-tag.m-logo-sq,.m-outlet.m-logo-sq{height:auto;aspect-ratio:1}
 .m-outlet.m-logo-sq{width:40px;padding:0}
 .m-outlet-tag.m-logo-sq{padding:0}
+/* hero (client review 22. 12.): the quote carousel next to the title, instead of the DNA pattern */
+.sub .m-hero .phero-grid{grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(40px,6vw,96px)}
+.sub .m-hero h1{grid-row:2}.sub .m-hero .lede{grid-row:3}.sub .m-hero .ctas{grid-row:4}
+.sub .m-hero .phero-grid>.m-tz-wrap{grid-column:2!important;grid-row:1/span 5}
+.m-hero .m-q{align-items:flex-start;justify-content:center;height:100%;text-align:left;gap:24px;max-width:none}
+.m-hero .m-q blockquote{font-size:clamp(26px,2.3vw,34px);line-height:1.15;max-width:none}
+.m-hero .m-q figcaption{align-items:flex-start}
+.m-hero .m-q-slider .m-nav{justify-content:flex-start;margin-top:32px}
+@media (max-width:1024px){
+  .sub .m-hero .phero-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .sub .m-hero h1,.sub .m-hero .lede,.sub .m-hero .ctas{grid-row:auto}
+  .sub .m-hero .phero-grid>.m-tz-wrap{grid-column:1!important;grid-row:auto;margin-top:32px;max-width:560px}
+}

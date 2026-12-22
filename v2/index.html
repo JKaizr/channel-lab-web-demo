@@ -871,6 +871,41 @@ cite b{color:var(--ink);font-weight:600}
   .why-q .portrait{width:96px}
   #ventures .vx-body p{font-size:16px}
 }
+/* v3.7 HP review 22. 12.: quote as the why heading, venture cards logo-top / arrow-bottom, partners under the cards, light goal media */
+.why .sec-head.why-lead{display:block}.why-lead .label{display:block;margin-bottom:22px}
+.why-h{font-size:clamp(34px,3.9vw,58px);line-height:1.04;max-width:21ch}
+.why-by{display:flex;align-items:center;gap:16px;margin-top:28px;font-size:15px!important;color:var(--ink-2)!important}
+.why-by .portrait{width:56px;flex:none;background:var(--surface)}
+.why .life{margin-top:clamp(64px,7vw,96px)}
+.why .sec-more{margin-top:clamp(40px,5vw,64px)}
+#ventures .vx-h{position:absolute;z-index:2;left:26px;right:80px;top:26px;line-height:0}
+#ventures .vx-go{top:auto;bottom:30px;right:24px}
+#ventures .vx-body{right:84px}
+#ventures .hxc::before{background:linear-gradient(180deg,rgba(16,16,17,.55) 0%,rgba(16,16,17,.2) 14%,rgba(16,16,17,0) 26%,rgba(16,16,17,0) 44%,rgba(16,16,17,.32) 58%,rgba(16,16,17,.7) 72%,rgba(16,16,17,.9) 86%,rgba(16,16,17,.95) 100%)}
+#ventures .hxc-vision::before{background:linear-gradient(180deg,rgba(16,16,17,0) 50%,rgba(16,16,17,.85) 100%)}
+#ventures .hx-partners{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:20px 48px;margin-top:clamp(24px,4vh,44px)}
+#ventures .hx-partners p{font-size:14px;color:var(--grey);white-space:nowrap}
+#ventures .hx-partners .plogos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px}
+#ventures .hx-partners img{display:block;width:auto;filter:grayscale(1);opacity:.7;mix-blend-mode:multiply;transition:opacity .25s}
+#ventures .hx-partners li:hover img{opacity:1}
+#ventures .hx-partners .h-2lf img,#ventures .hx-partners .h-fit img,#ventures .hx-partners .h-fnmh img{height:26px}
+#ventures .hx-partners .h-oulu img{height:44px;margin:-9px 0}#ventures .hx-partners .h-ms img{height:36px}
+@media (max-width:1024px){
+  #ventures.hx{--ch:min(56svh,500px)}
+  #ventures .vx-h{left:20px;top:20px;right:72px}
+  #ventures .vx-go{top:auto;bottom:28px;right:18px}
+  #ventures .vx-body{right:68px}
+  #ventures .hx-partners{flex-direction:column;align-items:flex-start;gap:12px}
+  #ventures .hx-partners .plogos{gap:10px 24px}
+  #ventures .hx-partners .h-2lf img,#ventures .hx-partners .h-fit img,#ventures .hx-partners .h-fnmh img{height:20px}
+  #ventures .hx-partners .h-oulu img{height:34px;margin:-7px 0}#ventures .hx-partners .h-ms img{height:28px}
+}
+@media (max-width:760px){.why-h{font-size:clamp(30px,8.4vw,40px)}.why-by .portrait{width:48px}}
+#goals.gx-teal .gx-media{background:linear-gradient(160deg,#C8FFEC,#8EE3CF);box-shadow:none}
+#goals.gx-teal .gx-orb{background:#fff;box-shadow:0 0 0 2px #fff,0 24px 48px -24px rgba(23,58,64,.55)}
+#goals.gx-teal .gx-orb::before{opacity:.35}
+#goals.gx-teal .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.3),rgba(255,255,255,0) 32%)}
+#goals.gx-teal .gx-tag{background:#fff;color:var(--ink)}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story,.cue{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.lead-grid .ph img{opacity:1;translate:none}.crew-list li::before{transform:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
 <noscript><style>#ventures.hx{height:auto}#ventures .hx-pin{position:relative;height:auto;padding:120px 0}#ventures .hx-track{overflow-x:auto}#ventures .hx-stage{display:none}#ventures .hxc-vision{background:#101011}#ventures .vx-body>*,#ventures .vx-go{opacity:1;transform:none}#goals .gx{clip-path:none}</style></noscript>
@@ -959,8 +994,7 @@ cite b{color:var(--ink);font-weight:600}
 <section class="sec why" id="vision">
   <div class="wrap">
     <div class="sec-head why-lead">
-      <div><span class="label rv">Why we exist</span><h2 class="lit" data-lit>Most chronic disease is visible years before anyone looks.</h2></div>
-      <p class="rv">A diagnosis is usually the first time a disease gets noticed, not the first time it shows up. The traces are there much earlier, in a retinal scan, a voice recording, a genetic variant or a drug combination. Healthcare still waits for symptoms. We build tools that don't.</p>
+      <div><span class="label rv">Why we exist</span><h2 class="lit why-h" data-lit>“Curing a chronic illness doesn't begin with a pill. It begins with when and how we read the disease.”</h2><p class="why-by rv"><span class="portrait"><img src="../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></span><span><b>David Navrátil</b>, founder of Channel Lab</span></p></div>
     </div>
     <div class="life rv" id="life">
       <div class="life-top">
@@ -974,22 +1008,7 @@ cite b{color:var(--ink);font-weight:600}
       <div class="fact rv"><b><span data-decode>4.7</span><small>yrs</small></b><p>The average wait for a rare disease diagnosis in Europe. Children wait even longer.<small>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/38755315/" target="_blank" rel="noopener">EURORDIS Rare Barometer, Eur J Hum Genet 2024</a></small></p></div>
       <div class="fact rv"><b><span data-decode>1.1</span><small>M</small></b><p>People under 75 who died in the EU in 2022 of causes that prevention or timely treatment could have avoided.<small>Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Preventable_and_treatable_mortality_statistics" target="_blank" rel="noopener">Eurostat</a></small></p></div>
     </div>
-    <figure class="why-q">
-      <div class="portrait rv"><img src="../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></div>
-      <div>
-        <blockquote id="quote" data-lit>“Curing a chronic illness doesn't begin with a pill. It begins with when and how we read the disease.”</blockquote>
-        <cite class="rv"><b>David Navrátil</b>, founder of Channel Lab</cite>
-      </div>
-    </figure>
-    <div class="sec-more rv"><a class="btn" href="vision/">Read our vision</a></div>
-  </div>
-</section>
-
-<section class="partners" id="partners" aria-label="Research and clinical partners">
-  <div class="wrap">
-    <p class="pt-cap rv">Research and clinical partners</p>
-    <ul class="plogos rv"><li class="h-2lf"><img src="../assets/logos/partners/2lf-uk.png" alt="Second Faculty of Medicine, Charles University" loading="lazy"></li><li class="h-fit"><img src="../assets/logos/partners/fit-ctu.svg" alt="Faculty of Information Technology, Czech Technical University in Prague" loading="lazy"></li><li class="h-fnmh"><img src="../assets/logos/partners/fnmh.png" alt="FNM+H" loading="lazy"></li><li class="h-oulu"><img src="../assets/logos/partners/university-of-oulu.png" alt="University of Oulu" loading="lazy"></li><li class="h-ms"><img src="../assets/logos/partners/microsoft-for-startups.png" alt="Microsoft for Startups" loading="lazy"></li></ul>
-    <div class="pt-more rv"><a class="link" href="science/">How we work with hospitals</a></div>
+        <div class="sec-more rv"><a class="btn" href="vision/">Read our vision</a></div>
   </div>
 </section>
 
@@ -1003,40 +1022,46 @@ cite b{color:var(--ink);font-weight:600}
     </div>
     <div class="hx-track">
       <a class="hx-card hxc" id="v-aireen" href="portfolio/aireen/">
-        <span class="hxc-ph"><img src="../assets/img/ventures/aireen.jpg" alt="A clinician at a retinal camera" loading="lazy"></span><canvas aria-hidden="true"></canvas>
+        <span class="hxc-ph"><img src="../assets/img/ventures/aireen.jpg" alt="A clinician at a retinal camera" loading="lazy"></span>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/aireen-white.svg" alt="Aireen"></h3><span class="hxc-layer">Retina</span>
-          <p>Autonomous AI that reads a photo of the retina for diabetic eye disease.</p><div class="vx-meta"><span class="hxc-st"><i></i>EU MDR Class IIb</span></div>
+        <h3 class="vx-h"><img class="vx-logo" src="../assets/brand/aireen-white.svg" alt="Aireen"></h3>
+        <div class="vx-body"><span class="hxc-layer">Retina</span>
+          <p>Autonomous AI that reads a photo of the retina for diabetic eye disease.</p>
         </div>
       </a>
       <a class="hx-card hxc" id="v-neurona" href="portfolio/neurona/">
-        <span class="hxc-ph"><img src="../assets/img/ventures/neurona.jpg" alt="A patient in a scanner" loading="lazy"></span><canvas aria-hidden="true"></canvas>
+        <span class="hxc-ph"><img src="../assets/img/ventures/neurona.jpg" alt="A patient in a scanner" loading="lazy"></span>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/neurona-white.svg" alt="Neurona"></h3><span class="hxc-layer">Brain</span>
-          <p>Looks for the first signs of Alzheimer's and Parkinson's in a person's voice.</p><div class="vx-meta"><span class="hxc-st"><i></i>Clinically validated</span></div>
+        <h3 class="vx-h"><img class="vx-logo" src="../assets/brand/neurona-white.svg" alt="Neurona"></h3>
+        <div class="vx-body"><span class="hxc-layer">Brain</span>
+          <p>Looks for the first signs of Alzheimer's and Parkinson's in a person's voice.</p>
         </div>
       </a>
       <a class="hx-card hxc" id="v-molecula" href="portfolio/molecula/">
-        <span class="hxc-ph"><img src="../assets/img/ventures/molecula.jpg" alt="A hand takes a tablet from a weekly pill organizer" loading="lazy"></span><canvas aria-hidden="true"></canvas>
+        <span class="hxc-ph"><img src="../assets/img/ventures/molecula.jpg" alt="A hand takes a tablet from a weekly pill organizer" loading="lazy"></span>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/molecula-white.svg" alt="Molecula"></h3><span class="hxc-layer">Medication</span>
-          <p>A free app that flags possible clashes between the medicines a family takes.</p><div class="vx-meta"><span class="hxc-st"><i></i>Available in Czechia, free</span></div>
+        <h3 class="vx-h"><img class="vx-logo" src="../assets/brand/molecula-white.svg" alt="Molecula"></h3>
+        <div class="vx-body"><span class="hxc-layer">Medication</span>
+          <p>A free app that flags possible clashes between the medicines a family takes.</p>
         </div>
       </a>
       <a class="hx-card hxc" id="v-genomex" href="portfolio/genome-x/">
-        <span class="hxc-ph"><img src="../assets/img/ventures/genomex.jpg" alt="A scientist pipetting a sample in a laboratory" loading="lazy"></span><canvas aria-hidden="true"></canvas>
+        <span class="hxc-ph"><img src="../assets/img/ventures/genomex.jpg" alt="A scientist pipetting a sample in a laboratory" loading="lazy"></span>
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/genome-white.svg" alt="Genome X"></h3><span class="hxc-layer">Genome</span>
-          <p>Whole-genome sequencing with AI, for a faster rare disease diagnosis.</p><div class="vx-meta"><span class="hxc-st dev"><i></i>In development</span></div>
+        <h3 class="vx-h"><img class="vx-logo" src="../assets/brand/genome-white.svg" alt="Genome X"></h3>
+        <div class="vx-body"><span class="hxc-layer">Genome</span>
+          <p>Whole-genome sequencing with AI, for a faster rare disease diagnosis.</p>
         </div>
       </a>
       <a class="hx-card hxc hxc-vision" id="v-vision" href="vision/">
         <span class="vx-go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <div class="vx-body"><h3><img class="vx-logo" src="../assets/brand/channel-lab-white.svg" alt="Channel Lab"></h3><span class="hxc-layer">Vision</span>
-          <p>One patient, four layers of precision medicine.</p><div class="vx-meta"><span class="hxc-st"><i></i>Read our vision</span></div>
+        <h3 class="vx-h"><img class="vx-logo" src="../assets/brand/channel-lab-white.svg" alt="Channel Lab"></h3>
+        <div class="vx-body"><span class="hxc-layer">Vision</span>
+          <p>One patient, four layers of precision medicine.</p>
         </div>
       </a>
     </div>
+    <div class="wrap hx-partners"><p>Research and clinical partners</p><ul class="plogos"><li class="h-2lf"><img src="../assets/logos/partners/2lf-uk.png" alt="Second Faculty of Medicine, Charles University" loading="lazy"></li><li class="h-fit"><img src="../assets/logos/partners/fit-ctu.svg" alt="Faculty of Information Technology, Czech Technical University in Prague" loading="lazy"></li><li class="h-fnmh"><img src="../assets/logos/partners/fnmh.png" alt="FNM+H" loading="lazy"></li><li class="h-oulu"><img src="../assets/logos/partners/university-of-oulu.png" alt="University of Oulu" loading="lazy"></li><li class="h-ms"><img src="../assets/logos/partners/microsoft-for-startups.png" alt="Microsoft for Startups" loading="lazy"></li></ul></div>
     <canvas class="dna-fix" id="dnaFix" aria-hidden="true"></canvas><div class="hx-stage" aria-hidden="true"><div class="hx-life"><b>Life<i>.</i></b></div><p class="hx-vcap">One patient. Four layers of precision medicine.</p></div>
   </div>
 </section>
@@ -1492,7 +1517,7 @@ if(RM)gWraps.forEach(w=>w.firstElementChild.classList.add('in'));else{
 const hx=D.getElementById('ventures');
 if(!hx||!hx.classList.contains('hx'))return;
 const pin=hx.querySelector('.hx-pin'), track=hx.querySelector('.hx-track'), stage=hx.querySelector('.hx-stage'), vis=hx.querySelector('.hxc-vision'),
-  head=hx.querySelector('.hx-head'), bg=hx.querySelector('.hx-bg'), life=stage.querySelector('.hx-life'), cap=stage.querySelector('.hx-vcap'),
+  head=hx.querySelector('.hx-head'), parts=hx.querySelector('.hx-partners'), bg=hx.querySelector('.hx-bg'), life=stage.querySelector('.hx-life'), cap=stage.querySelector('.hx-vcap'),
   count=hx.querySelector('.hx-count b'), cards=[...hx.querySelectorAll('.hx-card')];
 const decodeNum=el=>{const b=el.querySelector('[data-vxnum]');if(b)setTimeout(()=>decode(b,700),350)};
 
@@ -1503,7 +1528,6 @@ const cardIO=new IntersectionObserver(es=>es.forEach(e=>{const on=e.intersection
 cards.forEach(c=>cardIO.observe(c));
 
 /* DNA: a scan over the top of each open card; on the stage one field whose letters light up mint inside the ring (as in the POC) */
-const cardF=cards.filter(c=>c!==vis).map(c=>({c,f:DNAField(c.querySelector('canvas'),{cell:18,words:[c.querySelector('h3 img').alt.toUpperCase()],zone:[.15,.85],spot:120,fps:20})}));
 const fix=D.getElementById('dnaFix'),goalsEl=D.getElementById('goals');
 goalsEl.classList.add('has-fix');
 let ring={x:0,y:0,r:0,a:0},stageClip='',fixOn=false;
@@ -1531,7 +1555,7 @@ function update(){
   life.style.transform='translate('+(cx-W/2).toFixed(1)+'px,'+(cy-H/2).toFixed(1)+'px) scale('+(Math.max(0,d)/200*(1-.35*c)).toFixed(3)+')';
   life.style.opacity=(1-c).toFixed(3);
   cap.style.opacity=sm(HA+.12,HB,p).toFixed(3);
-  bg.style.opacity=e.toFixed(3);head.style.opacity=(1-sm(HA-.04,HA+.06,p)).toFixed(3);
+  bg.style.opacity=e.toFixed(3);head.style.opacity=(1-sm(HA-.04,HA+.06,p)).toFixed(3);if(parts)parts.style.opacity=head.style.opacity;
   const fo=1-sm(HA,HA+.08,p);cards.forEach(x=>{x.style.opacity=fo.toFixed(3);x.style.visibility=fo<.01?'hidden':''});
 }
 let upQ=false;
@@ -1547,9 +1571,8 @@ size();
 /* one loop while the section is on screen */
 let secVis=false,running=false;
 function loop(t){
-  if(!secVis&&!fixOn){running=false;return}
+  if(!fixOn){running=false;return}
   requestAnimationFrame(loop);
-  if(secVis)cardF.forEach(o=>{if(o.c.classList.contains('on'))o.f.tick(t,.5)});
   if(fixOn){const lr=life.getBoundingClientRect();ring={x:lr.left+lr.width/2,y:lr.top+lr.height/2,r:Math.max(0,lr.width/2-4),a:lr.bottom>0&&lr.top<innerHeight?1:0};fOut.tick(t,.55+.45*E)}
 }
 function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
