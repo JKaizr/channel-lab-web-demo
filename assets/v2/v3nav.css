@@ -57,8 +57,6 @@
 .mmenu nav .mm-top a{font-size:34px;line-height:1.3;padding:6px 0}
 .mmenu nav .mm-top button{background:none;border:0;color:#fff;font-size:28px;width:44px;height:44px;cursor:pointer;transition:transform .3s}
 .mmenu nav .mm-top button[aria-expanded="true"]{transform:rotate(45deg)}
-.mmenu nav .mm-sub{display:none;padding:0 0 16px}
-.mmenu nav .mm-sub.open{display:block}
 .mmenu nav .mm-sub a{display:block;font:400 17px/1.5 var(--text,Inter,sans-serif);letter-spacing:0;color:rgba(255,255,255,.7);padding:6px 0}
 .mmenu .mm-li{display:inline-flex;align-self:flex-start;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 20px;font-weight:600;color:#fff}
 /* photos: black and white with a green detail (client brief) */
@@ -74,3 +72,15 @@
 .nav3 .lsw:hover{border-color:#fff}
 .mmenu .mm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .mmenu .mm-lang{font-size:17px;font-weight:600;color:#fff;border-bottom:1.5px solid var(--mint);padding-bottom:2px}
+
+/* mobile menu motion: the sheet unrolls from the top, rows rise in a stagger; closing is faster and reversed */
+.mmenu{clip-path:inset(0 0 100% 0);transition:clip-path .44s cubic-bezier(.7,0,.84,0) .08s}
+.mmenu.on{clip-path:inset(0);transition:clip-path .62s cubic-bezier(.76,0,.24,1)}
+.mmenu nav .mm-row,.mmenu .mm-foot{opacity:0;transform:translateY(28px);transition:opacity .18s,transform .3s}
+.mmenu.on nav .mm-row,.mmenu.on .mm-foot{opacity:1;transform:none;transition:opacity .5s calc(.24s + var(--i,0)*.055s),transform .8s calc(.24s + var(--i,0)*.055s) var(--out)}
+.mmenu nav .mm-sub{height:0;overflow:hidden;visibility:hidden;transition:height .42s var(--ease),visibility 0s .42s}
+.mmenu nav .mm-sub::after{content:"";display:block;height:16px}
+.mmenu nav .mm-sub.open{visibility:visible;transition:height .42s var(--ease)}
+.mmenu nav .mm-sub a{opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .3s}
+.mmenu nav .mm-sub.open a{opacity:1;transform:none;transition:opacity .35s .12s,transform .5s .12s var(--out)}
+@media (prefers-reduced-motion:reduce){.mmenu,.mmenu.on,.mmenu nav .mm-row,.mmenu .mm-foot,.mmenu nav .mm-sub,.mmenu nav .mm-sub a{transition:none!important}}

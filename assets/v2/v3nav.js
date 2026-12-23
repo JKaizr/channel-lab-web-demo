@@ -38,6 +38,6 @@
   });
   document.addEventListener('click',function(e){if(open&&!e.target.closest('#nav'))set(null)});
   document.querySelectorAll('.mmenu .mm-top button').forEach(function(b){
-    b.addEventListener('click',function(){var s=b.closest('.mm-row').querySelector('.mm-sub');var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+    b.addEventListener('click',function(){var s=b.closest('.mm-row').querySelector('.mm-sub');var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);s.style.height=(o?s.scrollHeight:0)+'px'});
   });
 })();

@@ -15,10 +15,15 @@ D.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.pre
 /* ---------- nav: mobile menu, scroll progress ---------- */
 const nav=D.getElementById('nav'), menuBtn=D.getElementById('menuBtn'), mmenu=D.getElementById('mmenu');
 if(menuBtn&&mmenu){
-  const setMenu=o=>{menuBtn.setAttribute('aria-expanded',o);mmenu.hidden=!o;D.body.style.overflow=o?'hidden':''};
-  menuBtn.addEventListener('click',()=>setMenu(mmenu.hidden));
+  /* the sheet unrolls from the top and the rows rise one after another; closing runs the other way, faster */
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let mT,mOpen=false;
+  [...mmenu.querySelectorAll('nav .mm-row,.mm-foot')].forEach((r,i)=>r.style.setProperty('--i',i));
+  const setMenu=o=>{if(o===mOpen)return;mOpen=o;clearTimeout(mT);menuBtn.setAttribute('aria-expanded',o);D.body.style.overflow=o?'hidden':'';
+    if(o){mmenu.hidden=false;mmenu.offsetWidth;mmenu.classList.add('on')}
+    else{mmenu.classList.remove('on');mT=setTimeout(()=>{if(!mOpen)mmenu.hidden=true},still?0:560)}};
+  menuBtn.addEventListener('click',()=>setMenu(!mOpen));
   mmenu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!mmenu.hidden){setMenu(false);menuBtn.focus()}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&mOpen){setMenu(false);menuBtn.focus()}});
 }
 let spQ=false,lastSp='';
 const sp=()=>{spQ=false;const m=H.scrollHeight-innerHeight;const v=(m>0?scrollY/m*100:0).toFixed(1)+'%';if(v!==lastSp&&nav){lastSp=v;nav.style.setProperty('--sp',v)}};
