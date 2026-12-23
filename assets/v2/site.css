@@ -3,7 +3,7 @@
 @font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:swap;src:url(../fonts/Inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Inter";font-weight:100 900;font-style:normal;font-display:swap;src:url(../fonts/Inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{--ink:#101011;--ink-2:#2A2A2C;--grey:#616161;--bg:#fff;--surface:#F3F3F3;--line:#E7E6E3;--mint:#70E2CB;--mint-soft:#BAFFE8;--mint-ink:#2E5A63;--night:#101011;
+:root{--ink:#101011;--ink-2:#2A2A2C;--grey:#727272;--bg:#fff;--surface:#F3F3F3;--line:#E7E6E3;--mint:#4FD8C7;--mint-soft:#C5F2ED;--mint-ink:#2E5A63;--night:#101011;
   --font:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Lufga","Inter",-apple-system,sans-serif;
   --max:1320px;--pad:clamp(20px,4vw,48px);--ease:cubic-bezier(.22,.7,.12,1);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,7 +33,7 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .btn svg{transition:transform .3s var(--out)}
 .btn:hover svg{transform:translateX(3px)}
 .btn-mint{background:var(--mint);color:var(--ink)}
-.btn-mint:hover{background:#BAFFE8}
+.btn-mint:hover{background:#00A695}
 .btn-light{background:#fff;color:var(--ink)}
 .btn-light:hover{background:var(--mint)}
 .link{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:color .2s}
@@ -153,22 +153,22 @@ b small,.big small,.v-stat b small{font-family:var(--font);font-weight:600;lette
 .f-logo img{clip-path:none;translate:none;transition:none}
 /* v3.7 photo rule from the client brief: every photo is black and white with a green detail or gradient.
    Cut-out portraits stand on the brand's mint gradient; full photos get a mint gradient from the bottom. */
-html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:linear-gradient(180deg,#F3F3F3 0,#F3F3F3 38%,#BAFFE8 82%,#70E2CB 100%)}
-html body :is(.byline img,.qby img){background:linear-gradient(180deg,#F3F3F3 25%,#BAFFE8 78%,#70E2CB 100%)}
+html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:linear-gradient(180deg,#F3F3F3 0,#F3F3F3 38%,#C5F2ED 82%,#4FD8C7 100%)}
+html body :is(.byline img,.qby img){background:linear-gradient(180deg,#F3F3F3 25%,#C5F2ED 78%,#4FD8C7 100%)}
 html body :is(.person .ph,.pp .ph,.lead .ph,.portrait,.byline,.qby) img{filter:grayscale(1) contrast(1.04)}
 html body :is(.pr-img,.group-photo){position:relative;background:#101011}
 html body :is(.pr-img,.group-photo) img,html body .pr:hover .pr-img img{filter:grayscale(1) contrast(1.05)!important;mix-blend-mode:normal!important;opacity:1!important}
-html body :is(.pr-img,.group-photo)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(112,226,203,.55),transparent);mix-blend-mode:multiply;pointer-events:none;border-radius:inherit;transition:height .5s}
+html body :is(.pr-img,.group-photo)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(79,216,199,.55),transparent);mix-blend-mode:multiply;pointer-events:none;border-radius:inherit;transition:height .5s}
 html body .pr:hover .pr-img::after{height:100%}
 html body .pr-img>:not(img:first-child){z-index:2}
 html body .fb img{filter:grayscale(1) contrast(1.05)}
-html body .fb::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(to top,rgba(112,226,203,.55),transparent 50%);mix-blend-mode:multiply;pointer-events:none;z-index:1}
+html body .fb::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(to top,rgba(79,216,199,.55),transparent 50%);mix-blend-mode:multiply;pointer-events:none;z-index:1}
 /* v3.8 softer: a gentle mint glow behind the head instead of a strong gradient from the bottom,
    visible on large portraits and on small round avatars alike */
-html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:radial-gradient(85% 65% at 50% 36%,#D2FCEE 0%,#EAFBF4 42%,#F3F3F3 78%)}
-html body :is(.byline img,.qby img){background:radial-gradient(75% 75% at 50% 38%,#BAFFE8 0%,#E2FBF2 45%,#F3F3F3 85%)}
+html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:radial-gradient(85% 65% at 50% 36%,#D3F5F1 0%,#EAFAF8 42%,#F3F3F3 78%)}
+html body :is(.byline img,.qby img){background:radial-gradient(75% 75% at 50% 38%,#C5F2ED 0%,#E2F8F5 45%,#F3F3F3 85%)}
 /* small round avatars: the glow hides behind the face, so the green detail is a thin mint ring */
-html body :is(.byline img,.qby img){box-shadow:0 0 0 2px #fff,0 0 0 3.5px #70E2CB}
+html body :is(.byline img,.qby img){box-shadow:0 0 0 2px #fff,0 0 0 3.5px #4FD8C7}
 /* brand rule: a venture's symbol always follows its name */
 .step .st-sym{display:inline-flex;align-items:center}
 .jr-proof b{flex:none;font-weight:600}
@@ -201,3 +201,32 @@ main>section:first-of-type.pgx :is(h1,h1+p,h1+h2,.lede){animation:none}
 main>section:first-of-type:not(.story) :is(.ctas,.sh-ctas,.label,.crumbs,.cvc-main-links,.cvc-sub-links,.pe-hire){animation:pgUp .5s cubic-bezier(.23,1,.32,1) var(--pu,.75s) backwards}
 main>section:first-of-type:not(.story) :is(.group-photo,.hero-media,.sh-pic,.vslide,.pf-ch-ph)>img,main>section:first-of-type:not(.story) :is(.group-photo,.hero-media,.sh-pic,.pf-ch-ph) picture img{animation:pgZoom 1.4s cubic-bezier(.23,1,.32,1) backwards}
 .pg-out body>main,.pg-out body>main~footer{opacity:0;transition:opacity .22s ease-in}
+/* v3.9 final CID (22. 12. 2026, 02_BRAND/cid.md): type roles, headline accents, tags, photos and scientific images */
+/* perexes in Inter SemiBold (p. 04); body copy stays regular, as in the manual's own samples */
+.lede,.sec-head>p,#ventures .hx-head p,#goals .gx-head p,.intro,.phero .lede,.vhero .lede{font-weight:600}
+/* headline accent, 1-2 words in <em> (p. 05). On white the Lab Turquoise #4FD8C7 has 1.75:1, so the accent there is the same hue
+   darkened to #24A091 (3.2:1, WCAG AA for large text). On dark the headline stays light and the accent is Lab Turquoise
+   (10.8:1); the grey #979797 headline of the manual made the closing call to action too dim (review 22. 12.). */
+:root{--mint-text:#24A394;--lab:#00A695;--teal:#2E5A63}
+h1 em,h2 em,.h2 em{font-style:normal;color:var(--mint-text)}
+/* dark mode (05_Colors 23. 12.): headline 979797, accent white; on 2E5A63 boxes white + 4FD8C7 */
+html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1){color:#979797}
+html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1) em{color:#fff}
+/* focus ring: 3:1 on every surface. Light = teal 2E5A63, dark = 4FD8C7 */
+:focus-visible,html body .li:focus-visible,.vcar-view:focus-visible,html body .btn:focus-visible,main .btn:focus-visible,.close .btn:focus-visible,.m-slider:focus-visible,.m-select select:focus-visible{outline-color:#2E5A63}
+:is(.dark-sec,.phero.dark,footer,.close,.mmenu,.ecobox,.m-kit-panel,.pf-ch-x,.shero,#goals,#ventures) :focus-visible{outline-color:#4FD8C7}
+:is(.sh-card,.pe-hire,.pf-tl-b,#ventures .hxc) :focus-visible{outline-color:#fff}
+html body .phero.dark .lede{color:#F3F3F3}
+/* tags and chips on images and panels: Dark green-blue with Light Turquoise (p. 05-07) */
+html body :is(.tag,.pf-ch-ph .tag,.vcard .ph .tag,.hero-media figcaption,.sh-pic figcaption,.feat .chip,.pr-chip,#press .pr-chip,#goals .gx-tag,.legal-tag){background:#2E5A63;color:#fff;box-shadow:none;border-radius:999px}
+/* photos: black and white (p. 11), no mint wash or duotone; selective colour comes with the client's photos */
+html body :is(.hs-pic,.mc-img,.vhero-ph,.vslide,.v-img,.vcard .ph,.hero-media,.pr-img,.group-photo,.fb)::after,html body .mg-photo::before{display:none}
+html body :is(#press .pr-img img:first-child,.feat .img img){mix-blend-mode:normal;opacity:1}
+/* scientific images in natural colours on a light panel (p. 07): the functional visuals of the ventures */
+html body img[src*="/ventures/fn-"]{filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+html body :is(.mc-img.sci,.hs-pic.fit){background:radial-gradient(90% 70% at 50% 0,rgba(79,216,199,0.38),rgba(79,216,199,0) 62%),#F3F3F3}
+html body .mc-img.sci img{object-fit:contain;padding:8%}
+html body .hs-pic.fit>img{padding:9%}
+/* 2E5A63 boxes (05_Colors p. 06): headline white, accent 4FD8C7 */
+html body :is(.sh-card,.pe-hire,.pf-tl-b):not(#_) :is(h1,h2,h3,.h2){color:#fff}
+html body :is(.sh-card,.pe-hire,.pf-tl-b):not(#_) :is(h1,h2,h3,.h2) :is(em,em *){color:var(--mint)}

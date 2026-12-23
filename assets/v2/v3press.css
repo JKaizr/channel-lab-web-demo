@@ -14,7 +14,7 @@
 #press .pr{background:none;border-radius:0}
 #press .pr-feat .pr-img{aspect-ratio:16/11;border-radius:20px}
 #press .pr-feat .pr-body{padding:22px 0 0}
-#press .pr-feat h3{font-family:var(--display);font-size:clamp(26px,2.3vw,36px);line-height:1.08;letter-spacing:-.02em}
+#press .pr-feat h3{font-family:var(--display);font-size:clamp(32px,2.3vw,36px);line-height:1.08;letter-spacing:-.02em}
 #press .pr-list{border-top:1px solid var(--line)}
 #press .pr-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
 #press .pr-row .pr-img{aspect-ratio:4/3;border-radius:12px}

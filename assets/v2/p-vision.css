@@ -28,7 +28,7 @@ html:has(.qx[open]){overflow:hidden}
 .qx-body .src{display:block;margin-top:4px;font-size:13px;color:var(--grey)}
 .qx-body .src a{border-bottom:1px solid currentColor}
 .qx-by{display:flex;align-items:center;gap:16px;margin-top:40px}
-.qx-by img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 100%;filter:grayscale(1) contrast(1.04);background:radial-gradient(75% 75% at 50% 38%,#BAFFE8 0%,#E2FBF2 45%,#F3F3F3 85%);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #70E2CB}
+.qx-by img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 100%;filter:grayscale(1) contrast(1.04);background:radial-gradient(75% 75% at 50% 38%,#C5F2ED 0%,#E2F8F5 45%,#F3F3F3 85%);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #4FD8C7}
 .qx-by b{display:block;font-size:16px;font-weight:600}
 .qx-by span{display:block;font-size:14px;color:var(--grey)}
 .qx-by a{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;border-bottom:1.5px solid var(--mint)}

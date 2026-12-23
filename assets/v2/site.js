@@ -26,9 +26,13 @@ addEventListener('scroll',()=>{if(!spQ){spQ=true;requestAnimationFrame(sp)}},{pa
 
 /* ---------- split headings into words ---------- */
 D.querySelectorAll('[data-split]').forEach(el=>{
-  const txt=el.textContent.trim().replace(/\s+/g,' ');
-  el.setAttribute('aria-label',txt);
-  el.innerHTML=txt.split(' ').map((w,i)=>'<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span></span>').join(' ');
+  /* words inside <em> keep the CID headline accent (1-2 words); punctuation right after an <em> stays on its word */
+  const ws=[];let glue=false;
+  el.childNodes.forEach(n=>{const ac=n.nodeType===1&&n.tagName==='EM';(n.textContent||'').split(/([ \t\n\r]+)/).forEach(t=>{if(!t)return;if(/^[ \t\n\r]+$/.test(t)){glue=false;return}
+    if(glue&&ws.length)ws[ws.length-1].push([t,ac]);else ws.push([[t,ac]]);glue=true})});
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  el.setAttribute('aria-label',ws.map(w=>w.map(x=>x[0]).join('')).join(' '));
+  el.innerHTML=ws.map((w,i)=>'<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+w.map(([t,ac])=>ac?'<em>'+esc(t)+'</em>':esc(t)).join('')+'</span></span>').join(' ');
 });
 
 /* ---------- decode: characters resolve from random DNA bases ---------- */
@@ -76,12 +80,13 @@ function DNAField(cv,o){
      {x,y,r,a} inside which the letters light up mint while the rest dims, as in the POC's cards-to-DNA transition.
      Performance: letters are pre-drawn sprites in 8 brightness steps copied with drawImage, max 30 fps (15 in lite mode),
      a frame is skipped while a touch device scrolls, static with prefers-reduced-motion. */
-  o=Object.assign({words:[],zone:[.6,.95],spot:150,fps:30,ink:'220,235,228',fade:true,rain:.5,type:.15},o);if(LITE)o.fps=15;
+  o=Object.assign({words:[],zone:[.6,.95],spot:150,fps:30,ink:'220,235,228',fade:true,rain:.5,type:.15,still:false,floor:null,lo:null,halo:0,dimBy:.35,area:null},o);
+  /* o.still: no brightness waves, every letter keeps an even glow (HP 'Life.' stage, after the logo manual's key visual); o.floor and o.lo set that glow; o.halo lights a rim just outside the focus ring; o.dimBy how much the rest dims; o.area {x,y,soft} keeps the letters inside a rounded box around the focus ring (half-sizes in ring radii, dy shifts it down), fading out over its outer share 'soft' */if(LITE)o.fps=15;
   const ctx=cv.getContext('2d'),STEPS=8;
   const rgb=s=>String(s).split(',').map(Number),inkS=String(o.ink).replace(/\s/g,''),ink=rgb(inkS);
   const dark=.3*ink[0]+.59*ink[1]+.11*ink[2]>128,custom=!/^(220,235,228|17,19,18)$/.test(inkS);
-  const LO=custom?ink:dark?[80,80,80]:[28,40,36],HI=custom&&o.spotCol?rgb(o.spotCol):dark?[127,234,200]:[38,170,134];
-  const A0=dark?.5:.22,A1=dark?.5:.78,HIs='rgb('+HI.join(',')+')';
+  const LO=o.lo||(custom?ink:dark?[80,80,80]:[28,40,36]),HI=custom&&o.spotCol?rgb(o.spotCol):dark?[79,216,199]:[38,170,134];
+  const A0=o.floor!=null?o.floor:dark?.5:.22,A1=dark?.5:.78,HIs='rgb('+HI.join(',')+')';
   const words=(o.words||[]).map(w=>String(w).trim().toUpperCase()).filter(Boolean);
   const hash=e=>{const t=43758.5453*Math.sin(127.1*e+311.7);return t-Math.floor(t)};
   let W=0,Hh=0,dpr=1,cw=0,rh=0,cols=0,rows=0,chs=null,fd=null,ph=null,sp=null,sprites=[],k=1,last=0,Z=Math.random()*20,Y=0,next=.4,live=[],seed=(Math.random()*4294967296)>>>0;
@@ -114,12 +119,14 @@ function DNAField(cv,o){
     live=live.filter(w=>Y<w.born+w.life+.05*w.w.length+.6);if(Y>=next){spawn(r);next=Y+.7+1.4*rnd()}
     const on=new Map();for(const w of live)w.ids.forEach((id,i)=>{const a=clamp((Y-w.born-.09*i)/.25,0,1)*(1-clamp((Y-w.born-w.life-.05*i)/.5,0,1));if(a>0)on.set(id,a)});
     const px=ptr.x-r.left,py=ptr.y-r.top,SP=o.spot,hw=cw/2,hh=rh/2,base=.1*.5;
-    const fc=o.focus&&o.focus(),fA=fc&&fc.r>2?fc.a:0,fR=fA?fc.r:1,fx=fA?fc.x:0,fy=fA?fc.y:0,dim=1-.35*fA;
-    for(let c=0;c<cols;c++){const x=(c+.5)*cw,dx=x-px,nearX=SP>0&&dx<SP&&dx>-SP,a2=Z*sp[c]*2+ph[c],b2=.7*Z+2*ph[c];
-      for(let rr=0;rr<rows;rr++){const id=rr*cols+c,f=fd[id];if(f<.01)continue;const y=(rr+.5)*rh;
-        let s=Math.sin(a2-.5*rr);s=s>0?s*s*s*s*s*s*s*s*s:0;const tw=base+base*Math.sin(b2+rr);if(tw>s)s=tw;
+    const fc=o.focus&&o.focus(),fA=fc&&fc.r>2?fc.a:0,fR=fA?fc.r:1,fx=fA?fc.x:0,fy=fA?fc.y:0,dim=1-o.dimBy*fA;
+    const ar=o.area&&fc&&fc.r>2?o.area:null,ax0=ar?fc.r*ar.x:0,ay0=ar?fc.r*ar.y:0,asf=ar?ar.soft:1,ox=ar?fc.x:0,oy=ar?fc.y+fc.r*(ar.dy||0):0;
+    for(let c=0;c<cols;c++){const x=(c+.5)*cw,dx=x-px,qx=ar?(x-ox)/ax0:0;if(qx>=1||qx<=-1)continue;const qx4=qx*qx*qx*qx;const nearX=SP>0&&dx<SP&&dx>-SP,a2=Z*sp[c]*2+ph[c],b2=.7*Z+2*ph[c];
+      for(let rr=0;rr<rows;rr++){const id=rr*cols+c;let f=fd[id];if(f<.01)continue;const y=(rr+.5)*rh;
+        if(ar){const qy=(y-oy)/ay0;if(qy>=1||qy<=-1)continue;const u=Math.sqrt(Math.sqrt(qx4+qy*qy*qy*qy));if(u>=1)continue;if(u>1-asf){const m=(1-u)/asf;f*=m*m*(3-2*m)}}
+        let s=o.still?0:Math.sin(a2-.5*rr);s=s>0?s*s*s*s*s*s*s*s*s:0;const tw=base+base*Math.sin(b2+rr);if(tw>s)s=tw;
         if(nearX){const dy=y-py;if(dy<SP&&dy>-SP){const d=Math.sqrt(dx*dx+dy*dy);if(d<SP){const q=(1-d/SP);if(q*q>s)s=q*q}}}
-        let g=1;if(fA){const ux=(x-fx)/fR,uy=(y-fy)/fR,dd=ux*ux+uy*uy;if(dd<1){const q=fA*(1-dd*.3)*(.7+.3*Math.sin(1.4*Z+ph[c]));if(q>s)s=q}else g=dim}
+        let g=1;if(fA){const ux=(x-fx)/fR,uy=(y-fy)/fR,dd=ux*ux+uy*uy;if(dd<1){const q=fA*(1-dd*.3)*(.7+.3*Math.sin(1.4*Z+ph[c]));if(q>s)s=q}else if(o.halo&&dd<1.6){const q=fA*o.halo*(1-(Math.sqrt(dd)-1)/.265);if(q>s)s=q}else g=dim}
         let a=(A0+s*A1)*f*k*g;if(on.has(id))a*=.15;if(a<.01)continue;ctx.globalAlpha=a>1?1:a;
         ctx.drawImage(sprites[Math.round(s*(STEPS-1))][chs[id]],x-hw,y-hh,cw,rh)}}
     if(on.size){ctx.font=font(Math.max(8,Math.round(cw*.34)));ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=HIs;

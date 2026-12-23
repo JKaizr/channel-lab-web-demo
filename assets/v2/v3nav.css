@@ -27,9 +27,9 @@
 .mg-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,16,17,.86) 0%,rgba(16,16,17,.35) 45%,rgba(16,16,17,0) 70%)}
 .mg-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
 /* black and white photo with a green detail (brief): mint light from the bottom */
-.mg-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(112,226,203,.5),rgba(112,226,203,0) 55%);mix-blend-mode:multiply;pointer-events:none}
+.mg-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(79,216,199,.5),rgba(79,216,199,0) 55%);mix-blend-mode:multiply;pointer-events:none}
 .mg-card:hover .mg-photo img{transform:scale(1.04)}
-.mg-grad{background:linear-gradient(135deg,#BAFFE8,#70E2CB)}
+.mg-grad{background:linear-gradient(135deg,#C5F2ED,#4FD8C7)}
 .mg-grad::after{display:none}
 .mg-card:has(.mg-grad){color:#101011}
 .mg-card:has(.mg-grad) .mg-txt small{color:rgba(16,16,17,.68)}
@@ -64,7 +64,7 @@
 /* photos: black and white with a green detail (client brief) */
 .v-img img,.vfloat img,.vcard .ph img,.hero-media img{filter:grayscale(1) contrast(1.05)}
 .v-img,.vcard .ph,.hero-media{position:relative}
-.v-img::after,.vcard .ph::after,.hero-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,rgba(112,226,203,.55),transparent);mix-blend-mode:multiply;pointer-events:none;transition:height .5s}
+.v-img::after,.vcard .ph::after,.hero-media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,rgba(79,216,199,.55),transparent);mix-blend-mode:multiply;pointer-events:none;transition:height .5s}
 .vrow:hover .v-img::after,.vcard:hover .ph::after{height:100%}
 /* generated imaging (formula, waveform, sequence) keeps its mint and is shown whole */
 .v-img img[src*="/gen/"],.vfloat img[src*="/gen/"],.vcard .ph img[src*="/gen/"],.hero-media img[src*="/gen/"]{filter:none;object-fit:contain;background:#101011;padding:8%}

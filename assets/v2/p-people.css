@@ -4,7 +4,7 @@
 .pe-hero{padding-bottom:48px}
 .pe-top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;margin-top:40px;align-items:stretch}
 .pe-top .group-photo{grid-column:auto;margin-top:0;max-height:none;height:100%;aspect-ratio:3/2}
-.pe-hire{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:32px;border-radius:24px;background:#101011;color:#F3F3F3}
+.pe-hire{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:32px;border-radius:24px;background:#2E5A63;color:#F3F3F3}
 .pe-hire h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,2.6vw,40px);line-height:1.05;letter-spacing:-.02em;max-width:12ch}
 .pe-hire p{font-size:16px;line-height:1.5;color:rgba(243,243,243,.72);max-width:30ch}
 .pe-hire .btn{align-self:flex-start}
@@ -23,7 +23,9 @@ section.block.pe-tiers{padding-bottom:96px}
 /* project filter: the logos are the buttons; "Channel Lab" = everyone; no sticky, wraps on narrow screens */
 .pe-fs{display:flex;flex-wrap:wrap;gap:8px}
 .pe-f{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .25s,background .25s}
-.pe-f img{display:block;height:28px;width:auto;filter:grayscale(1);opacity:.6;transition:opacity .25s}
+.pe-f img{display:block;height:28px;width:auto;filter:grayscale(1);opacity:.85;transition:opacity .25s}
+/* Channel Lab keeps its brand colours (mint dot), the ventures stay black and white (logo manual, group context) */
+.pe-f[data-f=""] img{filter:none;opacity:1}
 .pe-f[data-f=""] img{height:15px}
 .pe-f .pe-c{font-size:13px;font-weight:500;color:var(--grey);font-variant-numeric:tabular-nums}
 .pe-f:hover{border-color:#C9C8C4}
