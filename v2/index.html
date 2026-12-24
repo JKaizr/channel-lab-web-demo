@@ -941,6 +941,15 @@ cite b{color:var(--ink);font-weight:600}
   #ventures .vx-go{bottom:20px;right:18px}
 }
 @media (max-height:760px) and (min-width:1025px){#ventures .hxc:not(.hxc-vision) .vx-body p{font-size:15px}}
+
+/* v4.1 copy 24. 12.: why heading + lead, compact founder quote under the numbers */
+.why .sec-head>p{font-weight:400}
+.why .sec-head>p b{color:var(--ink);font-weight:600}
+.why-q{grid-template-columns:112px minmax(0,1fr);gap:40px;margin-top:clamp(64px,7vw,96px);padding-top:clamp(40px,5vw,64px)}
+.why-q .portrait{width:112px}
+.why-q blockquote{font-size:clamp(26px,2.6vw,40px);line-height:1.12;max-width:26ch}
+@media (min-width:761px){.why-q+.sec-more{margin-left:152px}}
+@media (max-width:760px){.why-q{grid-template-columns:1fr;gap:20px}.why-q .portrait{width:80px}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story,.cue{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.lead-grid .ph img{opacity:1;translate:none}.crew-list li::before{transform:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
 <noscript><style>#ventures.hx{height:auto}#ventures .hx-pin{position:relative;height:auto;padding:120px 0}#ventures .hx-track{overflow-x:auto}#ventures .hx-stage{display:none}#ventures .hxc-vision{background:#101011}#ventures .vx-body>*,#ventures .vx-go{opacity:1;transform:none}#goals .gx{clip-path:none}</style></noscript>
@@ -981,8 +990,8 @@ cite b{color:var(--ink);font-weight:600}
 <section class="story" id="top" aria-label="One patient, four layers">
   <div class="story-pin" id="pin">
     <div class="ch on" data-fig="A patient" data-src="points sampled from a portrait">
-      <h1>Welcome to more <em>predictive</em> healthcare.</h1>
-      <p><b>We are Channel Lab Group.</b> We develop precision medicine technologies for earlier diagnosis &amp; more precise care.</p>
+      <h1>Welcome to more <em>precise</em> healthcare.</h1>
+      <p>Our technologies translate advances in biomedical science into patient care, helping shift medicine from reacting to disease towards protecting health.</p>
       <div class="ctas">
         <a class="btn btn-mint" href="#ventures">See our ventures <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="link" href="#contact">Partner with us</a>
@@ -1028,8 +1037,9 @@ cite b{color:var(--ink);font-weight:600}
 
 <section class="sec why" id="vision">
   <div class="wrap">
-    <div class="sec-head why-lead">
-      <div><span class="label rv">Why we exist</span><h2 class="lit why-h" data-lit>“Curing a chronic illness doesn't begin with a pill. It begins with when and how we read the disease.”</h2><p class="why-by rv"><span class="portrait"><img src="../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></span><span><b>David Navrátil</b>, founder of Channel Lab</span></p></div>
+    <div class="sec-head">
+      <div><span class="label rv">Why we exist</span><h2 class="lit" data-lit>Moving healthcare towards <em>prevention</em> and earlier care.</h2></div>
+      <p class="rv"><b>People are living longer, but too many years are still lost to preventable disease and poor health.</b> New ways to understand human biology can help identify health risks earlier, improve diagnosis and support decisions throughout treatment.</p>
     </div>
     <div class="life rv" id="life">
       <div class="life-top">
@@ -1043,6 +1053,7 @@ cite b{color:var(--ink);font-weight:600}
       <div class="fact rv"><b><span data-decode>4.7</span><small>yrs</small></b><p>The average wait for a rare disease diagnosis in Europe. Children wait even longer.<small>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/38755315/" target="_blank" rel="noopener">EURORDIS Rare Barometer, Eur J Hum Genet 2024</a></small></p></div>
       <div class="fact rv"><b><span data-decode>1.1</span><small>M</small></b><p>People under 75 who died in the EU in 2022 of causes that prevention or timely treatment could have avoided.<small>Source: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Preventable_and_treatable_mortality_statistics" target="_blank" rel="noopener">Eurostat</a></small></p></div>
     </div>
+    <figure class="why-q rv"><span class="portrait"><img src="../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></span><div><blockquote id="quote" data-lit>“Treatment of chronic disease does not start with a pill. It starts with understanding what is happening in the body – and when.”</blockquote><cite><b>David Navrátil</b>, founder of Channel Lab</cite></div></figure>
         <div class="sec-more rv"><a class="btn" href="vision/">Read our vision</a></div>
   </div>
 </section>

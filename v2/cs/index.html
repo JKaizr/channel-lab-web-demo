@@ -941,6 +941,15 @@ cite b{color:var(--ink);font-weight:600}
   #ventures .vx-go{bottom:20px;right:18px}
 }
 @media (max-height:760px) and (min-width:1025px){#ventures .hxc:not(.hxc-vision) .vx-body p{font-size:15px}}
+
+/* v4.1 copy 24. 12.: why heading + lead, compact founder quote under the numbers */
+.why .sec-head>p{font-weight:400}
+.why .sec-head>p b{color:var(--ink);font-weight:600}
+.why-q{grid-template-columns:112px minmax(0,1fr);gap:40px;margin-top:clamp(64px,7vw,96px);padding-top:clamp(40px,5vw,64px)}
+.why-q .portrait{width:112px}
+.why-q blockquote{font-size:clamp(26px,2.6vw,40px);line-height:1.12;max-width:26ch}
+@media (min-width:761px){.why-q+.sec-more{margin-left:152px}}
+@media (max-width:760px){.why-q{grid-template-columns:1fr;gap:20px}.why-q .portrait{width:80px}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story,.cue{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.lead-grid .ph img{opacity:1;translate:none}.crew-list li::before{transform:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
 <noscript><style>#ventures.hx{height:auto}#ventures .hx-pin{position:relative;height:auto;padding:120px 0}#ventures .hx-track{overflow-x:auto}#ventures .hx-stage{display:none}#ventures .hxc-vision{background:#101011}#ventures .vx-body>*,#ventures .vx-go{opacity:1;transform:none}#goals .gx{clip-path:none}</style></noscript>
@@ -982,8 +991,8 @@ cite b{color:var(--ink);font-weight:600}
 <section class="story" id="top" aria-label="Jeden pacient, čtyři vrstvy">
   <div class="story-pin" id="pin">
     <div class="ch on" data-fig="Pacient" data-src="bodů z portrétu">
-      <h1>Vítejte v <em>prediktivnější</em> zdravotní péči.</h1>
-      <p><b>Jsme Channel Lab Group.</b> Vyvíjíme technologie precizní medicíny pro dřívější diagnózu a přesnější péči.</p>
+      <h1>Vítejte v <em>přesnější</em> zdravotní péči.</h1>
+      <p>Naše technologie převádějí pokroky biomedicínské vědy do péče o pacienty a pomáhají medicíně posunout se od reakce na nemoc k ochraně zdraví.</p>
       <div class="ctas">
         <a class="btn btn-mint" href="#ventures">Prohlédnout firmy <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="link" href="#contact">Spolupracujte s námi</a>
@@ -1029,8 +1038,9 @@ cite b{color:var(--ink);font-weight:600}
 
 <section class="sec why" id="vision">
   <div class="wrap">
-    <div class="sec-head why-lead">
-      <div><span class="label rv">Proč existujeme</span><h2 class="lit why-h" data-lit>„Léčba chronické nemoci nezačíná pilulkou. Začíná tím, kdy a jak nemoc přečteme.“</h2><p class="why-by rv"><span class="portrait"><img src="../../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></span><span><b>David Navrátil</b>, zakladatel Channel Lab</span></p></div>
+    <div class="sec-head">
+      <div><span class="label rv">Proč existujeme</span><h2 class="lit" data-lit>Posouváme zdravotní péči k <em>prevenci</em> a dřívější léčbě.</h2></div>
+      <p class="rv"><b>Lidé žijí déle, ale příliš mnoho let pořád ztrácejí kvůli nemocem, kterým šlo předejít, a horšímu zdraví.</b> Nové způsoby, jak porozumět lidské biologii, mohou pomoci odhalit zdravotní rizika dřív, zpřesnit diagnózu a podpořit rozhodování po celou dobu léčby.</p>
     </div>
     <div class="life rv" id="life">
       <div class="life-top">
@@ -1044,6 +1054,7 @@ cite b{color:var(--ink);font-weight:600}
       <div class="fact rv"><b><span data-decode>4,7</span><small>roku</small></b><p>Tak dlouho se v Evropě v průměru čeká na diagnózu vzácné nemoci. Děti čekají ještě déle.<small>Zdroj: <a href="https://pubmed.ncbi.nlm.nih.gov/38755315/" target="_blank" rel="noopener">EURORDIS Rare Barometer, Eur J Hum Genet 2024</a></small></p></div>
       <div class="fact rv"><b><span data-decode>1,1</span><small>mil.</small></b><p>Lidí do 75 let zemřelo v EU v roce 2022 na příčiny, kterým šlo předejít prevencí nebo včasnou léčbou.<small>Zdroj: <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php/Preventable_and_treatable_mortality_statistics" target="_blank" rel="noopener">Eurostat</a></small></p></div>
     </div>
+    <figure class="why-q rv"><span class="portrait"><img src="../../assets/team/navratil.png" alt="David Navrátil" loading="lazy"></span><div><blockquote id="quote" data-lit>„Léčba chronické nemoci nezačíná pilulkou. Začíná pochopením toho, co se v těle děje – a kdy.“</blockquote><cite><b>David Navrátil</b>, zakladatel Channel Lab</cite></div></figure>
         <div class="sec-more rv"><a class="btn" href="vision/">Naše vize</a></div>
   </div>
 </section>
