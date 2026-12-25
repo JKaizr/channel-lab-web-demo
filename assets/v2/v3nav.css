@@ -84,3 +84,29 @@
 .mmenu nav .mm-sub a{opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .3s}
 .mmenu nav .mm-sub.open a{opacity:1;transform:none;transition:opacity .35s .12s,transform .5s .12s var(--out)}
 @media (prefers-reduced-motion:reduce){.mmenu,.mmenu.on,.mmenu nav .mm-row,.mmenu .mm-foot,.mmenu nav .mm-sub,.mmenu nav .mm-sub a{transition:none!important}}
+/* venture logos in place of written names (CID: the names are lower case, symbol after the name) */
+html body img.vlogo:not(#_){width:auto;height:var(--vl,1.5em);max-width:none;margin:0;flex:none;vertical-align:middle}
+:is(.mmenu,.m-kit-panel,.m-kit,.ecobox,.dark-sec,.phero.dark,.pf-hero,.pf-ch-x,.close,.shero,.band,#goals,footer) img.vlogo.vl-auto{filter:invert(1)}
+#goals .gx-tag img.vlogo.vl-auto{filter:none}
+.mmenu .mm-sub a:has(.vlogo){padding:8px 0}
+.mmenu .mm-sub img.vlogo{--vl:26px}
+.mg-grid b:has(.vlogo){display:block;line-height:0;margin-bottom:6px}
+.mg-grid img.vlogo{--vl:26px}
+.f3-grid .f-p img.vlogo{--vl:26px}
+.step img.vlogo{--vl:22px}
+.pf-ch-h .pf-nm img.vlogo{--vl:1.05em}
+.pf-nm img.vlogo{--vl:24px}
+.mc-v img.vlogo,.mc-src img.vlogo,.mchips img.vlogo{--vl:20px}
+.pr .ven img.vlogo,.v img.vlogo{--vl:20px}
+.m-kit-n img.vlogo{--vl:26px}
+.ec-list em img.vlogo{--vl:20px}
+.crumbs img.vlogo{--vl:20px}
+.fact-line img.vlogo{--vl:20px}
+.fact-line .s-d,.dark .fact-line .s-l{display:none}.dark .fact-line .s-d{display:inline}
+.pager b img.vlogo{--vl:1.5em}
+.fact-line a:has(.vlogo),.crumbs a:has(.vlogo){border-bottom:0}
+img.vlogo.vl-auto{--vl:1.45em;vertical-align:-.42em}
+.m-card-foot img.vlogo,.gx-tag img.vlogo,.ssrc img.vlogo{--vl:1.5em}
+.vl-co{display:block;margin-top:6px;line-height:0}
+.vl-co img.vlogo.vl-auto{--vl:20px;vertical-align:top}
+html body img.vlogo:not(.s-l):not(.s-d):not(#_){display:inline-block}
