@@ -731,15 +731,6 @@ cite b{color:var(--ink);font-weight:600}
 #goals .gx.in{clip-path:inset(0 0 0 0 round 24px)}
 @media (min-width:1025px){#goals .gx-wrap+.gx-wrap .gx{transition-delay:.3s}}
 #goals .gx-media{position:relative;aspect-ratio:16/10;overflow:hidden;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06);background:radial-gradient(ellipse 70% 60% at 50% 44%,rgba(79,216,199,.13),rgba(79,216,199,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23DCEBE4' fill-opacity='.07' font-family='monospace' font-size='10'%3E%3Ctext x='4' y='14'%3EA%3C/text%3E%3Ctext x='28' y='14'%3EC%3C/text%3E%3Ctext x='52' y='14'%3EG%3C/text%3E%3Ctext x='76' y='14'%3ET%3C/text%3E%3Ctext x='4' y='38'%3ET%3C/text%3E%3Ctext x='28' y='38'%3EG%3C/text%3E%3Ctext x='52' y='38'%3EA%3C/text%3E%3Ctext x='76' y='38'%3EC%3C/text%3E%3Ctext x='4' y='62'%3EG%3C/text%3E%3Ctext x='28' y='62'%3EA%3C/text%3E%3Ctext x='52' y='62'%3ET%3C/text%3E%3Ctext x='76' y='62'%3EA%3C/text%3E%3Ctext x='4' y='86'%3EC%3C/text%3E%3Ctext x='28' y='86'%3ET%3C/text%3E%3Ctext x='52' y='86'%3EC%3C/text%3E%3Ctext x='76' y='86'%3EG%3C/text%3E%3C/g%3E%3C/svg%3E") center/96px 96px,#141415}
-#goals .gx-orb{position:absolute;left:50%;top:50%;height:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1.5px rgba(79,216,199,.85),0 0 0 8px rgba(79,216,199,.06),0 0 70px 6px rgba(79,216,199,.16)}
-#goals .gx-orb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.72) contrast(1.15);transition:transform 1.4s var(--ease)}
-#goals .gx-orb::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;background:#4FD8C7;mix-blend-mode:color;opacity:.55;pointer-events:none}
-#goals .gx-orb::after{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.2),rgba(255,255,255,0) 30%),radial-gradient(circle,rgba(16,16,17,0) 58%,rgba(16,16,17,.6) 100%)}
-#goals .gx-wrap:first-child .gx-orb img{transform:scale(1.35);object-position:50% 40%}
-#goals .gx:hover .gx-orb img{transform:scale(1.04)}
-#goals .gx-wrap:first-child .gx:hover .gx-orb img{transform:scale(1.4)}
-#goals .gx-tag{position:absolute;left:16px;top:16px;font-size:12px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#E2E2E2}
-#goals .gx-no{position:absolute;right:20px;bottom:10px;font-family:var(--display);font-weight:600;font-size:clamp(56px,6vw,96px);letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.92)}
 #goals .gx-body{display:flex;flex-direction:column;flex:1;padding:26px 28px 30px}
 #goals .gx-body h3{font-family:var(--display);font-weight:600;font-size:clamp(32px,2.4vw,38px);letter-spacing:-.025em;line-height:1}
 #goals .gx-body p{margin-top:14px;max-width:34em;font-size:16px;line-height:1.5;color:rgba(243,243,243,.66)}
@@ -797,47 +788,14 @@ cite b{color:var(--ink);font-weight:600}
 #ventures .vx-meta{margin-top:16px;padding-top:12px}
 #ventures .hxc-st{margin-left:0}
 @media (max-height:760px) and (min-width:1025px){#ventures .hxc:not(.hxc-vision) .vx-body p{display:block;font-size:16px}}
-/* goals cards (review 21. 12.: black too heavy, full light too bright). Variants for comparison: ?gx=teal (default) | graphite | light */
+/* goals cards (review 21. 12.: black too heavy, full light too bright). */
 /* teal: CID mint-ink as the card, lighter than the black section, text stays white */
-#goals.gx-teal .gx{background:linear-gradient(180deg,#2E5A63,#24474E);box-shadow:inset 0 0 0 1px rgba(79,216,199,0.06)}
-#goals.gx-teal .gx-media{background:radial-gradient(ellipse 70% 65% at 50% 46%,rgba(79,216,199,0.11),rgba(79,216,199,0) 72%);box-shadow:inset 0 -1px 0 rgba(79,216,199,0.06)}
-#goals.gx-teal .gx-orb{background:#1B3A40;box-shadow:0 0 0 1.5px rgba(79,216,199,0.9),0 24px 48px -20px rgba(0,0,0,.45)}
-#goals.gx-teal .gx-orb img{filter:grayscale(1) contrast(1.05)}
-#goals.gx-teal .gx-orb::before{opacity:.4}
-#goals.gx-teal .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.22),rgba(255,255,255,0) 30%)}
-#goals.gx-teal .gx-tag{background:rgba(255,255,255,.12);box-shadow:none;color:#fff}
 #goals.gx-teal .gx-body p{color:rgba(255,255,255,.78)}
 #goals.gx-teal .gx-body p small{color:rgba(255,255,255,.6)}
 #goals.gx-teal .gx-road-line{background:rgba(255,255,255,.2)}
 #goals.gx-teal .gx-road li{color:rgba(255,255,255,.9)}
 #goals.gx-teal .gx-road li b{color:rgba(255,255,255,.6)}
 #goals.gx-teal .gx-road li::before{background:#2A5259;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-/* graphite: one step lighter than the section, light mint picture area */
-#goals.gx-graphite .gx{background:#2A2A2C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-#goals.gx-graphite .gx-media{background:linear-gradient(160deg,rgba(79,216,199,0.34),rgba(79,216,199,.55));box-shadow:none}
-#goals.gx-graphite .gx-orb{background:#fff;box-shadow:0 0 0 2px #fff,0 24px 48px -24px rgba(46,90,99,.5)}
-#goals.gx-graphite .gx-orb img{filter:grayscale(1) contrast(1.05)}
-#goals.gx-graphite .gx-orb::before{opacity:.35}
-#goals.gx-graphite .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.3),rgba(255,255,255,0) 32%)}
-#goals.gx-graphite .gx-tag{background:#fff;box-shadow:none;color:var(--ink)}
-#goals.gx-graphite .gx-no{color:var(--ink)}
-#goals.gx-graphite .gx-body p{color:rgba(255,255,255,.72)}
-/* light: the previous round */
-#goals.gx-light .gx{background:#F3F3F3;box-shadow:none;color:var(--ink)}
-#goals.gx-light .gx-media{background:linear-gradient(160deg,rgba(79,216,199,0.28),rgba(79,216,199,.35));box-shadow:none}
-#goals.gx-light .gx-orb{background:#fff;box-shadow:0 0 0 2px #fff,0 24px 48px -24px rgba(46,90,99,.5)}
-#goals.gx-light .gx-orb img{filter:grayscale(1) contrast(1.05)}
-#goals.gx-light .gx-orb::before{opacity:.35}
-#goals.gx-light .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.3),rgba(255,255,255,0) 32%)}
-#goals.gx-light .gx-tag{background:#fff;box-shadow:none;color:var(--ink)}
-#goals.gx-light .gx-no{color:var(--ink)}
-#goals.gx-light .gx-body p,#goals.gx-light .gx-body p small{color:var(--grey)}
-#goals.gx-light .gx-road-line{background:rgba(16,16,17,.12)}
-#goals.gx-light .gx-road li{color:var(--ink-2)}
-#goals.gx-light .gx-road li::before{background:#F3F3F3;box-shadow:inset 0 0 0 2px rgba(16,16,17,.2)}
-#goals.gx-light .gx-road li b{color:var(--grey)}
-#goals.gx-light .gx .btn-light{background:var(--ink);color:#fff}
-#goals.gx-light .gx .btn-light:hover{background:#000}
 #goals .gx.in .gx-road li::before{background:var(--mint);box-shadow:0 0 0 4px rgba(79,216,199,.25)}
 /* partners strip instead of the science section (review 21. 12.: show, don't tell) */
 #partners{padding:96px 0;border-top:1px solid var(--line)}
@@ -907,11 +865,6 @@ cite b{color:var(--ink);font-weight:600}
   #ventures .hx-partners .h-oulu img{height:34px;margin:-7px 0}#ventures .hx-partners .h-ms img{height:28px}
 }
 @media (max-width:760px){.why-h{font-size:clamp(32px,8.4vw,40px)}.why-by .portrait{width:48px}}
-#goals.gx-teal .gx-media{background:linear-gradient(160deg,#C8FFEC,#8EE3CF);box-shadow:none}
-#goals.gx-teal .gx-orb{background:#fff;box-shadow:0 0 0 2px #fff,0 24px 48px -24px rgba(23,58,64,.55)}
-#goals.gx-teal .gx-orb::before{opacity:.35}
-#goals.gx-teal .gx-orb::after{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.3),rgba(255,255,255,0) 32%)}
-#goals.gx-teal .gx-tag{background:#fff;color:var(--ink)}
 /* v3.8 venture cards after the final CID (p. 07): dark card, light panel with a real image in natural colours, tag on the panel */
 #ventures .hxc{display:flex;flex-direction:column;background:#101011}
 /* the vision card stays see-through: the stage with the "Life." ring shows inside it */
@@ -950,11 +903,20 @@ cite b{color:var(--ink);font-weight:600}
 .why-q blockquote{font-size:clamp(26px,2.6vw,40px);line-height:1.12;max-width:26ch}
 @media (min-width:761px){.why-q+.sec-more{margin-left:152px}}
 @media (max-width:760px){.why-q{grid-template-columns:1fr;gap:20px}.why-q .portrait{width:80px}}
+/* goal cards 25. 12.: same system as the venture cards (CID p. 07): inset neutral panel with a faint turquoise breath, black-and-white
+   photo across the whole panel, flat #2E5A63 card; no labels, no saturated mint, no glow */
+#goals.gx-teal .gx{background:#2E5A63;box-shadow:none}
+#goals.gx-teal .gx-media{aspect-ratio:16/9;margin:12px 12px 0;border-radius:16px;background:radial-gradient(90% 70% at 50% 0,rgba(79,216,199,.3),rgba(79,216,199,0) 62%),#D6D6D6;box-shadow:none;isolation:isolate}
+#goals.gx-teal .gx-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);mix-blend-mode:multiply;transition:transform 1.2s var(--ease)}
+#goals.gx-teal .gx-wrap+.gx-wrap .gx-media img{filter:grayscale(1) brightness(1.08)}
+#goals.gx-teal .gx:hover .gx-media img{transform:scale(1.03)}
+#goals.gx-teal .gx-road-line i{background:#4FD8C7;opacity:.6}
+#goals.gx-teal .gx.in .gx-road li::before{background:#4FD8C7;box-shadow:none}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.story{height:auto}.story-pin{position:relative;height:auto;padding:120px 0 60px}.ch{position:relative;left:auto;top:auto;transform:none;visibility:visible;width:auto;margin:0 var(--pad) 60px}.ch>*{opacity:1;transform:none}.stage,.steps,.hud,.skip-story,.cue{display:none}.bar i{transform:none}.goal-media{clip-path:none}.f-logo img{clip-path:none;translate:none}.mosaic .person .ph img{opacity:1;translate:none}.lead-grid .ph img{opacity:1;translate:none}.crew-list li::before{transform:none}.ev::after,.vrow a::after,.pr-row::after{transform:none}</style></noscript>
 <noscript><style>#ventures.hx{height:auto}#ventures .hx-pin{position:relative;height:auto;padding:120px 0}#ventures .hx-track{overflow-x:auto}#ventures .hx-stage{display:none}#ventures .hxc-vision{background:#101011}#ventures .vx-body>*,#ventures .vx-go{opacity:1;transform:none}#goals .gx{clip-path:none}</style></noscript>
 <link rel="stylesheet" href="../assets/v2/v3close.css?v=16">
-<link rel="stylesheet" href="../assets/v2/v3press.css?v=8">
+<link rel="stylesheet" href="../assets/v2/v3press.css?v=10">
 <link rel="stylesheet" href="../assets/v2/v3nav.css?v=39">
 <script src="../assets/v2/v3nav.js?v=39" defer></script>
 </head>
@@ -1115,7 +1077,7 @@ cite b{color:var(--ink);font-weight:600}
     </div>
     <div class="gx-grid">
       <div class="gx-wrap"><article class="gx">
-        <div class="gx-media"><div class="gx-orb"><img src="../assets/goals/biobank.png" alt="Hand entering a sample code into a phone app" loading="lazy"></div><span class="gx-tag">Goal 1 · <img class="vlogo vl-auto" src="../assets/brand/genome.svg" alt="Genome X" width="114" height="28"></span></div>
+        <div class="gx-media"><img src="../assets/goals/biobank.png" alt="Hand entering a sample code into a phone app" loading="lazy"></div>
         <div class="gx-body">
           <h3>DNA biobank</h3>
           <p>Turning variants of uncertain significance into answers. Today about a third of genetic variants in the largest public database still can't be called harmful or harmless.<small>Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10806733" target="_blank" rel="noopener">ClinVar, 2023</a></small></p>
@@ -1124,7 +1086,7 @@ cite b{color:var(--ink);font-weight:600}
         </div>
       </article></div>
       <div class="gx-wrap"><article class="gx">
-        <div class="gx-media"><div class="gx-orb"><img src="../assets/goals/gene-editing.png" alt="Early human embryo under a microscope" loading="lazy"></div><span class="gx-tag">Goal 2 · Research</span></div>
+        <div class="gx-media"><img src="../assets/goals/gene-editing.png" alt="Early human embryo under a microscope" loading="lazy"></div>
         <div class="gx-body">
           <h3>AI for gene editing prediction</h3>
           <p>Predicting whether a gene therapy will work for a specific patient, and pinpointing edits that land in the wrong place in their DNA.</p>
@@ -1143,11 +1105,11 @@ cite b{color:var(--ink);font-weight:600}
       <p class="rv">Coverage in Czech media. Headlines translated from Czech.</p>
     </div>
     <div class="press-wrap">
-      <a class="pr pr-feat" href="https://www.hrot24.cz/clanek/ceska-ai-alzheimerova-choroba-analyza-hlasu-HzhSK" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-hrot24-neurona.webp" alt="" loading="lazy"><span class="pr-chip">Hrot24</span><img class="pr-sym" src="../assets/brand/neurona-symbol-white.svg" alt=""></span><span class="pr-body"><h3>“Czech AI wants to detect Alzheimer's before it shows. Voice analysis can help”</h3><span class="ven"><img class="vlogo vl-auto" src="../assets/brand/neurona.svg" alt="Neurona" width="112" height="28"></span></span></a>
+      <a class="pr pr-feat" href="https://www.hrot24.cz/clanek/ceska-ai-alzheimerova-choroba-analyza-hlasu-HzhSK" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-hrot24-neurona.webp" alt="" loading="lazy"></span><span class="pr-body"><span class="pr-meta"><b>Hrot24</b> · <time datetime="2026-08-26">August 2026</time></span><h3>Czech AI wants to detect Alzheimer's before it shows. Voice analysis can help</h3><span class="pr-co"><img class="vlogo vl-auto" src="../assets/brand/neurona.svg" alt="Neurona" width="112" height="28"></span></span></a>
       <div class="pr-list">
-      <a class="pr pr-row" href="https://www.denik.cz/zdravotnictvi/cesko-zdravi-jak-kombinovat-leky-aplikace-molecula/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-denik-molecula.webp" alt="" loading="lazy"><span class="pr-chip">Deník</span><img class="pr-sym" src="../assets/brand/molecula-symbol-white.svg" alt=""></span><span class="pr-body"><h3>Are you combining your medicines correctly? A free app from Czech developers can help</h3><span class="ven"><img class="vlogo vl-auto" src="../assets/brand/molecula.svg" alt="Molecula" width="123" height="28"></span></span></a>
-      <a class="pr pr-row" href="https://cc.cz/lekari-casto-leci-jako-pres-kopirak-cesky-startup-na-to-jde-pres-genetiku-a-detailni-analyzu-dna/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-cc-genomex.webp" alt="" loading="lazy"><span class="pr-chip">CzechCrunch</span><img class="pr-sym" src="../assets/brand/genome-symbol-white.svg" alt=""></span><span class="pr-body"><h3>Doctors often treat patients as if by carbon copy. A Czech startup turns to genetics and detailed DNA analysis</h3><span class="ven"><img class="vlogo vl-auto" src="../assets/brand/genome.svg" alt="Genome X" width="114" height="28"> · <img class="vlogo vl-auto" src="../assets/brand/molecula.svg" alt="Molecula" width="123" height="28"> · partner content</span></span></a>
-      <a class="pr pr-row" href="https://cc.cz/special/telo-jako-spickova-technologie-co-moderni-medicina-vycte-z-vasich-oci-genu-i-mozku/jeden-snimek-oka-odhali-vic-nez-ruzna-vysetreni-ai-meni-zpusob-jakym-chodime-k-lekari/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-cc-aireen.webp" alt="" loading="lazy"><span class="pr-chip">CzechCrunch</span><img class="pr-sym" src="../assets/brand/aireen-symbol-white.svg" alt=""></span><span class="pr-body"><h3>One image of the eye reveals more than several examinations. AI is changing how we see a doctor</h3><span class="ven"><img class="vlogo vl-auto" src="../assets/brand/aireen.svg" alt="Aireen" width="95" height="28"> · partner content</span></span></a>
+      <a class="pr pr-row" href="https://www.denik.cz/zdravotnictvi/cesko-zdravi-jak-kombinovat-leky-aplikace-molecula/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-denik-molecula.webp" alt="" loading="lazy"></span><span class="pr-body"><span class="pr-meta"><b>Deník</b> · <time datetime="2026-08-13">August 2026</time></span><h3>Are you combining your medicines correctly? A free app from Czech developers can help</h3><span class="pr-co"><img class="vlogo vl-auto" src="../assets/brand/molecula.svg" alt="Molecula" width="123" height="28"></span></span></a>
+      <a class="pr pr-row" href="https://cc.cz/lekari-casto-leci-jako-pres-kopirak-cesky-startup-na-to-jde-pres-genetiku-a-detailni-analyzu-dna/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-cc-genomex.webp" alt="" loading="lazy"></span><span class="pr-body"><span class="pr-meta"><b>CzechCrunch</b> · <time datetime="2026-08-06">August 2026</time> · partner content</span><h3>Doctors often treat patients as if by carbon copy. A Czech startup turns to genetics and detailed DNA analysis</h3><span class="pr-co"><img class="vlogo vl-auto" src="../assets/brand/genome.svg" alt="Genome X" width="114" height="28"></span></span></a>
+      <a class="pr pr-row" href="https://cc.cz/special/telo-jako-spickova-technologie-co-moderni-medicina-vycte-z-vasich-oci-genu-i-mozku/jeden-snimek-oka-odhali-vic-nez-ruzna-vysetreni-ai-meni-zpusob-jakym-chodime-k-lekari/" target="_blank" rel="noopener"><span class="pr-img"><img src="../assets/press/og-cc-aireen.webp" alt="" loading="lazy"></span><span class="pr-body"><span class="pr-meta"><b>CzechCrunch</b> · <time datetime="2026-06-22">June 2026</time> · partner content</span><h3>One image of the eye reveals more than several examinations. AI is changing how we see a doctor</h3><span class="pr-co"><img class="vlogo vl-auto" src="../assets/brand/aireen.svg" alt="Aireen" width="95" height="28"></span></span></a>
       </div>
     </div>
     <div class="sec-more rv"><a class="btn" href="media/#coverage">All articles and podcasts</a></div>
@@ -1663,6 +1625,5 @@ const f=()=>{const r=j.getBoundingClientRect(),h=innerHeight;let p=RM?1:Math.min
 addEventListener('scroll',()=>requestAnimationFrame(f),{passive:true});addEventListener('resize',f);f();
 })();
 </script>
-<script>/* goals card variant for comparison: ?gx=teal|graphite|light */(()=>{const v=new URLSearchParams(location.search).get("gx"),g=document.getElementById("goals");if(g&&/^(teal|graphite|light)$/.test(v||"")){g.classList.remove("gx-teal");g.classList.add("gx-"+v)}})();</script>
 </body>
 </html>
