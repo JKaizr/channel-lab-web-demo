@@ -57,9 +57,7 @@ html body .sh-b2:hover{background:rgba(243,243,243,.1);color:#fff}
 .hs h3{font-family:var(--display);font-weight:600;font-size:clamp(32px,3vw,44px);line-height:1.04;letter-spacing:-.025em;max-width:15ch}
 .hs-p{margin-top:18px;max-width:44ch;font-size:17px;line-height:1.5;color:var(--grey)}
 .hs-bub{margin:28px 0 0;font-family:var(--font);font-weight:400;font-style:normal;letter-spacing:0;max-width:44ch;padding:16px 20px;border-radius:18px 18px 18px 4px;background:#F3F3F3;font-size:15px;line-height:1.5}
-.hs-by{display:flex;align-items:center;gap:12px;margin-top:14px}
-.hs-logo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#F3F3F3}
-.hs-logo img{width:24px;height:24px}
+.hs-by{margin-top:20px}
 .hs-by b{display:block;font-size:15px;font-weight:600}
 .hs-more{margin-top:22px;max-width:48ch;font-size:14px;line-height:1.5;color:var(--grey)}
 .hs-pic{position:relative;margin:0;aspect-ratio:4/3;border-radius:28px;background:#101011}

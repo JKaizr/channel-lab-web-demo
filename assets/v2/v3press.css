@@ -34,15 +34,12 @@
 #press .pr-list{display:block}#press .pr-list .pr-row{width:auto}
 #press .pr{color:#0B0D0C}#press .pr h3{color:#0B0D0C}#press .pr-chip{color:#0B0D0C}#press .pr-feat .pr-img{margin:0}
 #press .pr-feat{padding:0}#press .pr-row{padding:20px 0}
-/* 25. 12.: one structure for every card: clean photo, then outlet · date, headline and a single company logo (no chip or symbol on the photo) */
+/* 25. 12.: one structure for every card: clean photo, then outlet · date, headline (no company logo, George 25. 12.) */
 #press .press-wrap{gap:40px;align-items:stretch}
 #press .pr-meta{font-size:13px;line-height:1.4;color:var(--grey)}
 #press .pr-meta b{font-weight:600;color:var(--ink)}
-#press .pr-co{margin-top:auto;line-height:0}
-#press .pr-co img.vlogo{--vl:20px}
 #press .pr-feat .pr-body{padding:24px 0 0;gap:12px}
-#press .pr-feat .pr-co{padding-top:12px}
-/* equal rows; the thumbnail is as tall as the text, so its bottom edge meets the logo; hairline centred in the gap */
+/* equal rows; hairline centred in the gap */
 #press .pr-list{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:48px;border-top:0}
 #press .pr-row{grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:stretch;padding:0;border:0!important;overflow:visible}
 #press .pr-row::after{bottom:-24px;transform:none;transition:none}
@@ -50,5 +47,14 @@
 #press .pr-row .pr-img{aspect-ratio:auto;min-height:136px}
 #press .pr-row .pr-img img:first-child{position:absolute;inset:0}
 #press .pr-row .pr-body{padding:0;gap:8px}
-#press .pr-row .pr-co{padding-top:8px}
 @media (max-width:820px){#press .pr-row{grid-template-columns:96px minmax(0,1fr);gap:16px}#press .pr-row .pr-img{min-height:96px}}
+/* outlet logo on the photo, bottom left (clear of faces); its name is not repeated in the text */
+#press .pr-out{position:absolute;z-index:1;left:16px;bottom:16px;height:40px;display:flex;align-items:center;border-radius:10px;overflow:hidden;background:#fff}
+/* four classes deep on purpose: the photo rule (.pr-img img:first-child, also on hover) would otherwise catch the logo */
+#press .pr .pr-img .pr-out img:first-child{position:static;display:block;height:100%;width:auto;object-fit:contain;border-radius:8px;filter:none!important;opacity:1;mix-blend-mode:normal;transform:none;transition:none}
+#press .pr-out.wm{padding:0 12px}
+#press .pr .pr-img .pr-out.wm img:first-child{height:18px}
+#press .pr-row .pr-out{left:8px;bottom:8px;height:40px}
+/* square logos sit on the same white tile as the Hrot wordmark, so none of them melts into the photo */
+#press .pr-out.sq{padding:2px}
+@media (max-width:820px){#press .pr-row .pr-out{height:36px}}

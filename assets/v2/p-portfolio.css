@@ -16,6 +16,9 @@
 .pf-ch-h{font-family:var(--display);font-weight:600;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.03em}
 .pf-ch-h .pf-nm{gap:.18em;font-weight:inherit}
 .pf-ch-h .pf-nm img{width:.62em;height:.62em}
+/* the chapter heading is the company logo: a label for the text, not a headline */
+.pf-chs .pf-ch-h{line-height:0}
+.pf-chs .pf-ch-h .pf-nm img.vlogo{--vl:36px}
 .pf-ch-p{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:52ch}
 .pf-fact{width:100%;padding-top:18px;border-top:1px solid var(--line);font-size:17px;font-weight:600;line-height:1.45;max-width:52ch}
 .pf-fact .src{font-weight:400}
@@ -41,6 +44,10 @@
 .pf-tl-y{font-size:15px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
 .pf-tl-b h3{font-size:18px;font-weight:600;line-height:1.4;max-width:62ch}
 .pf-tl-b .src{display:block;margin-top:6px}
+/* site.css paints every .pf-tl-b heading and focus ring white, which is right only for the dark "Now" block */
+html body .pf-tl .pf-tl-i.done .pf-tl-b:not(#_) h3{color:var(--ink)}
+html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:#727272}
+.pf-tl .pf-tl-i:not(.now) .pf-tl-b :focus-visible{outline-color:var(--ink)}
 .pf-tl-i.now{padding-bottom:40px}
 .pf-tl-i.now::before,.pf-tl-i.plan::before{background:none;width:0;border-left:2px dashed #C9C9C9}
 .pf-tl-i.now::after{left:-2px;top:3px;width:16px;height:16px;background:var(--mint);box-shadow:0 0 0 3px #101011}
@@ -83,6 +90,7 @@
 .pf-q p{max-width:58ch;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:500;color:var(--ink)}
 .pf-q-wait{margin:0 0 28px;color:var(--grey)}
 .pf-ceo .sec-more{margin-top:28px}
+.prods~.lead+.sec-more{margin-top:24px}
 .sec-more:has(.link+.link){display:flex;flex-wrap:wrap;gap:12px 28px}
 
 @media (max-width:1024px){
