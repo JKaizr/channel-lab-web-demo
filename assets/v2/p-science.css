@@ -143,11 +143,8 @@ html body .sres{overflow-x:clip}
    heading, wide cards with a study "cover" on the left; the track runs out to the right edge of the screen ---------- */
 .smile{overflow-x:clip}
 .smile-h{position:relative;display:grid;place-items:center;min-height:180px;text-align:center}
-.mgrid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 10px/17px ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap;pointer-events:none;user-select:none}
-.mgrid i{display:inline-block;width:29px;text-align:center;font-style:normal}
-.mgrid .l0{color:#101011}.mgrid .l1{color:#434343}.mgrid .l2{color:#838383}
 .smile-h .h2{position:relative;margin:0;max-width:20ch;text-shadow:0 0 24px #101011,0 0 12px #101011}
-.mtrack{list-style:none;margin:72px calc(50% - 50vw) 0 0;padding:0 var(--pad) 16px 0;display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mtrack{--gut:calc(max(0px,(100vw - var(--max))/2) + var(--pad));list-style:none;margin:72px calc(50% - 50vw) 0;padding:0 var(--gut) 16px;scroll-padding-inline:var(--gut);display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .mtrack::-webkit-scrollbar{display:none}
 .mtrack:focus-visible{outline:2px solid var(--mint);outline-offset:6px;border-radius:16px}
 .mc{flex:0 0 clamp(300px,35.5vw,512px);scroll-snap-align:start}
@@ -191,8 +188,7 @@ html body .sres{overflow-x:clip}
 .marr button:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 @media (max-width:760px){
   .smile-h{min-height:150px}
-  .mgrid{font-size:9px;line-height:15px}.mgrid i{width:22px}
-  .mtrack{margin-top:48px;gap:16px}
+  .mgrid{font-size:9px;line-height:15px}  .mtrack{margin-top:48px;gap:16px}
   .mc{flex-basis:86vw}
   .mc-card{grid-template-columns:96px minmax(0,1fr);gap:20px;padding:14px 16px;min-height:0}
   .mcv{width:96px}
@@ -206,3 +202,8 @@ html body .sres{overflow-x:clip}
 .mc-more{display:flex;align-items:baseline;gap:8px;max-width:100%;white-space:nowrap}
 .mc-src{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mc-src::before{content:"· "}
+/* the site's DNA field (same as the closing section) around the heading, fading out at its edges */
+.smile-h{min-height:240px}
+.smile-h canvas.mdna{position:absolute;left:calc(50% - 50vw);width:100vw;top:-64px;height:calc(100% + 128px);opacity:1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(56% 56% at 50% 50%,#000 35%,transparent 100%);mask-image:radial-gradient(56% 56% at 50% 50%,#000 35%,transparent 100%)}
+@media (max-width:760px){.smile-h{min-height:200px}.smile-h canvas.mdna{-webkit-mask-image:radial-gradient(70% 50% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(70% 50% at 50% 50%,#000 30%,transparent 100%)}}

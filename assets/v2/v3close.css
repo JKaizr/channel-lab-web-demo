@@ -134,3 +134,7 @@ footer.f3{padding:0 0 32px}
 }
 .f3 .f-up{margin-left:24px}
 @media (max-width:800px){.f3 .f-up{display:block;width:max-content;margin:12px 0 0}}
+
+/* 25. 12.: the closing section sits on the same black as the footer and the dark bands before it; its light and letters fade out at both edges, so dark -> CTA -> footer reads as one surface */
+.close{background:#101011}
+.close::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#101011 0,rgba(16,16,17,0) 28%,rgba(16,16,17,0) 72%,#101011 100%)}
