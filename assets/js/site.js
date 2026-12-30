@@ -58,7 +58,8 @@ D.querySelectorAll('.rv,[data-split],[data-in]').forEach(el=>{
   RM?el.classList.add('in'):io.observe(el);
 });
 
-/* ---------- statements light up word by word as you scroll ---------- */
+/* ---------- statements light up word by word as you scroll; a paragraph marked data-lit-with in the same section head
+   brightens together with its heading (through --lit, so without JS it is simply visible) ---------- */
 const lits=[...D.querySelectorAll('[data-lit]')].map(el=>{
   const parts=[];el.childNodes.forEach(n=>{
     if(n.nodeType===3)n.textContent.split(/([ \t\n\r]+)/).forEach((w,i)=>{
@@ -71,13 +72,16 @@ const lits=[...D.querySelectorAll('[data-lit]')].map(el=>{
   const full=el.textContent.trim(),plain=el.tagName==='P';if(!plain)el.setAttribute('aria-label',full);
   el.innerHTML=parts.join('');if(plain){const s=D.createElement('span');s.className='sr';s.textContent=full;el.prepend(s)}
   const ws=[...el.querySelectorAll('.qw')];ws.forEach(q=>q.setAttribute('aria-hidden','true'));
-  const o={el,ws,vis:false,n:-1};new IntersectionObserver(es=>{o.vis=es[0].isIntersecting},{rootMargin:'20% 0px'}).observe(el);return o;
+  const head=el.closest('.sec-head'),mate=head&&head.querySelector('[data-lit-with]');
+  const o={el,ws,mate,vis:false,n:-1,m:-1};new IntersectionObserver(es=>{o.vis=es[es.length-1].isIntersecting},{rootMargin:'20% 0px'}).observe(mate?head:el);return o;
 });
 function qFrame(){
   const vh=innerHeight;
   lits.forEach(o=>{if(!o.vis)return;const r=o.el.getBoundingClientRect();
-    const p=RM?1:clamp((vh*.88-r.top)/(r.height+vh*.4),0,1),n=Math.round(p*o.ws.length*1.05);
-    if(n!==o.n){o.n=n;o.ws.forEach((w,i)=>w.classList.toggle('on',i<n))}});
+    /* a heading with its paragraph finishes sooner, before the content under them comes into view */
+    const p=RM?1:clamp(o.mate?(vh*.9-r.top)/(vh*.18):(vh*.88-r.top)/(r.height+vh*.4),0,1),n=Math.round(p*o.ws.length*1.05);
+    if(n!==o.n){o.n=n;o.ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
+    if(o.mate){const m=Math.round((.18+.82*Math.min(1,p*1.05))*100)/100;if(m!==o.m){o.m=m;o.mate.style.setProperty('--lit',m)}}});
 }
 
 /* ---------- DNA pattern: falling bases, words surface, letters light up around the cursor ---------- */

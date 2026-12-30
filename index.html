@@ -440,6 +440,8 @@ html.hx-dark,html.hx-dark body,html.hx-dark .flow,html.hx-dark #ventures.hx{back
 
 /* why heading + lead, compact founder quote under the numbers */
 .why .sec-head>p{font-weight:400}
+/* brightens together with the heading above it (site.js sets --lit) */
+.why .sec-head>p.rv{opacity:var(--lit,1)!important}
 .why .sec-head>p b{color:var(--text);font-weight:600}
 .why-q{grid-template-columns:112px minmax(0,1fr);gap:40px;margin-top:clamp(64px,7vw,96px);padding-top:clamp(40px,5vw,64px)}
 .why-q .portrait{width:112px}
@@ -584,7 +586,7 @@ html body .why .sec-head>p{margin-top:24px;max-width:64ch}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="label rv">Why we exist</span><h2 class="lit" data-lit>Years lived in <em>good health</em></h2></div>
-      <p class="rv"><b>Biological changes can precede symptoms by years.</b> Detecting them early can enable earlier intervention and more targeted treatment. Yet chronic illness and preventable or treatable deaths remain widespread.</p>
+      <p class="rv" data-lit-with><b>Biological changes can precede symptoms by years.</b> Detecting them early can enable earlier intervention and more targeted treatment. Yet chronic illness and preventable or treatable deaths remain widespread.</p>
     </div>
     <div class="life rv" id="life">
       <div class="life-top">
@@ -742,7 +744,7 @@ html body .why .sec-head>p{margin-top:24px;max-width:64ch}
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=330622c3"></script>
+<script src="assets/js/site.js?v=f3f3aaae"></script>
 <script>
 /* life strip: 80 years, the last 18 not in good health */
 (()=>{const bar=document.getElementById('bar');if(bar)bar.innerHTML=Array.from({length:80},(_,i)=>'<i style="--i:'+i+'"'+(i>=64?' class="ill"':'')+'></i>').join('')})();

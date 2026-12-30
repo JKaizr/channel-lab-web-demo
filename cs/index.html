@@ -440,6 +440,8 @@ html.hx-dark,html.hx-dark body,html.hx-dark .flow,html.hx-dark #ventures.hx{back
 
 /* why heading + lead, compact founder quote under the numbers */
 .why .sec-head>p{font-weight:400}
+/* brightens together with the heading above it (site.js sets --lit) */
+.why .sec-head>p.rv{opacity:var(--lit,1)!important}
 .why .sec-head>p b{color:var(--text);font-weight:600}
 .why-q{grid-template-columns:112px minmax(0,1fr);gap:40px;margin-top:clamp(64px,7vw,96px);padding-top:clamp(40px,5vw,64px)}
 .why-q .portrait{width:112px}
@@ -585,7 +587,7 @@ html body .why .sec-head>p{margin-top:24px;max-width:64ch}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="label rv">Proč existujeme</span><h2 class="lit" data-lit>Roky prožité <em>v dobrém zdraví</em></h2></div>
-      <p class="rv"><b>Biologické změny mohou předcházet příznakům o celé roky.</b> Když je zachytíme včas, může to umožnit dřívější zásah a cílenější léčbu. Přesto je chronických nemocí i úmrtí, kterým šlo předejít nebo je odvrátit léčbou, stále mnoho.</p>
+      <p class="rv" data-lit-with><b>Biologické změny mohou předcházet příznakům o celé roky.</b> Když je zachytíme včas, může to umožnit dřívější zásah a cílenější léčbu. Přesto je chronických nemocí i úmrtí, kterým šlo předejít nebo je odvrátit léčbou, stále mnoho.</p>
     </div>
     <div class="life rv" id="life">
       <div class="life-top">
@@ -743,7 +745,7 @@ html body .why .sec-head>p{margin-top:24px;max-width:64ch}
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=330622c3"></script>
+<script src="../assets/js/site.js?v=f3f3aaae"></script>
 <script>
 /* life strip: 80 years, the last 18 not in good health */
 (()=>{const bar=document.getElementById('bar');if(bar)bar.innerHTML=Array.from({length:80},(_,i)=>'<i style="--i:'+i+'"'+(i>=64?' class="ill"':'')+'></i>').join('')})();
