@@ -43,6 +43,9 @@
 /* ---------- podcasts and broadcasts: grey panel. The preview is our own picture of the
    people in the piece (portraits from the People page), never the publisher's thumbnail. */
 .m-pods{padding:48px;border-radius:32px;background:var(--surface-2)}
+/* the same arrows as under the quotes; on the grey panel they are white like the play button, a thin outline would be lost */
+.m-pods :is(.m-prev,.m-next){background:var(--surface);box-shadow:none}
+.m-pods :is(.m-prev,.m-next):hover{background:var(--accent)}
 .m-pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .m-pod-txt{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .m-pod-kind{font-size:var(--t-cap);font-weight:600;color:var(--text-2)}
