@@ -7,7 +7,7 @@
 /* overview: one chapter per company, ordered by layer (eye, brain, medicines, genome) */
 .pf-ch{padding:clamp(64px,7vw,96px) 0}
 .pf-ch+.pf-ch{border-top:1px solid var(--border)}
-.pf-ch-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,4.4vw,64px);align-items:center}
+.pf-ch-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,4.4vw,64px);align-items:start}
 .pf-ch:nth-child(even) .pf-ch-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .pf-ch:nth-child(even) .pf-ch-ph{order:2}
 .pf-ch .pf-ch-ph{grid-column:auto;margin:0;aspect-ratio:4/3}
