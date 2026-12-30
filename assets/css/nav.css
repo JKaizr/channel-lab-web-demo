@@ -1,5 +1,12 @@
 /* menu: dark bar, lowercase, mint dot, mega panels */
 .nav.nav3{overflow:visible}
+/* Over a dark section the bar and its panel turn dark gray, so they do not blend into the black. nav.js sets .on-dark.
+   The thin light line is always there: it is invisible on white and marks the edge over dark photos.
+   With the phone menu open the bar stays black, as one surface with the sheet under it. */
+.nav.nav3{box-shadow:0 0 0 1px var(--border-dark),0 10px 30px -12px rgba(16,16,17,.35);transition:background-color .3s}
+.nav3 .mg{box-shadow:0 0 0 1px var(--border-dark),0 24px 60px -20px rgba(16,16,17,.45)}
+.nav.nav3:has(.menu-btn[aria-expanded=true]){box-shadow:none}
+.nav.nav3.on-dark:not(:has(.menu-btn[aria-expanded=true])),.nav3.on-dark .mg{background-color:var(--surface-dark-3)}
 .nav3 ul{gap:24px;list-style:none;margin:0;padding-left:16px}
 .nav3 .nav-r ul{padding-left:0;display:flex;gap:24px;align-items:center}
 .nav3 .it{background:none;border:0;padding:8px 12px;margin:0 -12px;border-radius:999px;font:inherit;font-size:var(--t-body);color:var(--on-dark-2);cursor:pointer;display:inline-flex;align-items:baseline;transition:color .2s,background .2s;text-decoration:none}

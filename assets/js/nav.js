@@ -61,4 +61,34 @@
   document.querySelectorAll('.mmenu .mm-top button').forEach(function(b){
     b.addEventListener('click',function(){var s=b.closest('.mm-row').querySelector('.mm-sub');var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o);s.style.height=(o?s.scrollHeight:0)+'px'});
   });
+
+  // Is there a dark surface under the bar? Dark surfaces are found by their background color, so a new section
+  // needs no class. The observer watches only the strip of the screen that the bar covers.
+  var io,under=new Set(),dark=[];
+  function watch(){
+    if(io)io.disconnect();under.clear();
+    var n=nav.getBoundingClientRect();
+    io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var r=e.boundingClientRect;
+        if(e.isIntersecting&&r.width>=240&&r.height>=80)under.add(e.target);else under.delete(e.target);
+      });
+      nav.classList.toggle('on-dark',under.size>0);
+    },{rootMargin:[-n.top,n.right-innerWidth,n.bottom-innerHeight,-n.left].map(function(v){return Math.round(v)+'px'}).join(' ')});
+    dark.forEach(function(el){io.observe(el)});
+  }
+  function find(){
+    dark=[].filter.call(document.querySelectorAll('main,main *,section,section *,header,header *,footer'),function(el){
+      if(nav.contains(el)||el.closest('.mmenu'))return false;
+      if(el.classList.contains('dark-sec'))return true; // the goals section is see-through over a dark fixed layer
+      if(el.querySelector(':scope>img,:scope>picture'))return false; // the photo hides the dark color under it
+      var c=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+      return c.length>2&&(c.length<4||c[3]>.6)&&.3*c[0]+.59*c[1]+.11*c[2]<60;
+    });
+    watch();
+  }
+  if('IntersectionObserver' in window){
+    find();
+    var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(watch,150)});
+  }
 })();
