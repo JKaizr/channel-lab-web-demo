@@ -1,0 +1,133 @@
+/* Portfolio and company pages: page-specific styles */
+
+/* a venture's name with its symbol after it (CID) */
+.pf-nm{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.pf-nm img{width:18px;height:18px;flex:none}
+
+/* overview: one chapter per company, ordered by layer (eye, brain, medicines, genome) */
+.pf-ch{padding:clamp(56px,7vw,104px) 0}
+.pf-ch+.pf-ch{border-top:1px solid var(--line)}
+.pf-ch-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,4.4vw,72px);align-items:center}
+.pf-ch:nth-child(even) .pf-ch-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.pf-ch:nth-child(even) .pf-ch-ph{order:2}
+.pf-ch .pf-ch-ph{grid-column:auto;margin:0;aspect-ratio:4/3}
+.pf-ch-ph .tag{position:absolute;left:16px;top:16px;z-index:2;padding:6px 11px;border-radius:8px;background:#101011;color:#fff;font-size:13px;font-weight:600}
+.pf-ch-tx{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.pf-ch-h{font-family:var(--display);font-weight:600;font-size:clamp(40px,4.4vw,64px);line-height:1;letter-spacing:-.03em}
+.pf-ch-h .pf-nm{gap:.18em;font-weight:inherit}
+.pf-ch-h .pf-nm img{width:.62em;height:.62em}
+/* the chapter heading is the company logo: a label for the text, not a headline */
+.pf-chs .pf-ch-h{line-height:0}
+.pf-chs .pf-ch-h .pf-nm img.vlogo{--vl:36px}
+.pf-ch-p{font-size:18px;line-height:1.55;color:var(--ink-2);max-width:52ch}
+.pf-fact{width:100%;padding-top:18px;border-top:1px solid var(--line);font-size:17px;font-weight:600;line-height:1.45;max-width:52ch}
+.pf-fact .src{font-weight:400}
+.pf-ch-tx .lead{margin-top:4px}
+.pf-ch-tx .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:6px}
+.pf-main{display:inline-flex;padding:6px 12px;border-radius:999px;background:var(--mint-soft);color:var(--mint-ink);font-size:13px;font-weight:600}
+/* Genome X: the group's main innovation, the deepest layer, on a dark panel */
+.pf-ch.pf-ch-x{margin:0 12px;border-radius:28px;background:#101011;color:#F3F3F3}
+.pf-ch-x+.pf-ch,.pf-ch+.pf-ch-x{border-top:0}
+.pf-ch-x .pf-ch-p{color:rgba(243,243,243,.75)}
+.pf-ch-x .pf-fact{border-color:rgba(255,255,255,.14)}
+.pf-ch-x .src{color:rgba(243,243,243,.55)}.pf-ch-x .src a:hover{color:#fff}
+.pf-ch-x .pf-main{background:rgba(79,216,199,.16);color:var(--mint)}
+.pf-ch-x .lead b{color:#fff}.pf-ch-x .lead span{color:rgba(243,243,243,.6)}
+.pf-ch-x .link{color:#fff}
+
+/* company page: milestones as one timeline (done, now, plan) */
+.pf-tl{list-style:none;margin:40px 0 0;padding:0}
+.pf-tl-i{position:relative;display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 24px;padding:0 0 32px 36px}
+.pf-tl-i::before{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--mint-ink)}
+.pf-tl-i:last-child::before{display:none}
+.pf-tl-i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--mint-ink)}
+.pf-tl-y{font-size:15px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
+.pf-tl-b h3{font-size:18px;font-weight:600;line-height:1.4;max-width:62ch}
+.pf-tl-b .src{display:block;margin-top:6px}
+/* site.css paints every .pf-tl-b heading and focus ring white, which is right only for the dark "Now" block */
+html body .pf-tl .pf-tl-i.done .pf-tl-b:not(#_) h3{color:var(--ink)}
+.pf-tl-b p{margin-top:8px;max-width:62ch;font-size:16px;line-height:1.5;color:var(--ink-2)}
+html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:#727272}
+.pf-tl .pf-tl-i:not(.now) .pf-tl-b :focus-visible{outline-color:var(--ink)}
+.pf-tl-i.now{padding-bottom:40px}
+.pf-tl-i.now::before,.pf-tl-i.plan::before{background:none;width:0;border-left:2px dashed #C9C9C9}
+.pf-tl-i.now::after{left:-2px;top:3px;width:16px;height:16px;background:var(--mint);box-shadow:0 0 0 3px #101011}
+.pf-tl-i.now .pf-tl-b{max-width:680px;margin-top:-14px;padding:18px 22px;border-radius:16px;background:#2E5A63;color:#fff}
+.pf-tl-i.now .pf-tl-b h3{font-weight:500}
+.pf-tl-i.now .src{color:rgba(255,255,255,.6)}
+.pf-tl-i.plan::after{background:#fff;box-shadow:inset 0 0 0 2px #979797}
+.pf-tl-i.plan .pf-tl-y,.pf-tl-i.plan h3{color:#727272;font-weight:500}
+.pf-tl-t{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #C9C9C9;font-size:12px;font-weight:600;color:#727272}
+
+/* questions for the experts */
+.pf-acc{margin-top:40px}
+.pf-acc summary,.pf-acc .ans{grid-template-columns:minmax(0,1fr) 40px}
+.pf-acc .n{display:none}
+.pf-acc .ans>div{grid-column:1}
+.pf-acc .ph-text{color:var(--grey)}
+.pf-acc .pf-q-wait{margin:16px 0 0;font-size:14px}
+/* smooth open and close: portfolio.js animates the height, the icon turns at the click */
+.acc details[open] .ans>div{animation:none}
+.acc summary i::before,.acc summary i::after{transition:transform .5s cubic-bezier(.45,0,.2,1)}
+.acc summary i{transition:background .5s cubic-bezier(.45,0,.2,1)}
+.acc details.acc-closing summary i::after{transform:rotate(90deg)}
+
+/* company page hero: the company's photo is the main visual, not an animation */
+.pf-hero{padding-top:clamp(96px,9vw,128px)}
+.pf-back{display:inline-flex;align-items:center;gap:12px;margin-bottom:40px;color:#fff;font-size:15px;font-weight:600}
+.pf-back i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:background .3s,color .3s,box-shadow .3s}
+.pf-back svg{transition:transform .3s var(--out)}
+@media (prefers-reduced-motion:no-preference){.pf-hero .pf-back{animation:pgUp .5s cubic-bezier(.23,1,.32,1) var(--pu,.75s) backwards}}
+.pf-back:hover i{background:#fff;color:#101011;box-shadow:inset 0 0 0 1.5px #fff}
+.pf-back:hover svg{transform:translateX(-2px)}
+.pf-back:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:20px}
+.sub .pf-hero .label.sym.pf-lab{display:flex;align-items:center;gap:10px;padding-top:0;margin-bottom:20px}
+.pf-hero .pf-lab .pf-nm{color:#fff}
+/* title across the full width, then one row: lede on the left, button on the right edge of the photo */
+.sub .pf-hero h1{max-width:24ch}
+.pf-hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-top:32px}
+.pf-hrow .lede{max-width:60ch;font-size:clamp(17px,1.3vw,19px)}
+.pf-hrow .ctas{margin-top:0;flex:none}
+.pf-hero .pf-hm{margin-top:clamp(32px,4vw,48px)}
+.pf-hero .spec{margin-top:clamp(32px,4vw,48px)}
+
+/* roadmap and CEO perspective */
+.pf-note{margin-top:20px;font-size:14px}
+.pf-q-ask{margin:0 0 14px;font-size:15px;font-weight:600;color:var(--mint-ink)}
+.pf-q{margin:0 0 36px}
+.pf-q p{max-width:58ch;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:500;color:var(--ink)}
+.pf-q-wait{margin:0 0 28px;color:var(--grey)}
+.pf-ceo .sec-more{margin-top:28px}
+.prods~.lead+.sec-more{margin-top:24px}
+.sec-more:has(.link+.link){display:flex;flex-wrap:wrap;gap:12px 28px}
+
+@media (max-width:1024px){
+  .pf-hrow{flex-direction:column;align-items:flex-start;margin-top:24px}
+  .pf-ch-grid,.pf-ch:nth-child(even) .pf-ch-grid{grid-template-columns:1fr}
+  .pf-ch:nth-child(even) .pf-ch-ph{order:0}
+}
+@media (max-width:820px){
+  .pf-tl-i{grid-template-columns:1fr;padding-left:32px}
+  .pf-tl-i.now .pf-tl-b{margin-top:4px}
+  .pf-back{margin-bottom:32px}
+  .pf-ch.pf-ch-x{margin:0 8px;border-radius:22px}
+  .pf-ch .pf-ch-ph{aspect-ratio:4/3}
+}
+/* overview hero: centred title and lede inside the DNA field, the same as People (.pe-hero): the letters
+   run behind the title, move slowly and are gone before the edges of the screen */
+.phero.pf-center{--pb:clamp(64px,7vw,112px);padding-top:var(--pt);padding-bottom:var(--pb)}
+.sub .pf-center .phero-grid{justify-items:center;text-align:center}
+.sub .pf-center h1{position:relative;max-width:16ch;margin-inline:auto;text-shadow:0 0 24px #fff,0 0 12px #fff}
+.pf-center .lede{position:relative;max-width:52ch;margin-inline:auto;text-shadow:0 0 12px #fff,0 0 8px #fff}
+/* company photos: already black and white with their own colour detail, so no greyscale filter */
+html body :is(.pf-hm,.pf-ch-ph) img[src*="/img/ventures/"]{filter:none}
+
+/* profile texts: lead paragraph, numbers with a bold label, cards with sources */
+.pf-lead{margin-top:0;color:var(--ink)}
+.pf-st{margin-top:48px}
+.stats.one{grid-template-columns:1fr}
+.pf-st .stat h3{font-family:var(--font);font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.stats.one .stat p{max-width:62ch}
+.pf-how{margin-top:40px}
+.pf-how .prod .src{margin-top:auto;padding-top:8px;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--grey)}
+.pf-q-src{margin-top:16px}
