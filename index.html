@@ -37,7 +37,7 @@
 <!-- /seo -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Lufga-SemiBold.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Inter-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=1833eec1">
+<link rel="stylesheet" href="assets/css/site.css?v=5251c9f5">
 <style>
 
 .big,.fact b{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1}
@@ -329,7 +329,7 @@ cite b{color:var(--ink);font-weight:600}
 /* ventures: pinned horizontal track, cards open as they enter, the vision card grows into a DNA screen */
 #ventures .hx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
 #ventures .hx-pin{height:100lvh}
-html.hx-dark,html.hx-dark body,html.hx-dark .dna-fix{background-color:#101011}
+html.hx-dark,html.hx-dark body,html.hx-dark .flow,html.hx-dark #ventures.hx{background-color:#101011}
 #ventures .hx-vh{position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden}
 #ventures .hx-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(20px,3.6vh,40px);width:100%}
 #ventures .hx-head .label{margin-bottom:18px}
@@ -420,7 +420,7 @@ html.hx-dark,html.hx-dark body,html.hx-dark .dna-fix{background-color:#101011}
 /* one fixed DNA layer behind the Life stage and the goals: the pattern stays put while the ring, the heading and the boxes scroll over it.
    It sits inside the pinned stage (under the ring), so the goals section above it turns transparent once the script runs */
 .dna-fix{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:3;background:linear-gradient(#101011,#101011);pointer-events:none;visibility:hidden}
-/* Safari tints its bars after the background-color of a fixed layer, so the colour itself is set only when the whole screen is dark */
+/* Safari shows the page behind its bars and remembers the background-color of a fixed layer, so this layer has only a gradient and the page itself turns dark (html.hx-dark) while the whole screen is dark */
 #ventures .hx-stage{background:transparent}
 #goals.has-fix{background:transparent}
 #goals>.wrap{z-index:4}
@@ -746,7 +746,7 @@ html body .why .sec-head>p{margin-top:24px;max-width:64ch}
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=01526c22"></script>
+<script src="assets/js/site.js?v=be86ded8"></script>
 <script>
 /* life strip: 80 years, the last 18 not in good health */
 (()=>{const bar=document.getElementById('bar');if(bar)bar.innerHTML=Array.from({length:80},(_,i)=>'<i style="--i:'+i+'"'+(i>=64?' class="ill"':'')+'></i>').join('')})();
@@ -787,8 +787,8 @@ cards.forEach(c=>cardIO.observe(c));
 const fix=D.getElementById('dnaFix'),goalsEl=D.getElementById('goals');
 goalsEl.classList.add('has-fix');
 const AR={x:3.6,y:2,dy:0,soft:.5};
-let ring={x:0,y:0,r:0,a:0},stageClip='',fixOn=false,fade=0;
-const fOut=DNAField(fix,{words:[],fade:false,floor:.62,lo:[92,92,92],halo:.45,dimBy:.1,area:AR,focus:()=>ring});
+let ring={x:0,y:0,r:0,a:0},stageClip='',fixOn=false;
+const fOut=DNAField(fix,{words:[],liteFps:30,fade:false,floor:.62,lo:[92,92,92],halo:.45,dimBy:.1,area:AR,focus:()=>ring});
 
 const HA=.6,HB=.94; // 0..HA the track moves, HA..HB the last card grows over the screen, then a short rest; after that the word scrolls away and fades, the goals follow
 /* the track starts softly and then moves evenly, so its speed carries on into the growth */
@@ -840,10 +840,10 @@ function fixClip(){const g=goalsEl.getBoundingClientRect(),h=hx.getBoundingClien
   life.style.opacity=Math.min(1,Math.max(0,1-(innerHeight-h.bottom)/(innerHeight*.5))).toFixed(3); // the ring fades while it scrolls away
   D.documentElement.classList.toggle('hx-dark',pinned&&E>.97&&g.bottom>FH+160);
   if(on)fix.style.clipPath=P<1?stageClip:'inset(0 0 '+Math.max(0,FH-g.bottom).toFixed(1)+'px 0)';
-  if(on!==fixOn){fixOn=on;fix.style.visibility=on?'visible':'hidden';if(!on){fOut.clear();fade=0}else kick()}}
+  if(on!==fixOn){fixOn=on;fix.style.visibility=on?'visible':'hidden';if(!on)fOut.clear();else kick()}}
 addEventListener('scroll',()=>{if(!gl){gl=true;gt=0;requestAnimationFrame(glide)}},{passive:true});
 addEventListener('resize',()=>{size();fixClip();kick()});
-D.fonts&&D.fonts.ready.then(()=>{size();fixClip();kick()});
+D.fonts&&D.fonts.ready.then(()=>{size();fixClip();kick();setTimeout(fOut.warm,300)});
 size();
 
 /* one loop while the section is on screen */
@@ -852,7 +852,7 @@ function loop(t){
   const lo=secVis&&lowOn&&E<=0;if(!fixOn&&!lo){running=false;return}
   requestAnimationFrame(loop);
   if(lo)fLow.tick(t,.5+.5*go(P));
-  if(fixOn){const lr=life.getBoundingClientRect(),v=+life.style.opacity;ring={x:lr.left+lr.width/2,y:lr.top+lr.height/2,r:Math.max(0,lr.width/2-4),a:v};fade=Math.min(1,fade+.04);fOut.tick(t,(.55+.45*E)*fade)}
+  if(fixOn){const lr=life.getBoundingClientRect(),v=+life.style.opacity;ring={x:lr.left+lr.width/2,y:lr.top+lr.height/2,r:Math.max(0,lr.width/2-4),a:v};fOut.tick(t,.55+.45*E)}
 }
 function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
 new IntersectionObserver(es=>{secVis=es[es.length-1].isIntersecting;if(secVis)kick()}).observe(hx);

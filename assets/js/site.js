@@ -1,5 +1,5 @@
 /* Channel Lab v2: shared behaviour for the homepage and all subpages.
-   Nav and mobile menu, scroll progress, split and decoded headings, reveals,
+   Nav and mobile menu, split and decoded headings, reveals,
    statements that light up word by word, the DNA pattern, filters and the
    page-to-page fade. Exposes window.CL for page scripts. */
 (() => {
@@ -12,8 +12,8 @@ H.classList.toggle('lite',LITE);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, ss=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 D.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
-/* ---------- nav: mobile menu, scroll progress ---------- */
-const nav=D.getElementById('nav'), menuBtn=D.getElementById('menuBtn'), mmenu=D.getElementById('mmenu');
+/* ---------- nav: mobile menu ---------- */
+const menuBtn=D.getElementById('menuBtn'), mmenu=D.getElementById('mmenu');
 if(menuBtn&&mmenu){
   /* the sheet unrolls from the top and the rows rise one after another; closing runs the other way, faster */
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let mT,mOpen=false;
@@ -30,9 +30,6 @@ if(menuBtn&&mmenu){
   matchMedia('(min-width:1025px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&mOpen){setMenu(false);menuBtn.focus()}});
 }
-let spQ=false,lastSp='';
-const sp=()=>{spQ=false;const m=H.scrollHeight-innerHeight;const v=(m>0?scrollY/m*100:0).toFixed(1)+'%';if(v!==lastSp&&nav){lastSp=v;nav.style.setProperty('--sp',v)}};
-addEventListener('scroll',()=>{if(!spQ){spQ=true;requestAnimationFrame(sp)}},{passive:true});sp();
 
 /* ---------- split headings into words ---------- */
 D.querySelectorAll('[data-split]').forEach(el=>{
@@ -80,7 +77,6 @@ function qFrame(){
 
 /* ---------- DNA pattern: falling bases, words surface, letters light up around the cursor ---------- */
 const ptr={x:-9999,y:-9999};addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
-let scrollingUntil=0;addEventListener('scroll',()=>{scrollingUntil=performance.now()+140},{passive:true});
 function DNAField(cv,o){
   /* DNA pattern after Patrik's POC (channel-lab-poc.vercel.app/membrane, component DnaMatrix), the same on every page:
      a full grid of A C G T, 45 columns across a screen at least 1200 px wide, rows at 0.61 of a column; brightness waves
@@ -88,10 +84,10 @@ function DNAField(cv,o){
      by letter in mint inside o.zone (share of the columns), in the part of the field that is on screen; the field fades
      out towards the bottom (o.fade); the cursor lights the letters around it (o.spot); o.quiet dims it behind a heading; o.focus() can return a ring
      {x,y,r,a} inside which the letters light up mint while the rest dims, as in the POC's cards-to-DNA transition.
-     Performance: letters are pre-drawn sprites in 8 brightness steps copied with drawImage, max 30 fps (15 in lite mode),
-     a frame is skipped while a touch device scrolls, static with prefers-reduced-motion. */
-  o=Object.assign({words:[],zone:[.6,.95],spot:150,fps:30,ink:'220,235,228',fade:true,rain:.5,type:.15,still:false,floor:null,lo:null,halo:0,dimBy:.35,area:null},o);
-  /* o.still: no brightness waves, every letter keeps an even glow (HP 'Life.' stage, after the logo manual's key visual); o.floor and o.lo set that glow; o.halo lights a rim just outside the focus ring; o.dimBy how much the rest dims; o.area {x,y,soft} keeps the letters inside a rounded box around the focus ring (half-sizes in ring radii, dy shifts it down), fading out over its outer share 'soft' */if(LITE)o.fps=15;
+     Performance: letters are pre-drawn sprites in 8 brightness steps copied with drawImage, max 30 fps (o.liteFps on touch
+     devices, 15 by default), static with prefers-reduced-motion. */
+  o=Object.assign({words:[],zone:[.6,.95],spot:150,fps:30,ink:'220,235,228',fade:true,rain:.5,type:.15,still:false,liteFps:15,floor:null,lo:null,halo:0,dimBy:.35,area:null},o);
+  /* o.still: no brightness waves, every letter keeps an even glow (HP 'Life.' stage, after the logo manual's key visual); o.floor and o.lo set that glow; o.halo lights a rim just outside the focus ring; o.dimBy how much the rest dims; o.area {x,y,soft} keeps the letters inside a rounded box around the focus ring (half-sizes in ring radii, dy shifts it down), fading out over its outer share 'soft' */if(LITE)o.fps=o.liteFps;
   const ctx=cv.getContext('2d'),STEPS=8;
   const rgb=s=>String(s).split(',').map(Number),inkS=String(o.ink).replace(/\s/g,''),ink=rgb(inkS);
   const dark=.3*ink[0]+.59*ink[1]+.11*ink[2]>128,custom=!/^(220,235,228|17,19,18)$/.test(inkS);
@@ -145,17 +141,20 @@ function DNAField(cv,o){
         ctx.globalAlpha=a*Math.max(k,.5)*fd[id]**.5;ctx.fillText(w.w[i],(id%cols+.5)*cw,(Math.floor(id/cols)+.5)*rh)});
       ctx.shadowBlur=0}
     ctx.globalAlpha=1}
-  addEventListener('resize',()=>{W=0});D.fonts&&D.fonts.ready.then(()=>{W=0});
-  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(last&&t-last<1000/o.fps-2)return;if(LITE&&performance.now()<scrollingUntil)return;
+  /* on a phone the browser bar slides away while scrolling and fires resize too: only a new width rebuilds the field */
+  let iw=innerWidth;addEventListener('resize',()=>{if(LITE&&innerWidth===iw)return;iw=innerWidth;W=0});D.fonts&&D.fonts.ready.then(()=>{W=0});
+  return{tick(t,intensity){if(intensity!==undefined)k=intensity;if(last&&t-last<1000/o.fps-2)return;
       const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(!RM){Z+=dt*o.rain;Y+=dt*o.type}else if(!live.length)Y=1;
       const r=cv.getBoundingClientRect();size(r);if(W)paint(r)},
+    /* prepares the canvas and the letters ahead, so the first frame has nothing to wait for */
+    warm(){size(cv.getBoundingClientRect())},
     clear(){if(W){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height)}}};
 }
 /* canvases declared in markup: <canvas class="dna" data-dna='{"words":[...],"k":.8}'> */
 const fields=[...D.querySelectorAll('canvas[data-dna]')].map(cv=>{
   let o={};try{o=JSON.parse(cv.dataset.dna||'{}')}catch(e){}
   const f={field:DNAField(cv,o),k:o.k||.8,vis:false};
-  new IntersectionObserver(([e])=>{f.vis=e.isIntersecting},{rootMargin:'10% 0px'}).observe(cv);return f;
+  new IntersectionObserver(([e])=>{f.vis=e.isIntersecting},{rootMargin:'25% 0px'}).observe(cv);return f;
 });
 
 /* closing section: its soft light animates only while it is on screen */
