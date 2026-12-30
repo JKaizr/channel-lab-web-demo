@@ -132,12 +132,26 @@
 
 @media (max-width:1024px){
   .m-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  /* covers in one strip that scrolls sideways to the edge of the panel */
-  .m-kits{display:flex;gap:16px;margin:0 -48px;padding:8px 48px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:48px;scrollbar-width:none}
-  .m-kits::-webkit-scrollbar{display:none}
-  .m-kit{flex:0 0 176px;scroll-snap-align:start}
+  .m-kit-panel{padding:48px 32px}
+  .m-kits{gap:16px}
+  .cv-cl{right:12px;top:12px;width:56px}
+  .cv-t{left:12px;bottom:12px}
+  .m-kit-dl{flex-direction:column;gap:0}
   .m-pod{grid-template-columns:1fr;gap:32px}
   .m-exp{grid-template-columns:1fr}
+}
+/* small screens: all five covers at once, nothing to scroll sideways. The group on its own row, its four companies below. */
+@media (max-width:760px){
+  .m-kits{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+  .m-kit:first-child{grid-column:1/-1}
+  .m-kit:first-child .m-cover{aspect-ratio:3/1}
+  .m-kit:first-child .cv-ring{width:auto;height:56%}
+  .m-kit:first-child .m-kit-dl{flex-direction:row}
+}
+@media (max-width:520px){
+  .m-kits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-kit:first-child .m-cover{aspect-ratio:2/1}
+  .m-kit .m-kit-dl{flex-flow:row wrap;gap:0 8px}
 }
 @media (max-width:640px){
   /* Lufga only from 32 px: long quotes on phones switch to Inter */
@@ -148,7 +162,6 @@
   .m-select{flex:1}
   .m-select select{width:100%}
   .m-kit-panel{padding:40px 24px 32px;border-radius:24px}
-  .m-kits{margin:0 -24px;padding:8px 24px;scroll-padding-left:24px}
   .m-ex{width:104px}
   .m-ex-ph{width:64px;height:70px;border-radius:12px}
   .m-ex0{width:120px}
