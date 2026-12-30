@@ -50,7 +50,8 @@
 /* four classes deep on purpose: the photo rule (.pr-img img:first-child, also on hover) would otherwise catch the logo */
 #press .pr .pr-img .pr-out img:first-child{position:static;display:block;height:100%;width:auto;object-fit:contain;border-radius:8px;filter:none!important;opacity:1;mix-blend-mode:normal;transform:none;transition:none}
 #press .pr-out.wm{padding:0 12px}
-#press .pr .pr-img .pr-out.wm img:first-child{height:18px}
+/* a wordmark fills its file to the edge, so rounding would cut the letters */
+#press .pr .pr-img .pr-out.wm img:first-child{height:18px;border-radius:0}
 #press .pr-row .pr-out{left:8px;bottom:8px;height:40px}
 /* square logos sit on the same white tile as the Hrot wordmark, so none of them melts into the photo */
 #press .pr-out.sq{padding:2px}
