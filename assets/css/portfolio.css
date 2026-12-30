@@ -24,7 +24,6 @@
 .pf-dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--border)}
 .pf-dl dt{color:var(--text-2)}
 .pf-dl dd{margin:0;font-weight:600;color:var(--text)}
-.pf-dl .src{display:block;font-weight:400}
 .pf-ch-tx .lead{margin-top:4px}
 .pf-ch-tx .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:8px}
 .pf-main{display:inline-flex;padding:8px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:var(--t-cap);font-weight:600}
