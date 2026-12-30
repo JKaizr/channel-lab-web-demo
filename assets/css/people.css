@@ -4,18 +4,18 @@
    behind the title, move slowly and are gone before the edges of the screen */
 .phero.pe-hero{padding-top:var(--pt);padding-bottom:48px}
 .sub .pe-hero .phero-grid{justify-items:center;text-align:center}
-.sub .pe-hero h1{position:relative;max-width:22ch;margin-inline:auto;text-shadow:0 0 24px #fff,0 0 12px #fff}
-.pe-hero .lede{position:relative;max-width:none;margin-inline:auto;text-wrap:balance;text-shadow:0 0 12px #fff,0 0 8px #fff}
+.sub .pe-hero h1{position:relative;max-width:22ch;margin-inline:auto;text-shadow:0 0 24px var(--surface),0 0 12px var(--surface)}
+.pe-hero .lede{position:relative;max-width:none;margin-inline:auto;text-wrap:balance;text-shadow:0 0 12px var(--surface),0 0 8px var(--surface)}
 
 /* hiring card next to the group photo: dark, content placed as in the Science card (.sh-card in science.css):
    heading and text at the top, button at the bottom, same padding and gaps */
 .pe-top{grid-column:1/-1;justify-self:stretch;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;margin-top:80px;align-items:stretch;text-align:left}
 .pe-top .group-photo{grid-column:auto;margin-top:0;max-height:none;height:100%;aspect-ratio:3/2}
-.pe-hire{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:40px;padding:clamp(32px,4vw,48px);border-radius:24px;background:#101011;color:#F3F3F3}
+.pe-hire{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:40px;padding:clamp(32px,4vw,48px);border-radius:24px;background:var(--surface-dark);color:var(--on-dark)}
 .pe-hire h2{font-family:var(--display);font-weight:600;font-size:var(--t-h4);line-height:1;letter-spacing:-.025em;max-width:12ch}
 /* dark surface (CID 05_Colors): grey headline, white accent; site.css still colours this heading for the former teal card */
-html body main .pe-hero .pe-hire:not(#_) h2{color:#979797}
-html body main .pe-hero .pe-hire:not(#_) h2 em{color:#fff}
+html body main .pe-hero .pe-hire:not(#_) h2{color:var(--on-dark-mute)}
+html body main .pe-hero .pe-hire:not(#_) h2 em{color:var(--on-dark)}
 .pe-hire p{margin-top:24px;font-size:var(--t-body);line-height:var(--lh-text);color:var(--on-dark-2);max-width:30ch}
 
 /* everyone in one grid: project filter, then the tiles; no dividers around the filter */
@@ -27,17 +27,17 @@ section.block.pe-tiers{padding-bottom:var(--sec)}
 
 /* project filter: the logos are the buttons; "Channel Lab" = everyone; no sticky, wraps on narrow screens */
 .pe-fs{display:flex;flex-wrap:wrap;gap:8px}
-.pe-f{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:var(--t-body);font-weight:600;cursor:pointer;transition:border-color .25s,background .25s}
+.pe-f{flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 20px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:var(--t-body);font-weight:600;cursor:pointer;transition:border-color .25s,background .25s}
 .pe-f img{display:block;height:28px;width:auto;filter:grayscale(1);opacity:.85;transition:opacity .25s}
 /* Channel Lab keeps its brand colours (mint dot), the ventures stay black and white (logo manual, group context) */
 .pe-f[data-f=""] img{filter:none;opacity:1}
 .pe-f[data-f=""] img{height:15px}
-.pe-f .pe-c{font-size:var(--t-cap);font-weight:400;color:var(--grey);font-variant-numeric:tabular-nums}
-.pe-f:hover{border-color:#D6D6D6}
+.pe-f .pe-c{font-size:var(--t-cap);font-weight:400;color:var(--text-2);font-variant-numeric:tabular-nums}
+.pe-f:hover{border-color:var(--border-strong)}
 .pe-f:hover img{opacity:1}
-.pe-f[aria-pressed="true"]{border-color:var(--ink);background:#F3F3F3}
+.pe-f[aria-pressed="true"]{border-color:var(--text);background:var(--surface-2)}
 .pe-f[aria-pressed="true"] img{opacity:1}
-.pe-f[aria-pressed="true"] .pe-c{color:var(--ink)}
+.pe-f[aria-pressed="true"] .pe-c{color:var(--text)}
 .pe-grid{margin-top:32px}
 
 /* everyone at one tile size */
@@ -49,17 +49,17 @@ section.block.pe-tiers{padding-bottom:var(--sec)}
 .ppl.sm .ph .li svg{width:12px;height:12px}
 
 /* careers */
-section.block.pe-join{padding:var(--sec) 0;border-top:1px solid var(--line);scroll-margin-top:72px}
+section.block.pe-join{padding:var(--sec) 0;border-top:1px solid var(--border);scroll-margin-top:72px}
 .pe-join-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:start}
 .pe-mail{margin-top:32px}
 /* e-mail button, the same as on Science and Media (.sres-mail in science.css) */
-.sres-mail{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px 0 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-body);font-weight:600;transition:box-shadow .2s}
-.sres-mail i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mint-soft);font-style:normal;color:#101011}
-.sres-mail:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.pe-areas{border-top:1px solid var(--line)}
-.pe-areas li{padding:24px 0;border-bottom:1px solid var(--line)}
+.sres-mail{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 24px 0 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--border);font-size:var(--t-body);font-weight:600;transition:box-shadow .2s}
+.sres-mail i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--surface-2);font-style:normal;color:var(--text)}
+.sres-mail:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
+.pe-areas{border-top:1px solid var(--border)}
+.pe-areas li{padding:24px 0;border-bottom:1px solid var(--border)}
 .pe-areas h3{font-size:var(--t-head);line-height:var(--lh-head)}
-.pe-areas p{margin-top:8px;font-size:var(--t-body);color:var(--grey)}
+.pe-areas p{margin-top:8px;font-size:var(--t-body);color:var(--text-2)}
 
 @media (max-width:1180px){
   .ppl.sm{grid-template-columns:repeat(5,1fr)}

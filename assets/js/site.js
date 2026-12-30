@@ -91,7 +91,7 @@ function DNAField(cv,o){
   const ctx=cv.getContext('2d'),STEPS=8;
   const rgb=s=>String(s).split(',').map(Number),inkS=String(o.ink).replace(/\s/g,''),ink=rgb(inkS);
   const dark=.3*ink[0]+.59*ink[1]+.11*ink[2]>128,custom=!/^(220,235,228|17,19,18)$/.test(inkS);
-  const LO=o.lo||(custom?ink:dark?[80,80,80]:[28,40,36]),HI=custom&&o.spotCol?rgb(o.spotCol):dark?[79,216,199]:[38,170,134];
+  const LO=o.lo||(custom?ink:dark?[80,80,80]:[16,16,17]),HI=custom&&o.spotCol?rgb(o.spotCol):dark?[79,216,199]:[36,163,148];
   const A0=o.floor!=null?o.floor:dark?.5:.22,A1=dark?.5:.78,HIs='rgb('+HI.join(',')+')';
   const words=(o.words||[]).map(w=>String(w).trim().toUpperCase()).filter(Boolean);
   const hash=e=>{const t=43758.5453*Math.sin(127.1*e+311.7);return t-Math.floor(t)};

@@ -7,7 +7,7 @@
 .nf-num.on span{visibility:hidden}
 .nf-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 64px}
 .nf h1{font-size:var(--t-h2);line-height:1;margin:0 0 16px}
-.nf p{font-size:var(--t-lede);line-height:var(--lh-text);margin:0;color:var(--grey)}
+.nf p{font-size:var(--t-lede);line-height:var(--lh-text);margin:0;color:var(--text-2)}
 .nf .btn{flex:none}
 @media (max-width:760px){
   .nf{padding:48px 0 64px}

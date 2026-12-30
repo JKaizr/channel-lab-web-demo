@@ -6,12 +6,12 @@
 
 /* overview: one chapter per company, ordered by layer (eye, brain, medicines, genome) */
 .pf-ch{padding:clamp(64px,7vw,96px) 0}
-.pf-ch+.pf-ch{border-top:1px solid var(--line)}
+.pf-ch+.pf-ch{border-top:1px solid var(--border)}
 .pf-ch-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,4.4vw,64px);align-items:center}
 .pf-ch:nth-child(even) .pf-ch-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .pf-ch:nth-child(even) .pf-ch-ph{order:2}
 .pf-ch .pf-ch-ph{grid-column:auto;margin:0;aspect-ratio:4/3}
-.pf-ch-ph .tag{position:absolute;left:16px;top:16px;z-index:2;padding:8px 12px;border-radius:8px;background:#101011;color:#fff;font-size:var(--t-cap);font-weight:600}
+.pf-ch-ph .tag{position:absolute;left:16px;top:16px;z-index:2;padding:8px 12px;border-radius:8px;background:var(--surface-dark);color:var(--on-dark);font-size:var(--t-cap);font-weight:600}
 .pf-ch-tx{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .pf-ch-h{font-family:var(--display);font-weight:600;font-size:var(--t-h2);line-height:1;letter-spacing:-.025em}
 .pf-ch-h .pf-nm{gap:8px;font-weight:inherit}
@@ -19,52 +19,52 @@
 /* the chapter heading is the company logo: a label for the text, not a headline */
 .pf-chs .pf-ch-h{line-height:0}
 .pf-chs .pf-ch-h .pf-nm img.vlogo{--vl:36px}
-.pf-ch-p{font-size:var(--t-body);line-height:var(--lh-text);color:var(--ink-2);max-width:52ch}
-.pf-fact{width:100%;padding-top:16px;border-top:1px solid var(--line);font-size:var(--t-body);font-weight:600;line-height:var(--lh-text);max-width:52ch}
+.pf-ch-p{font-size:var(--t-body);line-height:var(--lh-text);color:var(--text);max-width:52ch}
+.pf-fact{width:100%;padding-top:16px;border-top:1px solid var(--border);font-size:var(--t-body);font-weight:600;line-height:var(--lh-text);max-width:52ch}
 .pf-fact .src{font-weight:400}
 .pf-ch-tx .lead{margin-top:4px}
 .pf-ch-tx .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:8px}
-.pf-main{display:inline-flex;padding:8px 12px;border-radius:999px;background:var(--mint-soft);color:var(--mint-ink);font-size:var(--t-cap);font-weight:600}
+.pf-main{display:inline-flex;padding:8px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:var(--t-cap);font-weight:600}
 /* Genome X: the group's main innovation, the deepest layer, on a dark panel */
-.pf-ch.pf-ch-x{margin:0 12px;border-radius:32px;background:#101011;color:#F3F3F3}
+.pf-ch.pf-ch-x{margin:0 12px;border-radius:32px;background:var(--surface-dark);color:var(--on-dark)}
 .pf-ch-x+.pf-ch,.pf-ch+.pf-ch-x{border-top:0}
 .pf-ch-x .pf-ch-p{color:var(--on-dark-2)}
-.pf-ch-x .pf-fact{border-color:rgba(255,255,255,.14)}
-.pf-ch-x .src{color:var(--on-dark-3)}.pf-ch-x .src a:hover{color:#fff}
-.pf-ch-x .pf-main{background:rgba(79,216,199,.16);color:var(--mint)}
-.pf-ch-x .lead b{color:#fff}.pf-ch-x .lead span{color:var(--on-dark-3)}
-.pf-ch-x .link{color:#fff}
+.pf-ch-x .pf-fact{border-color:var(--border-dark)}
+.pf-ch-x .src{color:var(--on-dark-3)}.pf-ch-x .src a:hover{color:var(--on-dark)}
+.pf-ch-x .pf-main{background:rgba(79,216,199,.16);color:var(--accent)}
+.pf-ch-x .lead b{color:var(--on-dark)}.pf-ch-x .lead span{color:var(--on-dark-3)}
+.pf-ch-x .link{color:var(--on-dark)}
 
 /* company page: milestones as one timeline (done, now, plan) */
 .pf-tl{list-style:none;margin:var(--gap-block) 0 0;padding:0}
 .pf-tl-i{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 24px;padding:0 0 32px 40px}
-.pf-tl-i::before{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--mint-ink)}
+.pf-tl-i::before{content:"";position:absolute;left:5px;top:16px;bottom:-4px;width:2px;background:var(--accent-deep)}
 .pf-tl-i:last-child::before{display:none}
-.pf-tl-i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--mint-ink)}
+.pf-tl-i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--accent-deep)}
 .pf-tl-y{font-size:var(--t-body);font-weight:600;line-height:calc(var(--t-head)*var(--lh-head));font-variant-numeric:tabular-nums}
 .pf-tl-b h3{font-size:var(--t-head);font-weight:600;line-height:var(--lh-head);max-width:62ch}
 .pf-tl-b .src{display:block;margin-top:8px}
 /* site.css paints every .pf-tl-b heading and focus ring white, which is right only for the dark "Now" block */
-html body .pf-tl .pf-tl-i.done .pf-tl-b:not(#_) h3{color:var(--ink)}
-.pf-tl-b p{margin-top:8px;max-width:62ch;font-size:var(--t-body);line-height:var(--lh-text);color:var(--ink-2)}
-html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:#727272}
-.pf-tl .pf-tl-i:not(.now) .pf-tl-b :focus-visible{outline-color:var(--ink)}
+html body .pf-tl .pf-tl-i.done .pf-tl-b:not(#_) h3{color:var(--text)}
+.pf-tl-b p{margin-top:8px;max-width:62ch;font-size:var(--t-body);line-height:var(--lh-text);color:var(--text)}
+html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:var(--text-2)}
+.pf-tl .pf-tl-i:not(.now) .pf-tl-b :focus-visible{outline-color:var(--text)}
 .pf-tl-i.now{padding-bottom:40px}
-.pf-tl-i.now::before,.pf-tl-i.plan::before{background:none;width:0;border-left:2px dashed #D6D6D6}
-.pf-tl-i.now::after{left:-2px;top:3px;width:16px;height:16px;background:var(--mint);box-shadow:0 0 0 3px #101011}
-.pf-tl-i.now .pf-tl-b{max-width:680px;margin-top:-16px;padding:16px 24px;border-radius:16px;background:#2E5A63;color:#fff}
+.pf-tl-i.now::before,.pf-tl-i.plan::before{background:none;width:0;border-left:2px dashed var(--border-strong)}
+.pf-tl-i.now::after{left:-2px;top:3px;width:16px;height:16px;background:var(--accent);box-shadow:0 0 0 3px var(--surface-dark)}
+.pf-tl-i.now .pf-tl-b{max-width:680px;margin-top:-16px;padding:16px 24px;border-radius:16px;background:var(--accent-deep);color:var(--on-dark)}
 .pf-tl-i.now .pf-tl-b h3{font-weight:600}
 .pf-tl-i.now .src{color:var(--on-dark-3)}
-.pf-tl-i.plan::after{background:#fff;box-shadow:inset 0 0 0 2px #979797}
-.pf-tl-i.plan .pf-tl-y,.pf-tl-i.plan h3{color:#727272;font-weight:600}
-.pf-tl-t{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:8px;box-shadow:inset 0 0 0 1.5px #D6D6D6;font-size:var(--t-cap-s);font-weight:600;color:#727272}
+.pf-tl-i.plan::after{background:var(--surface);box-shadow:inset 0 0 0 2px var(--on-dark-mute)}
+.pf-tl-i.plan .pf-tl-y,.pf-tl-i.plan h3{color:var(--text-2);font-weight:600}
+.pf-tl-t{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--border-strong);font-size:var(--t-cap-s);font-weight:600;color:var(--text-2)}
 
 /* questions for the experts */
 .pf-acc{margin-top:40px}
 .pf-acc summary,.pf-acc .ans{grid-template-columns:minmax(0,1fr) 40px}
 .pf-acc .n{display:none}
 .pf-acc .ans>div{grid-column:1}
-.pf-acc .ph-text{color:var(--grey)}
+.pf-acc .ph-text{color:var(--text-2)}
 .pf-acc .pf-q-wait{margin:16px 0 0;font-size:var(--t-cap)}
 /* smooth open and close: portfolio.js animates the height, the icon turns at the click */
 .acc details[open] .ans>div{animation:none}
@@ -74,15 +74,15 @@ html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:#727272}
 
 /* company page hero: the company's photo is the main visual, not an animation */
 .pf-hero{padding-top:clamp(96px,9vw,128px)}
-.pf-back{display:inline-flex;align-items:center;gap:12px;margin-bottom:40px;color:#fff;font-size:var(--t-body);font-weight:600}
+.pf-back{display:inline-flex;align-items:center;gap:12px;margin-bottom:40px;color:var(--on-dark);font-size:var(--t-body);font-weight:600}
 .pf-back i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);transition:background .3s,color .3s,box-shadow .3s}
 .pf-back svg{transition:transform .3s var(--out)}
 @media (prefers-reduced-motion:no-preference){.pf-hero .pf-back{animation:pgUp .5s cubic-bezier(.23,1,.32,1) var(--pu,.75s) backwards}}
-.pf-back:hover i{background:#fff;color:#101011;box-shadow:inset 0 0 0 1.5px #fff}
+.pf-back:hover i{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--surface)}
 .pf-back:hover svg{transform:translateX(-2px)}
-.pf-back:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:24px}
+.pf-back:focus-visible{outline:2px solid var(--surface);outline-offset:4px;border-radius:24px}
 .sub .pf-hero .label.sym.pf-lab{display:flex;align-items:center;gap:12px;padding-top:0;margin-bottom:20px}
-.pf-hero .pf-lab .pf-nm{color:#fff}
+.pf-hero .pf-lab .pf-nm{color:var(--on-dark)}
 /* title across the full width, then one row: lede on the left, button on the right edge of the photo */
 .sub .pf-hero h1{max-width:24ch}
 .pf-hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-top:32px}
@@ -93,10 +93,10 @@ html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:#727272}
 
 /* roadmap and CEO perspective */
 .pf-note{margin-top:20px;font-size:var(--t-cap)}
-.pf-q-ask{margin:0 0 16px;font-size:var(--t-body);font-weight:600;color:var(--mint-ink)}
+.pf-q-ask{margin:0 0 16px;font-size:var(--t-body);font-weight:600;color:var(--text-2)}
 .pf-q{margin:0 0 40px}
-.pf-q p{max-width:58ch;font-family:var(--font);font-size:var(--t-head-l);line-height:var(--lh-head);font-weight:600;color:var(--ink)}
-.pf-q-wait{margin:0 0 32px;color:var(--grey)}
+.pf-q p{max-width:58ch;font-family:var(--font);font-size:var(--t-head-l);line-height:var(--lh-head);font-weight:600;color:var(--text)}
+.pf-q-wait{margin:0 0 32px;color:var(--text-2)}
 .pf-ceo .sec-more{margin-top:32px}
 .prods~.lead+.sec-more{margin-top:24px}
 .sec-more:has(.link+.link){display:flex;flex-wrap:wrap;gap:12px 32px}
@@ -117,17 +117,17 @@ html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:#727272}
    run behind the title, move slowly and are gone before the edges of the screen */
 .phero.pf-center{--pb:clamp(64px,7vw,96px);padding-top:var(--pt);padding-bottom:var(--pb)}
 .sub .pf-center .phero-grid{justify-items:center;text-align:center}
-.sub .pf-center h1{position:relative;max-width:16ch;margin-inline:auto;text-shadow:0 0 24px #fff,0 0 12px #fff}
-.pf-center .lede{position:relative;max-width:52ch;margin-inline:auto;text-shadow:0 0 12px #fff,0 0 8px #fff}
+.sub .pf-center h1{position:relative;max-width:16ch;margin-inline:auto;text-shadow:0 0 24px var(--surface),0 0 12px var(--surface)}
+.pf-center .lede{position:relative;max-width:52ch;margin-inline:auto;text-shadow:0 0 12px var(--surface),0 0 8px var(--surface)}
 /* company photos: already black and white with their own colour detail, so no greyscale filter */
 html body :is(.pf-hm,.pf-ch-ph) img[src*="/img/ventures/"]{filter:none}
 
 /* profile texts: lead paragraph, numbers with a bold label, cards with sources */
-.pf-lead{margin-top:0;color:var(--ink)}
+.pf-lead{margin-top:0;color:var(--text)}
 .pf-st{margin-top:48px}
 .stats.one{grid-template-columns:1fr}
 .pf-st .stat h3{font-family:var(--font);font-size:var(--t-head);font-weight:600;line-height:var(--lh-head);letter-spacing:-.01em}
 .stats.one .stat p{max-width:62ch}
 .pf-how{margin-top:var(--gap-block)}
-.pf-how .prod .src{margin-top:auto;padding-top:8px;font-size:var(--t-cap);font-weight:400;letter-spacing:0;text-transform:none;color:var(--grey)}
+.pf-how .prod .src{margin-top:auto;padding-top:8px;font-size:var(--t-cap);font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-2)}
 .pf-q-src{margin-top:16px}

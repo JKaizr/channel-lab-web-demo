@@ -21,13 +21,20 @@
 /* space under a heading: to its own text, to the content block, to the content block under a large heading */
 :root{--gap-text:24px;--gap-block:48px;--gap-block-l:64px}
 @media (max-width:800px){:root{--gap-block:32px;--gap-block-l:40px}}
-:root{--sec:clamp(80px,9vw,128px);--on-dark-2:rgba(243,243,243,.72);--on-dark-3:rgba(243,243,243,.55);--grey-2:#5F5F5F}
-:root{--ink:#101011;--ink-2:#101011;--grey:#727272;--bg:#fff;--surface:#F3F3F3;--line:#E7E6E3;--mint:#4FD8C7;--mint-soft:#C5F2ED;--mint-ink:#2E5A63;--night:#101011;
+:root{--sec:clamp(80px,9vw,128px)}
+/* Colors by meaning. Every color on the site is one of these tokens (exceptions: the patient card on Vision and shadows).
+   surface: page, gray panel, black band, card on black. text: main, second level, second level on gray. on-dark: the same on black.
+   accent: primary button, active state, hover, key data, brand dot, focus on black. accent-head: highlighted words in headings on white.
+   accent-deep: labels on photos, small turquoise text, focus on white. accent-soft and accent-faint: hover and the glow behind portraits. */
+:root{--surface:#fff;--surface-2:#F3F3F3;--surface-dark:#101011;--surface-dark-2:#1C1C1E;--surface-dark-3:#262628;
+  --text:#101011;--text-2:#727272;--text-2-strong:#5F5F5F;--on-dark:#fff;--on-dark-2:rgba(243,243,243,.72);--on-dark-3:rgba(243,243,243,.55);--on-dark-mute:#979797;
+  --border:#E6E6E6;--border-strong:#D6D6D6;--border-dark:rgba(255,255,255,.14);
+  --accent:#4FD8C7;--accent-head:#24A394;--accent-deep:#2E5A63;--accent-soft:#C5F2ED;--accent-faint:#EAFAF8;
   --font:"Inter","Inter Fallback",-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Lufga","Lufga Fallback","Inter",-apple-system,sans-serif;
   --max:1320px;--pad:clamp(20px,4vw,48px);--ease:cubic-bezier(.22,.7,.12,1);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:var(--font);font-size:var(--t-body);line-height:var(--lh-text);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:var(--font);font-size:var(--t-body);line-height:var(--lh-text);color:var(--text);background:var(--surface);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -37,49 +44,49 @@ h1,h2,blockquote,.mmenu nav a,.display{font-family:var(--display);font-weight:60
 h2{font-size:var(--t-h2)}
 h3,h4{font-weight:600;letter-spacing:-.01em;line-height:var(--lh-head)}
 b,strong{font-weight:600}
-:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 section[id]{scroll-margin-top:84px}
-.label{display:block;font-size:var(--t-body);font-weight:400;color:var(--grey)}
+.label{display:block;font-size:var(--t-body);font-weight:400;color:var(--text-2)}
 .dc{position:relative}.dc.scr{color:transparent}
-.dc.scr::after{content:attr(data-r);position:absolute;left:0;top:0;color:var(--mint-ink)}
-.dark-sec .dc.scr::after{color:var(--mint)}
+.dc.scr::after{content:attr(data-r);position:absolute;left:0;top:0;color:var(--accent-deep)}
+.dark-sec .dc.scr::after{color:var(--accent)}
 canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:var(--t-cap);transition:top .2s}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--surface-dark);color:var(--on-dark);padding:12px 16px;border-radius:12px;font-size:var(--t-cap);transition:top .2s}
 .skip-link:focus{top:16px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;border-radius:999px;font-size:var(--t-body);font-weight:600;background:var(--ink);color:#fff;transition:background .25s,color .25s,transform .35s var(--out);will-change:transform}
-.btn:hover{background:#000}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;border-radius:999px;font-size:var(--t-body);font-weight:600;background:var(--surface-dark);color:var(--on-dark);transition:background .25s,color .25s,transform .35s var(--out);will-change:transform}
+.btn:hover{background:var(--surface-dark)}
 .btn svg{transition:transform .3s var(--out)}
 .btn:hover svg{transform:translateX(3px)}
-.btn-mint{background:var(--mint);color:var(--ink)}
-.btn-mint:hover{background:#00A695}
-.btn-light{background:#fff;color:var(--ink)}
-.btn-light:hover{background:var(--mint)}
+.btn-mint{background:var(--accent);color:var(--text)}
+.btn-mint:hover{background:var(--accent-deep)}
+.btn-light{background:var(--surface);color:var(--text)}
+.btn-light:hover{background:var(--accent)}
 .link{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:color .2s}
-.link:hover{color:var(--mint-ink)}
+.link:hover{color:var(--accent-deep)}
 
 /* nav (brand rule: logo centred) */
-.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),1080px);border-radius:16px;overflow:hidden;background:rgba(16,16,17,.96);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),1080px);border-radius:16px;overflow:hidden;background:rgba(16,16,17,.96);color:var(--on-dark);box-shadow:0 10px 30px -12px rgba(16,16,17,.35)}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;gap:24px;max-width:none;padding:0 12px}
 .nav ul{grid-column:1;display:flex;gap:24px;font-size:var(--t-body);padding-left:16px}
 .nav ul a{position:relative;color:var(--on-dark-2);transition:color .2s}
-.nav ul a:hover,.nav ul a.on{color:#fff}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--mint);transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav ul a:hover,.nav ul a.on{color:var(--on-dark)}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .35s var(--ease)}
 .nav ul a.on::after{transform:none}
 .nav .logo{grid-column:2;justify-self:center;line-height:0}
 .nav .logo img{height:21px;width:auto}
 .nav-r{grid-column:3;justify-self:end;display:flex;align-items:center;gap:16px}
 .nav .btn{height:40px;padding:0 16px;font-size:var(--t-body);border-radius:12px}
 .lang{font-size:var(--t-cap);color:var(--on-dark-3)}
-.lang b{color:#fff;font-weight:600}
-.lang a:hover{color:#fff}
+.lang b{color:var(--on-dark);font-weight:600}
+.lang a:hover{color:var(--on-dark)}
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;position:relative}
-.menu-btn span{position:absolute;left:12px;right:12px;height:2px;background:#fff;border-radius:2px;transition:transform .3s var(--ease)}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2px;background:var(--surface);border-radius:2px;transition:transform .3s var(--ease)}
 .menu-btn span:first-child{top:17px}.menu-btn span:last-child{top:25px}
 .menu-btn[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
-.mmenu{position:fixed;inset:0;z-index:39;background:#101011;color:#fff;padding:112px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between}
+.mmenu{position:fixed;inset:0;z-index:39;background:var(--surface-dark);color:var(--on-dark);padding:112px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between}
 .mmenu[hidden]{display:none}
 .mmenu nav a{display:block;font-size:40px;line-height:var(--lh-head)}
 .mmenu .lang{font-size:var(--t-body)}
@@ -93,20 +100,20 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sec{padding:var(--sec) 0}
 .sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 64px;align-items:end;margin-bottom:var(--gap-block-l)}
 .sec-head h2{margin-top:16px;max-width:16ch}
-.sec-head p{color:var(--grey);font-size:var(--t-lede)}
-.dark-sec{background:#101011;color:#F3F3F3}
+.sec-head p{color:var(--text-2);font-size:var(--t-lede)}
+.dark-sec{background:var(--surface-dark);color:var(--on-dark)}
 .dark-sec .label{color:var(--on-dark-3)}
 .dark-sec .sec-head p{color:var(--on-dark-2)}
 
 /* footer */
-footer{position:relative;z-index:2;background:#101011;color:#979797;font-size:var(--t-body);padding:0 0 40px}
+footer{position:relative;z-index:2;background:var(--surface-dark);color:var(--on-dark-mute);font-size:var(--t-body);padding:0 0 40px}
 
 footer a{display:block;margin-bottom:8px;transition:color .2s}
-footer a:hover{color:#fff}
+footer a:hover{color:var(--on-dark)}
 footer p{margin-bottom:8px}
 .f-logo{justify-self:end;align-self:start}
 .f-logo img{height:25px;width:auto}
-.f-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);color:#979797;font-size:var(--t-cap)}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid var(--border-dark);color:var(--on-dark-mute);font-size:var(--t-cap)}
 .f-bottom a{display:inline}
 /* desktop bar 896 x 48 px: the page gets more air; links keep a 48 px tall hit area */
 @media (min-width:1025px){.nav{width:896px}.nav .wrap{height:48px}.nav .logo img{height:18px}}
@@ -126,14 +133,13 @@ footer p{margin-bottom:8px}
 }
 
 /* system: neutral page, rail grid section heads */
-:root{--bg:#FFFFFF;--surface:#F3F3F3;--line:#E7E6E3}
-body{background:var(--bg)}
-.label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--mint);margin-right:12px;vertical-align:1px}
+body{background:var(--surface)}
+.label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--accent);margin-right:12px;vertical-align:1px}
 .sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:40px;row-gap:24px;align-items:start;margin-bottom:var(--gap-block-l)}
 .sec-head>div:first-child{display:contents}
 .sec-head .label{grid-column:1;grid-row:1/span 3;padding-top:.7em}
 .sec-head h2{grid-column:2;margin:0;max-width:18ch}
-.sec-head>p,.sec-head>div.rv{grid-column:2;max-width:56ch;font-size:var(--t-lede);color:var(--grey)}
+.sec-head>p,.sec-head>div.rv{grid-column:2;max-width:56ch;font-size:var(--t-lede);color:var(--text-2)}
 .dark-sec .sec-head>p{color:var(--on-dark-2)}
 .lit{font-size:var(--t-h2l)!important;max-width:20ch!important;line-height:1;letter-spacing:-.025em}
 .lit .qw,blockquote .qw{opacity:.18;transition:opacity .35s}
@@ -171,10 +177,10 @@ b small,.big small{font-family:var(--font);font-weight:600;letter-spacing:-.01em
 .f-logo img{clip-path:none;translate:none;transition:none}
 /* photo rule: every photo is black and white with a green detail or gradient.
    Cut-out portraits stand on the brand's mint gradient; full photos get a mint gradient from the bottom. */
-html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:linear-gradient(180deg,#F3F3F3 0,#F3F3F3 38%,#C5F2ED 82%,#4FD8C7 100%)}
-html body :is(.byline img,.qby img){background:linear-gradient(180deg,#F3F3F3 25%,#C5F2ED 78%,#4FD8C7 100%)}
+html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:linear-gradient(180deg,var(--surface-2) 0,var(--surface-2) 38%,var(--accent-soft) 82%,var(--accent) 100%)}
+html body :is(.byline img,.qby img){background:linear-gradient(180deg,var(--surface-2) 25%,var(--accent-soft) 78%,var(--accent) 100%)}
 html body :is(.person .ph,.pp .ph,.lead .ph,.portrait,.byline,.qby) img{filter:grayscale(1) contrast(1.04)}
-html body :is(.pr-img,.group-photo){position:relative;background:#101011}
+html body :is(.pr-img,.group-photo){position:relative;background:var(--surface-dark)}
 html body :is(.pr-img,.group-photo) img,html body .pr:hover .pr-img img{filter:grayscale(1) contrast(1.05)!important;mix-blend-mode:normal!important;opacity:1!important}
 html body :is(.pr-img,.group-photo)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(79,216,199,.55),transparent);mix-blend-mode:multiply;pointer-events:none;border-radius:inherit;transition:height .5s}
 html body .pr:hover .pr-img::after{height:100%}
@@ -182,15 +188,15 @@ html body .pr-img>:not(img:first-child){z-index:2}
 
 /* softer: a gentle mint glow behind the head instead of a strong gradient from the bottom,
    visible on large portraits and on small round avatars alike */
-html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:radial-gradient(85% 65% at 50% 36%,#D3F5F1 0%,#EAFAF8 42%,#F3F3F3 78%)}
-html body :is(.byline img,.qby img){background:radial-gradient(75% 75% at 50% 38%,#C5F2ED 0%,#E2F8F5 45%,#F3F3F3 85%)}
+html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:radial-gradient(85% 65% at 50% 36%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%)}
+html body :is(.byline img,.qby img){background:radial-gradient(75% 75% at 50% 38%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%)}
 /* small round avatars: the glow hides behind the face, so the green detail is a thin mint ring */
-html body :is(.byline img,.qby img){box-shadow:0 0 0 2px #fff,0 0 0 3.5px #4FD8C7}
+html body :is(.byline img,.qby img){box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
 /* brand rule: a venture's symbol always follows its name */
 
 /* LinkedIn icon on portraits: on hover mint instead of black, which vanished against dark clothes */
-html body .li:hover,html body .pp .ph .li:hover{background:var(--mint);color:#101011;box-shadow:0 0 0 2px #fff,0 6px 18px rgba(16,16,17,.18)}
-html body .li:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+html body .li:hover,html body .pp .ph .li:hover{background:var(--accent);color:var(--text);box-shadow:0 0 0 2px var(--surface),0 6px 18px rgba(16,16,17,.18)}
+html body .li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* anchors scroll with the eased script in site.js, not with the browser's fixed-speed smooth scroll */
 html{scroll-behavior:auto}
 [tabindex="-1"]:focus{outline:none}
@@ -223,39 +229,38 @@ main>section:first-of-type:not(.story) :is(.group-photo,.hero-media,.sh-pic,.vsl
 /* headline accent, 1-2 words in <em> (p. 05). On white the Lab Turquoise #4FD8C7 has 1.75:1, so the accent there is the same hue
    darkened to #24A394 (3.1:1, WCAG AA for large text). On dark the headline stays light and the accent is Lab Turquoise
    (10.8:1); the grey #979797 of the manual is too dim there. */
-:root{--mint-text:#24A394;--lab:#00A695;--teal:#2E5A63}
-h1 em,h2 em,.h2 em{font-style:normal;color:var(--mint-text)}
+h1 em,h2 em,.h2 em{font-style:normal;color:var(--accent-head)}
 /* dark mode (05_Colors ): headline 979797, accent white; on 2E5A63 boxes white + 4FD8C7 */
-html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1){color:#979797}
-html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1) em{color:#fff}
+html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1){color:var(--on-dark-mute)}
+html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1) em{color:var(--on-dark)}
 /* focus ring: 3:1 on every surface. Light = teal 2E5A63, dark = 4FD8C7 */
-:focus-visible,html body .li:focus-visible,.vcar-view:focus-visible,html body .btn:focus-visible,main .btn:focus-visible,.close .btn:focus-visible,.m-slider:focus-visible,.m-select select:focus-visible{outline-color:#2E5A63}
-:is(.dark-sec,.phero.dark,footer,.close,.mmenu,.ecobox,.m-kit-panel,.pf-ch-x,.shero,#goals,#ventures) :focus-visible{outline-color:#4FD8C7}
-:is(.sh-card,.pe-hire,.pf-tl-b,#ventures .hxc) :focus-visible{outline-color:#fff}
-html body .phero.dark .lede{color:#F3F3F3}
+:focus-visible,html body .li:focus-visible,.vcar-view:focus-visible,html body .btn:focus-visible,main .btn:focus-visible,.close .btn:focus-visible,.m-slider:focus-visible,.m-select select:focus-visible{outline-color:var(--accent-deep)}
+:is(.dark-sec,.phero.dark,footer,.close,.mmenu,.ecobox,.m-kit-panel,.pf-ch-x,.shero,#goals,#ventures) :focus-visible{outline-color:var(--accent)}
+:is(.sh-card,.pe-hire,.pf-tl-b,#ventures .hxc) :focus-visible{outline-color:var(--surface)}
+html body .phero.dark .lede{color:var(--on-dark)}
 /* tags and chips on images and panels: Dark green-blue with Light Turquoise (p. 05-07) */
-html body :is(.tag,.pf-ch-ph .tag,.vcard .ph .tag,.hero-media figcaption,.sh-pic figcaption,.feat .chip,.pr-chip,#press .pr-chip,#goals .gx-tag,.legal-tag){background:#2E5A63;color:#fff;box-shadow:none;border-radius:999px}
+html body :is(.tag,.pf-ch-ph .tag,.vcard .ph .tag,.hero-media figcaption,.sh-pic figcaption,.feat .chip,.pr-chip,#press .pr-chip,#goals .gx-tag,.legal-tag){background:var(--accent-deep);color:var(--on-dark);box-shadow:none;border-radius:999px}
 /* photos: black and white (p. 11), no mint wash or duotone; the selective colour is part of the photos */
 html body :is(.hs-pic,.mc-img,.vhero-ph,.vslide,.v-img,.vcard .ph,.hero-media,.pr-img,.group-photo,.fb)::after,html body .mg-photo::before{display:none}
 html body :is(#press .pr-img img:first-child,.feat .img img){mix-blend-mode:normal;opacity:1}
 /* scientific images in natural colours on a light panel (p. 07): the functional visuals of the ventures */
 html body img[src*="/science/visuals/"]{filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
-html body .hs-pic.fit{background:#F3F3F3}
+html body .hs-pic.fit{background:var(--surface-2)}
 
 html body .hs-pic.fit>img{padding:9%}
 /* 2E5A63 boxes (05_Colors p. 06): headline white, accent 4FD8C7 */
-html body :is(.sh-card,.pe-hire,.pf-tl-b):not(#_) :is(h1,h2,h3,.h2){color:#fff}
-html body :is(.sh-card,.pe-hire,.pf-tl-b):not(#_) :is(h1,h2,h3,.h2) :is(em,em *){color:var(--mint)}
+html body :is(.sh-card,.pe-hire,.pf-tl-b):not(#_) :is(h1,h2,h3,.h2){color:var(--on-dark)}
+html body :is(.sh-card,.pe-hire,.pf-tl-b):not(#_) :is(h1,h2,h3,.h2) :is(em,em *){color:var(--accent)}
 
 /* ---------- states, the same on the whole site ----------
    hover: a text link changes colour, a card its surface, a round button its ring. focus: 2px ring above.
    active: a card or a button gives way by 2 %, a text link fades. disabled: 35 %. */
 :is(.notes,.fact,.life-top,.prose sup,.c-bill,.spec) a{transition:color .2s}
-html body :is(.notes,.fact,.life-top,.prose sup,.c-bill) a:hover{color:var(--mint-ink)}
-.dark .spec a:hover,.pf-ch-x .link:hover{color:var(--mint)}
+html body :is(.notes,.fact,.life-top,.prose sup,.c-bill) a:hover{color:var(--accent-deep)}
+.dark .spec a:hover,.pf-ch-x .link:hover{color:var(--accent)}
 .acc summary{transition:color .2s}
-.acc summary:hover{color:var(--mint-ink)}
-.nav :focus-visible{outline-color:#4FD8C7}
+.acc summary:hover{color:var(--accent-deep)}
+.nav :focus-visible{outline-color:var(--accent)}
 html body .btn[aria-disabled=true],html body :is(.marr,.m-nav) button:is([aria-disabled=true],:disabled){opacity:.35;cursor:default;pointer-events:none}
 :is(.m-card,.mc-card,.qcard,.pager a,.pe-f,.mg-card,#press .pr,#ventures .hxc-ph,.m-kit,.vpop,.sres-mail,.li,.m-prev,.m-next,.marr button,.pf-back i){transition-property:background,background-color,border-color,box-shadow,color,opacity,transform,scale}
 :is(.m-card,.mc-card,.qcard,.pager a,.pe-f,.mg-card,.m-kit,.vpop,.sres-mail,.li,.m-prev,.m-next,.marr button):active,#ventures .hxc:active .hxc-ph,#press .pr:active .pr-img,.pf-back:active i{scale:.98}
@@ -264,12 +269,12 @@ html body .btn[aria-disabled=true],html body :is(.marr,.m-nav) button:is([aria-d
 .vdots button{position:relative}
 .vdots button::before{content:"";position:absolute;inset:-8px -4px}
 .vpops .vpop.in:hover{transform:translateY(-2px)}
-.vdots button:not([aria-current]):hover,.m-dots button:not([aria-current=true]):hover::before{background:#979797}
+.vdots button:not([aria-current]):hover,.m-dots button:not([aria-current=true]):hover::before{background:var(--on-dark-mute)}
 /* footer links and small contact links: more to tap on, the same rhythm */
 .f3-grid a:not(.f-p),.f3 .f-bottom a,html body .cvc-copy,.c-more,.cvc-sub-links a{padding-block:4px;margin-block:-4px}
 a[href^="tel:"]{white-space:nowrap}
 /* grey text on a grey card is one step darker (#727272 on #F3F3F3 has only 4.3:1) */
-:is(.sproc,.hs,.hs-bub,.bcard,.qcard,.m-pods,.pager a,.fact,.m-card){--grey:var(--grey-2)}
+:is(.sproc,.hs,.hs-bub,.bcard,.qcard,.m-pods,.pager a,.fact,.m-card){--text-2:var(--text-2-strong)}
 
 /* dark and grey panels sit 12 px (8 px on phones) inside the page: their content still keeps the page margin */
 :is(.pf-hero,.pf-ch-x,.sproc,.chapter)>.wrap{max-width:calc(var(--max) - 24px);padding-inline:calc(var(--pad) - 12px)}
