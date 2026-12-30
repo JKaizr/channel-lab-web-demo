@@ -17,7 +17,8 @@ html body .btn:focus-visible{outline:2px solid #2E5A63;outline-offset:3px}
 .sub .rail{display:block}
 .sub .rail>.label{display:none}
 /* one size for every section heading on the subpages */
-.sub .rail:not(:has(> .r h2))>.label{display:block;font:600 var(--t-h2)/1 var(--display);letter-spacing:-.025em;color:var(--ink);padding:0;margin:0 0 32px;max-width:18ch}
+.sub .rail:not(:has(> .r h2))>.label{display:block;font:600 var(--t-h2)/1 var(--display);letter-spacing:-.025em;color:var(--ink);padding:0;margin:0 0 var(--gap-text);max-width:18ch}
+.sub .rail>.r>:is(.stats,.rows,.pf-how):first-child{margin-top:var(--gap-block)}
 .sub .dark-sec .rail:not(:has(> .r h2))>.label,.sub .dark .rail:not(:has(> .r h2))>.label{color:#fff}
 .sub .rail>.label::before{display:none!important}
 .sub .rail>.r{max-width:none}

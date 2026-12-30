@@ -6,19 +6,19 @@
 #press .pr:hover .pr-img img:first-child{filter:none;opacity:1;mix-blend-mode:normal;transform:scale(1.04)}
 
 #press .pr-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
-#press .pr h3{font-size:18px;line-height:1.35}
+#press .pr h3{font-size:var(--t-body);line-height:var(--lh-head)}
 
 #press .press-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:16px 40px;align-items:start}
 #press .pr{background:none;border-radius:0}
 #press .pr-feat .pr-img{aspect-ratio:16/11;border-radius:24px}
 #press .pr-feat .pr-body{padding:24px 0 0}
-#press .pr-feat h3{font-family:var(--display);font-size:var(--t-h4);line-height:1.05;letter-spacing:-.025em}
+#press .pr-feat h3{font-family:var(--display);font-size:var(--t-h4);line-height:1;letter-spacing:-.025em}
 #press .pr-list{border-top:1px solid var(--line)}
 #press .pr-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
 #press .pr-row .pr-img{aspect-ratio:4/3;border-radius:12px}
 
 #press .pr-row .pr-body{padding:2px 0 0;gap:12px}
-#press .pr-row h3{font-size:18px}
+#press .pr-row h3{font-size:var(--t-body)}
 #press .pr .pr-img img:first-child{border-radius:inherit}
 #press /* quiet motion: hairlines draw in,#press portraits rise inside their frame,#press the footer logo unveils */
 .ev,#press .pr-row{border-top-color:transparent!important;border-bottom-color:transparent!important}
@@ -33,7 +33,7 @@
 #press .pr-feat{padding:0}#press .pr-row{padding:20px 0}
 /* one structure for every card: clean photo, then outlet · date, headline */
 #press .press-wrap{gap:40px;align-items:stretch}
-#press .pr-meta{font-size:13px;line-height:1.4;color:var(--grey)}
+#press .pr-meta{font-size:var(--t-cap);line-height:var(--lh-text);color:var(--grey)}
 #press .pr-meta b{font-weight:600;color:var(--ink)}
 #press .pr-feat .pr-body{padding:24px 0 0;gap:12px}
 /* equal rows; hairline centred in the gap */
