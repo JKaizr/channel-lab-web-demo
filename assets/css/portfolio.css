@@ -48,11 +48,10 @@
 .pf-tl-y{font-size:var(--t-body);font-weight:600;line-height:calc(var(--t-head)*var(--lh-head));font-variant-numeric:tabular-nums}
 .pf-tl-b h3{font-size:var(--t-head);font-weight:600;line-height:var(--lh-head);max-width:62ch}
 .pf-tl-b .src{display:block;margin-top:8px}
-/* site.css paints every .pf-tl-b heading and focus ring white, which is right only for the dark "Now" block */
+/* site.css paints every .pf-tl-b heading white, which is right only for the dark "Now" block */
 html body .pf-tl .pf-tl-i.done .pf-tl-b:not(#_) h3{color:var(--text)}
 .pf-tl-b p{margin-top:8px;max-width:62ch;font-size:var(--t-body);line-height:var(--lh-text);color:var(--text)}
 html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:var(--text-2)}
-.pf-tl .pf-tl-i:not(.now) .pf-tl-b :focus-visible{outline-color:var(--text)}
 .pf-tl-i.now{padding-bottom:40px}
 .pf-tl-i.now::before,.pf-tl-i.plan::before{background:none;width:0;border-left:2px dashed var(--border-strong)}
 .pf-tl-i.now::after{left:-2px;top:3px;width:16px;height:16px;background:var(--accent);box-shadow:0 0 0 3px var(--surface-dark)}

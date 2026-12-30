@@ -387,9 +387,10 @@ a.row:hover>svg{background:var(--accent)}
 .vslide::after{content:"";position:absolute;inset:0;border-radius:32px;background:linear-gradient(to top,rgba(79,216,199,.5),transparent 42%);mix-blend-mode:multiply;pointer-events:none}
 .vslide .vpop{z-index:2;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .45s ease,transform .6s var(--out)}
 
-.vdots{display:flex;justify-content:center;gap:8px;margin-top:20px}
-.vdots button{width:8px;height:8px;border-radius:999px;background:var(--surface-2);transition:width .35s var(--out),background .3s}
-.vdots button[aria-current]{width:24px;background:var(--surface-dark)}
+.vdots{display:flex;justify-content:center;gap:4px;margin-top:12px}
+.vdots button{width:24px;height:24px;display:grid;place-items:center}
+.vdots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(16,16,17,.5);transition:width .4s var(--out),background .3s}
+.vdots button[aria-current]::before{width:24px;background:var(--surface-dark)}
 @media (prefers-reduced-motion:reduce){.vslide,.vslide.on,.vslide .vpop{transition:none}}
 /* hero carousel: photos slide sideways (drag, wheel, keys), pop-ups in their own layer */
 .vcar-view{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1082/1037;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}

@@ -61,10 +61,15 @@ D.querySelectorAll('.rv,[data-split],[data-in]').forEach(el=>{
 /* ---------- statements light up word by word as you scroll ---------- */
 const lits=[...D.querySelectorAll('[data-lit]')].map(el=>{
   const parts=[];el.childNodes.forEach(n=>{
-    if(n.nodeType===3)n.textContent.split(/([ \t\n\r]+)/).forEach(w=>parts.push(/^[ \t\n\r]+$/.test(w)?w:w?'<span class="qw">'+w+'</span>':''));
+    if(n.nodeType===3)n.textContent.split(/([ \t\n\r]+)/).forEach((w,i)=>{
+      /* punctuation right after a highlighted word stays on it */
+      if(!i&&/^[.,!?:;]$/.test(w)&&parts.length){parts.push(parts.pop().replace(/<\/span>$/,w+'</span>'));return}
+      parts.push(/^[ \t\n\r]+$/.test(w)?w:w?'<span class="qw">'+w+'</span>':'')});
     else parts.push('<span class="qw">'+n.outerHTML+'</span>');
   });
-  el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=parts.join('');
+  /* headings and quotes can carry a label; a plain paragraph gets the sentence as hidden text */
+  const full=el.textContent.trim(),plain=el.tagName==='P';if(!plain)el.setAttribute('aria-label',full);
+  el.innerHTML=parts.join('');if(plain){const s=D.createElement('span');s.className='sr';s.textContent=full;el.prepend(s)}
   const ws=[...el.querySelectorAll('.qw')];ws.forEach(q=>q.setAttribute('aria-hidden','true'));
   const o={el,ws,vis:false,n:-1};new IntersectionObserver(es=>{o.vis=es[0].isIntersecting},{rootMargin:'20% 0px'}).observe(el);return o;
 });

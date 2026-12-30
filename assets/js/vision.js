@@ -29,7 +29,7 @@
     if(from)opener=from;
     if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}
     dlg.scrollTop=0;
-    const h=head.querySelector('.qx-h');split(h);h.tabIndex=-1;h.focus({preventScroll:true});
+    const h=head.querySelector('.qx-h');split(h);h.tabIndex=-1;h.id='qx-t';dlg.setAttribute('aria-labelledby','qx-t');h.focus({preventScroll:true});
   }
   d.querySelectorAll('.qcard').forEach(b=>b.addEventListener('click',()=>open(b.dataset.q,b)));
   list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.q)});

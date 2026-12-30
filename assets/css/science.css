@@ -44,6 +44,7 @@ html body .shero .sh-card:not(#_) h1 :is(em,em *){font-style:normal;color:var(--
    it (--hd each), so the whole stack leaves the screen at once and the panels do not pile up at the end; the next
    panel takes that margin back, so the gap in the flow stays 28px. */
 .hs{--last:5;--hd:56px;position:sticky;top:calc(88px + var(--i) * var(--hd));margin-bottom:calc((var(--last) - var(--i)) * var(--hd));display:flex;flex-direction:column;min-height:clamp(568px,calc(100svh - 336px),600px);border-radius:32px;background:radial-gradient(60% 55% at 100% 0%,rgba(79,216,199,0.13),rgba(79,216,199,0) 70%),var(--surface);box-shadow:0 0 0 1px var(--border-strong)}
+.hs:has(:focus-visible){z-index:1} /* a source reached with the keyboard is not left under the next panel */
 .hs + .hs{margin-top:calc(28px - (var(--last) - var(--i) + 1) * var(--hd))}
 .hs-top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--hd);padding:0 clamp(32px,4vw,48px);font-size:var(--t-cap);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .hs-body{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,5vw,80px);align-items:center;padding:clamp(16px,2vw,24px) clamp(32px,4vw,48px) clamp(40px,4vw,48px)}

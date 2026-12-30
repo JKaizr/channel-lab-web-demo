@@ -235,8 +235,8 @@ html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-
 html body :is(.phero.dark h1,.close h2,#goals .gx-head h2,.ecobox-txt h2,.m-kit-panel .h2,.shero h1) em{color:var(--on-dark)}
 /* focus ring: 3:1 on every surface. Light = teal 2E5A63, dark = 4FD8C7 */
 :focus-visible,html body .li:focus-visible,.vcar-view:focus-visible,html body .btn:focus-visible,main .btn:focus-visible,.close .btn:focus-visible,.m-slider:focus-visible,.m-select select:focus-visible{outline-color:var(--accent-deep)}
-:is(.dark-sec,.phero.dark,footer,.close,.mmenu,.ecobox,.m-kit-panel,.pf-ch-x,.shero,#goals,#ventures) :focus-visible{outline-color:var(--accent)}
-:is(.sh-card,.pe-hire,.pf-tl-b,#ventures .hxc) :focus-visible{outline-color:var(--surface)}
+:is(.dark-sec,.phero.dark,footer,.close,.mmenu,.ecobox,.m-kit-panel,.pf-ch-x,.shero) :focus-visible,#goals :focus-visible{outline-color:var(--accent)}
+:is(.sh-card,.pe-hire,.pf-tl-i.now .pf-tl-b) :focus-visible{outline-color:var(--surface)}
 html body .phero.dark .lede{color:var(--on-dark)}
 /* tags and chips on images and panels: Dark green-blue with Light Turquoise (p. 05-07) */
 html body :is(.tag,.pf-ch-ph .tag,.vcard .ph .tag,.hero-media figcaption,.sh-pic figcaption,.feat .chip,.pr-chip,#press .pr-chip,#goals .gx-tag,.legal-tag){background:var(--accent-deep);color:var(--on-dark);box-shadow:none;border-radius:999px}
@@ -265,11 +265,10 @@ html body .btn[aria-disabled=true],html body :is(.marr,.m-nav) button:is([aria-d
 :is(.m-card,.mc-card,.qcard,.pager a,.pe-f,.mg-card,#press .pr,#ventures .hxc-ph,.m-kit,.vpop,.sres-mail,.li,.m-prev,.m-next,.marr button,.pf-back i){transition-property:background,background-color,border-color,box-shadow,color,opacity,transform,scale}
 :is(.m-card,.mc-card,.qcard,.pager a,.pe-f,.mg-card,.m-kit,.vpop,.sres-mail,.li,.m-prev,.m-next,.marr button):active,#ventures .hxc:active .hxc-ph,#press .pr:active .pr-img,.pf-back:active i{scale:.98}
 :is(.link,.src a,.notes a,.fact a,.life-top a,.spec a,.c-bill a,.cvc-index a,.cvc-main-links a,.cvc-sub-links a,.cvc-team a,.cvc-mail,.cvc-copy,.c-more,footer a,a.row,.acc summary,.nav .it,.nav .logo,.ob-cue):active{opacity:.6}
-/* photo dots: 8 px dot, 24 px to tap */
-.vdots button{position:relative}
-.vdots button::before{content:"";position:absolute;inset:-8px -4px}
+/* text for screen readers only */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .vpops .vpop.in:hover{transform:translateY(-2px)}
-.vdots button:not([aria-current]):hover,.m-dots button:not([aria-current=true]):hover::before{background:var(--on-dark-mute)}
+:is(.vdots,.m-dots) button:not([aria-current=true]):hover::before{background:var(--text)}
 /* footer links and small contact links: more to tap on, the same rhythm */
 .f3-grid a:not(.f-p),.f3 .f-bottom a,html body .cvc-copy,.c-more,.cvc-sub-links a{padding-block:4px;margin-block:-4px}
 a[href^="tel:"]{white-space:nowrap}

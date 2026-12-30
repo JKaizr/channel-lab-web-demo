@@ -17,8 +17,7 @@
 .m-slide[aria-hidden=true]{opacity:.25}
 .m-dots{display:flex;justify-content:center;gap:4px;margin-top:32px}
 .m-dots button{width:24px;height:24px;display:grid;place-items:center}
-.m-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--border);transition:width .4s var(--out),background .3s}
-.m-pods .m-dots button::before{background:rgba(16,16,17,.5)} /* --line is lost on the grey panel */
+.m-dots button::before{content:"";width:8px;height:8px;border-radius:999px;background:rgba(16,16,17,.5);transition:width .4s var(--out),background .3s}
 .m-slider .m-dots button[aria-current=true]::before{width:24px;background:var(--surface-dark)}
 .m-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:32px}
 .m-nav .m-dots{margin-top:0}
