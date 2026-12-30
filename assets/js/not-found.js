@@ -5,7 +5,7 @@
 'use strict';
 const box=document.querySelector('.nf-num'),cv=box&&box.querySelector('canvas');if(!cv)return;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,TOUCH=matchMedia('(hover:none),(pointer:coarse)').matches;
-const INK='#101011',MINT='#24A091',FPS=TOUCH?20:30,ctx=cv.getContext('2d');
+const INK='#101011',MINT='#24A394',FPS=TOUCH?20:30,ctx=cv.getContext('2d');
 let W=0,H=0,dpr=1,cell=0,row=0,cols=0,rows=0,on,chr,seed,sprites=[],t0=0,last=0,vis=true,run=false;
 const ptr={x:-9999,y:-9999};
 const sprite=(l,col)=>{const c=document.createElement('canvas'),n=Math.ceil(cell*1.5*dpr);c.width=c.height=n;const g=c.getContext('2d');

@@ -8,6 +8,12 @@
 @font-face{font-family:"Inter Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold");size-adjust:100.8%;ascent-override:96.2%;descent-override:23.8%;line-gap-override:0%}
 @font-face{font-family:"Lufga Fallback";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arimo Bold");size-adjust:100.5%;ascent-override:96.5%;descent-override:32.8%;line-gap-override:0%}
 
+/* type scale. Lufga: page title, large section heading (homepage and closing call to action), section heading,
+   card heading, 32 px. Inter: lead paragraph, then 24, 20, 18, 16, 15, 14, 13 and 12 px. No other sizes. */
+:root{--t-h1:clamp(42px,6vw,96px);--t-h2l:clamp(44px,5.2vw,80px);--t-h2:clamp(32px,3.8vw,56px);--t-h3:clamp(32px,3vw,44px);--t-h4:32px;--t-num:clamp(48px,5.2vw,80px);--t-lede:20px}
+@media (max-width:800px){:root{--t-h1:clamp(34px,10.4vw,44px);--t-h2l:40px;--t-lede:18px}}
+/* section padding is one token on all pages. Text on dark: white #F3F3F3, second level, third level (labels, sources). Radius: 8, 12, 16, 24, 32 px and full */
+:root{--sec:clamp(80px,9vw,128px);--on-dark-2:rgba(243,243,243,.72);--on-dark-3:rgba(243,243,243,.55);--grey-2:#5F5F5F}
 :root{--ink:#101011;--ink-2:#101011;--grey:#727272;--bg:#fff;--surface:#F3F3F3;--line:#E7E6E3;--mint:#4FD8C7;--mint-soft:#C5F2ED;--mint-ink:#2E5A63;--night:#101011;
   --font:"Inter","Inter Fallback",-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Lufga","Lufga Fallback","Inter",-apple-system,sans-serif;
   --max:1320px;--pad:clamp(20px,4vw,48px);--ease:cubic-bezier(.22,.7,.12,1);--out:cubic-bezier(.16,1,.3,1)}
@@ -20,20 +26,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ol,ul{list-style:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 h1,h2,blockquote,.mmenu nav a,.display{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1}
-h2{font-size:clamp(34px,4.4vw,64px)}
+h2{font-size:var(--t-h2)}
 h3,h4{font-weight:600;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
 section[id]{scroll-margin-top:84px}
 .label{display:block;font-size:15px;font-weight:500;color:var(--grey)}
 .dc{position:relative}.dc.scr{color:transparent}
 .dc.scr::after{content:attr(data-r);position:absolute;left:0;top:0;color:var(--mint-ink)}
 .dark-sec .dc.scr::after{color:var(--mint)}
 canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:top .2s}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;transition:top .2s}
 .skip-link:focus{top:16px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;background:var(--ink);color:#fff;transition:background .25s,color .25s,transform .35s var(--out);will-change:transform}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;background:var(--ink);color:#fff;transition:background .25s,color .25s,transform .35s var(--out);will-change:transform}
 .btn:hover{background:#000}
 .btn svg{transition:transform .3s var(--out)}
 .btn:hover svg{transform:translateX(3px)}
@@ -48,7 +54,7 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;width:min(calc(100% - 24px),1080px);border-radius:16px;overflow:hidden;background:rgba(16,16,17,.96);color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;gap:24px;max-width:none;padding:0 12px}
 .nav ul{grid-column:1;display:flex;gap:28px;font-size:15px;padding-left:14px}
-.nav ul a{position:relative;color:rgba(255,255,255,.66);transition:color .2s}
+.nav ul a{position:relative;color:var(--on-dark-2);transition:color .2s}
 .nav ul a:hover,.nav ul a.on{color:#fff}
 .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--mint);transform:scaleX(0);transition:transform .35s var(--ease)}
 .nav ul a.on::after{transform:none}
@@ -56,7 +62,7 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .nav .logo img{height:21px;width:auto}
 .nav-r{grid-column:3;justify-self:end;display:flex;align-items:center;gap:18px}
 .nav .btn{height:40px;padding:0 18px;font-size:15px;border-radius:12px}
-.lang{font-size:14px;color:rgba(255,255,255,.5)}
+.lang{font-size:14px;color:var(--on-dark-3)}
 .lang b{color:#fff;font-weight:500}
 .lang a:hover{color:#fff}
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;position:relative}
@@ -75,23 +81,23 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 [data-split] .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--out);transition-delay:calc(var(--i) * 45ms)}
 [data-split].in .w>span{transform:none}
-.sec{padding:clamp(88px,11vw,160px) 0}
-.sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 64px;align-items:end;margin-bottom:clamp(44px,6vw,80px)}
-.sec-head h2{margin-top:18px;max-width:16ch}
-.sec-head p{color:var(--grey);font-size:17px}
+.sec{padding:var(--sec) 0}
+.sec-head{display:grid;grid-template-columns:1fr minmax(0,420px);gap:24px 64px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.sec-head h2{margin-top:16px;max-width:16ch}
+.sec-head p{color:var(--grey);font-size:18px}
 .dark-sec{background:#101011;color:#F3F3F3}
-.dark-sec .label{color:rgba(243,243,243,.55)}
-.dark-sec .sec-head p{color:rgba(243,243,243,.62)}
+.dark-sec .label{color:var(--on-dark-3)}
+.dark-sec .sec-head p{color:var(--on-dark-2)}
 
 /* footer */
-footer{position:relative;z-index:2;background:#101011;color:#979797;font-size:15px;padding:0 0 36px}
+footer{position:relative;z-index:2;background:#101011;color:#979797;font-size:15px;padding:0 0 40px}
 
 footer a{display:block;margin-bottom:8px;transition:color .2s}
 footer a:hover{color:#fff}
 footer p{margin-bottom:8px}
 .f-logo{justify-self:end;align-self:start}
 .f-logo img{height:25px;width:auto}
-.f-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);color:#858585;font-size:14px}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);color:#979797;font-size:14px}
 .f-bottom a{display:inline}
 /* desktop bar 896 x 48 px: the page gets more air; links keep a 48 px tall hit area */
 @media (min-width:1025px){.nav{width:896px}.nav .wrap{height:48px}.nav .logo img{height:18px}}
@@ -113,14 +119,14 @@ footer p{margin-bottom:8px}
 /* system: neutral page, rail grid section heads */
 :root{--bg:#FFFFFF;--surface:#F3F3F3;--line:#E7E6E3}
 body{background:var(--bg)}
-.label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--mint);margin-right:10px;vertical-align:1px}
-.sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:40px;row-gap:22px;align-items:start;margin-bottom:clamp(48px,6vw,88px)}
+.label::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--mint);margin-right:12px;vertical-align:1px}
+.sec-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:40px;row-gap:24px;align-items:start;margin-bottom:clamp(48px,6vw,80px)}
 .sec-head>div:first-child{display:contents}
 .sec-head .label{grid-column:1;grid-row:1/span 3;padding-top:.7em}
 .sec-head h2{grid-column:2;margin:0;max-width:18ch}
 .sec-head>p,.sec-head>div.rv{grid-column:2;max-width:56ch;font-size:18px;color:var(--grey)}
-.dark-sec .sec-head>p{color:rgba(243,243,243,.62)}
-.lit{font-size:clamp(36px,4.6vw,72px)!important;max-width:20ch!important;line-height:1.04}
+.dark-sec .sec-head>p{color:var(--on-dark-2)}
+.lit{font-size:var(--t-h2l)!important;max-width:20ch!important;line-height:1;letter-spacing:-.025em}
 .lit .qw,blockquote .qw{opacity:.18;transition:opacity .35s}
 .lit .qw.on,blockquote .qw.on{opacity:1}
 /* footer: statement, nav, big logo on the right (brand rule) */
@@ -128,7 +134,7 @@ body{background:var(--bg)}
 .f-logo{display:flex;justify-content:flex-end;padding:24px 0 8px}
 .f-logo a{display:block;width:min(62%,820px)}
 .f-logo img{width:100%;height:auto}
-.f-bottom{margin-top:28px}
+.f-bottom{margin-top:32px}
 @media (max-width:1024px){
   .sec-head{grid-template-columns:1fr}
   .sec-head .label{grid-column:1;grid-row:auto;padding:0}
@@ -206,7 +212,7 @@ main>section:first-of-type:not(.story) :is(.group-photo,.hero-media,.sh-pic,.vsl
 /* perexes in Inter SemiBold (p. 04); body copy stays regular, as in the manual's own samples */
 .lede,.sec-head>p,#ventures .hx-head p,#goals .gx-head p,.intro,.phero .lede,.vhero .lede{font-weight:600}
 /* headline accent, 1-2 words in <em> (p. 05). On white the Lab Turquoise #4FD8C7 has 1.75:1, so the accent there is the same hue
-   darkened to #24A091 (3.2:1, WCAG AA for large text). On dark the headline stays light and the accent is Lab Turquoise
+   darkened to #24A394 (3.1:1, WCAG AA for large text). On dark the headline stays light and the accent is Lab Turquoise
    (10.8:1); the grey #979797 of the manual is too dim there. */
 :root{--mint-text:#24A394;--lab:#00A695;--teal:#2E5A63}
 h1 em,h2 em,.h2 em{font-style:normal;color:var(--mint-text)}
@@ -253,3 +259,5 @@ html body .btn[aria-disabled=true],html body :is(.marr,.m-nav) button:is([aria-d
 /* footer links and small contact links: more to tap on, the same rhythm */
 .f3-grid a:not(.f-p),.f3 .f-bottom a,html body .cvc-copy,.c-more,.cvc-sub-links a{padding-block:4px;margin-block:-4px}
 a[href^="tel:"]{white-space:nowrap}
+/* grey text on a grey card is one step darker (#727272 on #F3F3F3 has only 4.3:1) */
+:is(.sproc,.hs,.hs-bub,.bcard,.qcard,.m-pods,.pager a,.fact,.m-card){--grey:var(--grey-2)}
