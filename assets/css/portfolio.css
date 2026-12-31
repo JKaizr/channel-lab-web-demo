@@ -91,6 +91,8 @@ html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:var(--text-2)}
 .sec-more:has(.link+.link){display:flex;flex-wrap:wrap;gap:12px 32px}
 
 @media (max-width:1024px){
+  /* the black panel starts below the bar, not under it, so it needs no room for the bar inside */
+  .phero.dark.pf-hero{margin-top:24px;padding-block:48px}
   .pf-hrow{flex-direction:column;align-items:flex-start;margin-top:24px}
   .pf-ch-grid,.pf-ch:nth-child(even) .pf-ch-grid{grid-template-columns:1fr}
   .pf-ch:nth-child(even) .pf-ch-ph{order:0}

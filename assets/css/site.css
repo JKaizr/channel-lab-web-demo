@@ -286,4 +286,6 @@ a[href^="tel:"]{white-space:nowrap}
 
 /* dark and grey panels sit 12 px (8 px on phones) inside the page: their content still keeps the page margin */
 :is(.pf-hero,.pf-ch-x,.sproc)>.wrap{max-width:calc(var(--max) - 24px);padding-inline:calc(var(--pad) - 12px)}
-@media (max-width:800px){:is(.pf-hero,.pf-ch-x,.sproc)>.wrap{padding-inline:calc(var(--pad) - 8px)}}
+/* tablets and phones: the page margin alone would leave 12 px inside the panel, so it gets its own inner margin (like .m-kit-panel) */
+@media (max-width:1024px){:is(.pf-hero,.pf-ch-x,.sproc)>.wrap{padding-inline:32px}}
+@media (max-width:600px){:is(.pf-hero,.pf-ch-x,.sproc)>.wrap{padding-inline:24px}}
