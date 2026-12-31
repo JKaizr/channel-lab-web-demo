@@ -85,6 +85,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jkaizr.github.io/channel-lab-web-demo/privacy/"/>
   </url>
   <url>
+    <loc>https://jkaizr.github.io/channel-lab-web-demo/cookies/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jkaizr.github.io/channel-lab-web-demo/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://jkaizr.github.io/channel-lab-web-demo/cs/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jkaizr.github.io/channel-lab-web-demo/cookies/"/>
+  </url>
+  <url>
     <loc>https://jkaizr.github.io/channel-lab-web-demo/terms/</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://jkaizr.github.io/channel-lab-web-demo/terms/"/>
@@ -174,6 +181,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jkaizr.github.io/channel-lab-web-demo/privacy/"/>
     <xhtml:link rel="alternate" hreflang="cs" href="https://jkaizr.github.io/channel-lab-web-demo/cs/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jkaizr.github.io/channel-lab-web-demo/privacy/"/>
+  </url>
+  <url>
+    <loc>https://jkaizr.github.io/channel-lab-web-demo/cs/cookies/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jkaizr.github.io/channel-lab-web-demo/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://jkaizr.github.io/channel-lab-web-demo/cs/cookies/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jkaizr.github.io/channel-lab-web-demo/cookies/"/>
   </url>
   <url>
     <loc>https://jkaizr.github.io/channel-lab-web-demo/cs/terms/</loc>

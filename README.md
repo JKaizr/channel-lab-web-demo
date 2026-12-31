@@ -16,7 +16,7 @@ Pak otevřít http://localhost:8000/. Odkazy a cesty k souborům jsou relativní
 
 ```
 index.html                 homepage anglicky
-vision/ science/ portfolio/ people/ media/ contact/ privacy/ terms/
+vision/ science/ portfolio/ people/ media/ contact/ privacy/ cookies/ terms/
                            podstránky anglicky, firmy jsou v portfolio/<firma>/
 cs/                        totéž česky
 404.html, cs/404.html      chybové stránky

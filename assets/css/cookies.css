@@ -1,0 +1,52 @@
+/* cookie panel and settings (assets/js/cookies.js). Reject and Accept look the same on purpose: refusing must be as easy. */
+.ck{position:fixed;left:24px;bottom:24px;z-index:37;width:min(440px,calc(100% - 48px));padding:24px;border-radius:24px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--border),0 24px 60px -20px rgba(16,16,17,.45);animation:ckIn .6s var(--out) .4s backwards}
+@keyframes ckIn{from{opacity:0;transform:translateY(24px)}}
+html:has(.ck){scroll-padding-bottom:320px}
+.ck h2{font:600 var(--t-head)/var(--lh-head) var(--font);letter-spacing:-.01em}
+.ck p{margin-top:8px;font-size:var(--t-cap);line-height:var(--lh-text);color:var(--text-2-strong)}
+.ck-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+html body .ck-b .btn{flex:1 1 0;justify-content:center;height:44px;padding:0 20px;white-space:nowrap;background:var(--surface-dark);color:var(--on-dark);box-shadow:none}
+html body .ck-b .btn:hover{background:var(--accent-deep);color:var(--on-dark)}
+.ck .ck-l,.ck-d .ck-l{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:var(--t-cap)}
+.ck-l a{padding:4px 0;color:var(--text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border-strong)}
+.ck-l a:hover{color:var(--accent-deep);text-decoration-color:currentColor}
+:is(.ck,.ck-d) :focus-visible{outline-color:var(--accent-deep)}
+
+.ck-d{position:fixed;margin:auto;width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:32px;border:0;border-radius:24px;background:var(--surface);color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -30px rgba(16,16,17,.45)}
+.ck-d::backdrop{background:rgba(16,16,17,.5)}
+.ck-d[open]{animation:ckIn .4s var(--out)}
+html:has(.ck-d[open]){overflow:hidden}
+.ck-d h2{padding-right:56px;font-size:var(--t-h4);outline:none}
+.ck-d section{padding:20px 0;border-top:1px solid var(--border)}
+.ck-d h2+section{margin-top:24px}
+.ck-d section p{margin-top:4px;color:var(--text-2-strong)}
+.ck-h{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:28px}
+.ck-h h3{font-size:var(--t-head)}
+.ck-h span{font-size:var(--t-cap);font-weight:600;color:var(--accent-deep)}
+.ck-h input{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:var(--text-2);cursor:pointer;transition:background .2s}
+.ck-h input::before{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--surface);transition:transform .25s var(--out)}
+.ck-h input:checked{background:var(--accent-deep)}
+.ck-h input:checked::before{transform:translateX(20px)}
+.ck-h input:focus-visible{border-radius:999px}
+.ck-d details{margin-top:12px;font-size:var(--t-cap)}
+.ck-d summary{width:max-content;padding:4px 0;font-weight:600;cursor:pointer}
+.ck-d summary:hover{color:var(--accent-deep)}
+.ck-d details li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:4px 16px;padding:8px 0;border-top:1px solid var(--border);line-height:var(--lh-text)}
+.ck-d details b{overflow-wrap:anywhere}
+.ck-d details span{color:var(--text-2-strong)}
+.ck-d .ck-b{margin-top:4px;padding-top:24px;border-top:1px solid var(--border)}
+html body .ck-d .ck-o{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.ck-x{position:absolute;right:24px;top:24px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface-2);transition:background .2s,color .2s}
+.ck-x:hover{background:var(--surface-dark);color:var(--on-dark)}
+@media (max-width:600px){
+  .ck{left:12px;bottom:12px;width:calc(100% - 24px);padding:20px}
+  .ck-b{margin-top:16px}
+  .ck-d{padding:24px 20px}
+  .ck-x{right:16px;top:16px}
+  html body .ck-d .ck-b .btn{flex-basis:40%}
+  html body .ck-d .ck-b .btn:last-child{flex-basis:100%}
+  .ck-d details li{grid-template-columns:1fr;gap:0}
+}
+@media (max-height:480px){.ck{padding:16px 20px}.ck-b,.ck .ck-l{margin-top:8px}}
+@media (prefers-reduced-motion:reduce){.ck,.ck-d[open]{animation:none}}
+@media print{.ck{display:none}}
