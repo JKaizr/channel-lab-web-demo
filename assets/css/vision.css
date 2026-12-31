@@ -14,7 +14,6 @@ html:has(.qx[open]){overflow:hidden}
 .qx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .qx-x{position:sticky;top:20px;z-index:3;display:grid;place-items:center;width:44px;height:44px;margin:20px 20px -64px auto;border-radius:50%;background:var(--surface-dark);color:var(--on-dark);transition:transform .4s var(--out),background .2s}
 .qx-x:hover{background:var(--accent-deep);transform:rotate(90deg)}
-.qx-x svg{width:14px;height:14px}
 .qx-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding:64px 64px 80px}
 .qx-side{position:sticky;top:64px;align-self:start;display:flex;flex-direction:column;gap:48px}
 .qx-n{display:block;margin-bottom:20px;font:400 var(--t-cap)/1 var(--font);letter-spacing:.04em;color:var(--text-2-strong)}

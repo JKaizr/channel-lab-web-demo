@@ -63,7 +63,7 @@
 .m-cov-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:var(--gap-block)}
 .m-filter{display:flex;align-items:center;gap:16px}
 .m-select{position:relative;display:block}
-.m-select::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--text);border-bottom:1.5px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.m-select::after{content:"";position:absolute;right:12px;top:14px;width:20px;height:20px;background:var(--text);-webkit-mask:var(--chevron) center/20px no-repeat;mask:var(--chevron) center/20px no-repeat;pointer-events:none}
 .m-select select{appearance:none;-webkit-appearance:none;height:48px;padding:0 48px 0 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font:inherit;font-size:var(--t-body);font-weight:400;color:var(--text);cursor:pointer}
 .m-select select:hover{border-color:var(--text)}
 .m-select select:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}
@@ -139,6 +139,14 @@
   .m-kit-dl{flex-direction:column;gap:0}
   .m-pod{grid-template-columns:1fr;gap:32px}
   .m-exp{grid-template-columns:1fr}
+}
+/* phones: smaller portraits further apart, so no photo covers a name */
+@media (max-width:480px){
+  .m-ex{width:104px}
+  .m-ex-ph{width:72px;height:80px}
+  .m-ex0{top:44%;width:128px}
+  .m-ex0 .m-ex-ph{width:104px;height:116px}
+  .m-ex3{left:18%;top:90%}
 }
 /* small screens: all five covers at once, nothing to scroll sideways. The group on its own row, its four companies below. */
 @media (max-width:760px){

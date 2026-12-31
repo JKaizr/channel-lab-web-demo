@@ -7,8 +7,8 @@ html body .btn.btn-mint{background:var(--accent);color:var(--text);box-shadow:no
 html body .btn.btn-mint:hover{background:var(--surface-dark);color:var(--accent)}
 /* black cards and panels, one style site-wide: main button = btn-mint, second one = btn-light (outline); mint turns white on hover */
 html body :is(.close,.sh-card,.pe-hire,.m-kit-panel,.pf-ch-x) .btn.btn-mint:hover{background:var(--surface);color:var(--text)}
-html body .dark .btn,html body .dark-sec .btn,html body .next .btn,html body .btn.btn-light,html body .close .btn.btn-out{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
-html body .dark .btn:hover,html body .dark-sec .btn:hover,html body .next .btn:hover,html body .btn.btn-light:hover,html body .close .btn.btn-out:hover{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--surface)}
+html body .dark .btn,html body .dark-sec .btn,html body .btn.btn-light,html body .close .btn.btn-out{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+html body .dark .btn:hover,html body .dark-sec .btn:hover,html body .btn.btn-light:hover,html body .close .btn.btn-out:hover{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--surface)}
 html body .btn:active{transform:scale(.98)}
 html body .btn:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
 

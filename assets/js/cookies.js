@@ -81,7 +81,7 @@
     bar.innerHTML = `<h2 id="ck-t">${T('We use cookies', 'Používáme cookies')}</h2>
       <p>${T('We use cookies to ensure the website works properly and, with your consent, to measure website traffic and evaluate marketing activities. You can change your preferences at any time in cookie settings.',
         'Cookies používáme k\u00a0zajištění fungování webu a\u00a0na základě vašeho souhlasu také k\u00a0měření návštěvnosti a\u00a0vyhodnocování marketingu. Svou volbu můžete kdykoli změnit v\u00a0nastavení cookies.')}</p>
-      <div class="ck-b"><button type="button" class="btn" data-ck-set="00">${T('Reject', 'Odmítnout')}</button><button type="button" class="btn" data-ck-set="11">${T('Accept', 'Přijmout')}</button></div>
+      <div class="ck-b"><button type="button" class="btn ck-o" data-ck-set="00">${T('Reject', 'Odmítnout')}</button><button type="button" class="btn" data-ck-set="11">${T('Accept', 'Přijmout')}</button></div>
       <p class="ck-l"><a href="${page('cookies')}" data-ck aria-haspopup="dialog">${T('Cookie settings', 'Nastavení cookies')}</a><a href="${page('privacy')}">${T('Privacy policy', 'Zásady ochrany osobních údajů')}</a></p>`;
     const skip = document.querySelector('.skip-link');
     if (skip) skip.after(bar); else document.body.prepend(bar);
@@ -95,7 +95,7 @@
         : `<input type="checkbox" role="switch" name="${k}" aria-labelledby="ck-${k}">`}</div><p>${d}</p>${table(k)}</section>`;
       dlg = document.createElement('dialog');
       dlg.className = 'ck-d'; dlg.setAttribute('aria-labelledby', 'ck-dt');
-      dlg.innerHTML = `<form method="dialog"><button class="ck-x" type="submit" aria-label="${T('Close', 'Zavřít')}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6"/></svg></button></form>
+      dlg.innerHTML = `<form method="dialog"><button class="ck-x" type="submit" aria-label="${T('Close', 'Zavřít')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></form>
         <h2 id="ck-dt" tabindex="-1">${T('Cookie settings', 'Nastavení cookies')}</h2>
         ${group('n', T('Necessary', 'Nezbytné'), T('Needed for the basic functioning and security of the website. Used without consent.', 'Jsou potřebné pro základní fungování a\u00a0zabezpečení webu. Používají se bez souhlasu.'), true)}
         ${group('a', T('Analytics', 'Analytické'), T('Google Analytics 4 measures traffic and how the website is used.', 'Google Analytics 4 měří návštěvnost a\u00a0používání webu.'))}

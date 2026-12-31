@@ -113,14 +113,14 @@
 @media (prefers-reduced-motion:reduce){.mmenu,.mmenu.on,.mmenu nav .mm-row,.mmenu .mm-foot,.mmenu nav .mm-sub,.mmenu nav .mm-sub a{transition:none!important}}
 /* venture logos in place of written names (CID: the names are lower case, symbol after the name) */
 html body img.vlogo:not(#_){width:auto;height:var(--vl,1.5em);max-width:none;margin:0;flex:none;vertical-align:middle}
-:is(.mmenu,.m-kit-panel,.m-kit,.ecobox,.dark-sec,.phero.dark,.pf-hero,.pf-ch-x,.close,.shero,.band,#goals,footer) img.vlogo.vl-auto{filter:invert(1)}
+:is(.mmenu,.m-kit-panel,.m-kit,.ecobox,.dark-sec,.phero.dark,.pf-hero,.pf-ch-x,.close,.shero,#goals,footer) img.vlogo.vl-auto{filter:invert(1)}
 
 .mmenu .mm-sub a:has(.vlogo){padding:8px 0}
 .mmenu .mm-sub img.vlogo{--vl:26px}
 .mg-grid b:has(.vlogo){display:block;line-height:0;margin-bottom:8px}
 .mg-grid img.vlogo{--vl:26px}
 .f3-grid .f-p img.vlogo{--vl:26px}
-.step img.vlogo{--vl:22px}
+
 .pf-ch-h .pf-nm img.vlogo{--vl:1.05em}
 .pf-nm img.vlogo{--vl:24px}
 .mc-src img.vlogo{--vl:20px}

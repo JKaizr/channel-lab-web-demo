@@ -39,6 +39,10 @@ Název anglicky popisuje, co na obrázku je. Číslo na konci je šířka v pixe
 
 Za adresami souborů je `?v=` s otiskem obsahu. Při změně souboru hodnotu změňte, jinak si prohlížeče nechají starou verzi.
 
+## Ikony
+
+Lucide, klasické obrysové ikony (licence ISC, lucide.dev), vložené přímo jako SVG. Čára má všude 1,5 px. Šipka vede na obsah, zobáček posouvá carousely. Šipka u odkazů a zobáček u výběru jsou v `site.css` (`--arrow`, `--chevron`), menu a plus u otázek jsou čáry v CSS, protože se animují.
+
 ## Přepnutí na ostrý provoz
 
 Web je teď schovaný před vyhledávači a odkazuje na adresu náhledu. Před spuštěním:

@@ -1,4 +1,4 @@
-/* cookie panel and settings (assets/js/cookies.js). Reject and Accept look the same on purpose: refusing must be as easy. */
+/* cookie panel and settings (assets/js/cookies.js). Accept is the main button; Reject has the same size, stands next to it and also takes one click. */
 .ck{position:fixed;left:24px;bottom:24px;z-index:37;width:min(440px,calc(100% - 48px));padding:24px;border-radius:24px;background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--border),0 24px 60px -20px rgba(16,16,17,.45);animation:ckIn .6s var(--out) .4s backwards}
 @keyframes ckIn{from{opacity:0;transform:translateY(24px)}}
 html:has(.ck){scroll-padding-bottom:320px}
@@ -29,13 +29,16 @@ html:has(.ck-d[open]){overflow:hidden}
 .ck-h input:checked::before{transform:translateX(20px)}
 .ck-h input:focus-visible{border-radius:999px}
 .ck-d details{margin-top:12px;font-size:var(--t-cap)}
-.ck-d summary{width:max-content;padding:4px 0;font-weight:600;cursor:pointer}
+.ck-d summary{display:flex;align-items:center;gap:4px;width:max-content;padding:4px 0;font-weight:600;cursor:pointer}
+.ck-d summary::-webkit-details-marker{display:none}
+.ck-d summary::after{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--chevron) center/20px no-repeat;mask:var(--chevron) center/20px no-repeat;transition:transform .2s}
+.ck-d details[open] summary::after{transform:rotate(180deg)}
 .ck-d summary:hover{color:var(--accent-deep)}
 .ck-d details li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:4px 16px;padding:8px 0;border-top:1px solid var(--border);line-height:var(--lh-text)}
 .ck-d details b{overflow-wrap:anywhere}
 .ck-d details span{color:var(--text-2-strong)}
 .ck-d .ck-b{margin-top:4px;padding-top:24px;border-top:1px solid var(--border)}
-html body .ck-d .ck-o{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+html body .ck-b .ck-o{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
 .ck-x{position:absolute;right:24px;top:24px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface-2);transition:background .2s,color .2s}
 .ck-x:hover{background:var(--surface-dark);color:var(--on-dark)}
 @media (max-width:600px){
