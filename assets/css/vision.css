@@ -1,4 +1,19 @@
 /* Vize: page-specific styles */
+/* founder's text: author under the heading */
+.prose .byline{margin:24px 0 32px;font-size:var(--t-body);color:var(--text-2)}
+.byline b{color:var(--text)}
+/* founder's quote: set in the text without a card; the quotation marks hang outside the column */
+.fq{margin:64px 0}
+.fq blockquote{max-width:28ch;font-size:var(--t-h4);text-wrap:balance}
+.fq blockquote p{text-indent:-.44em}
+.fq figcaption{display:flex;align-items:center;gap:16px;margin-top:24px;font-size:var(--t-body);line-height:var(--lh-text)}
+.fq figcaption b{display:block}
+.fq figcaption span{color:var(--text-2)}
+.fq img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 100%;filter:grayscale(1) contrast(1.04);background:radial-gradient(75% 75% at 50% 38%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
+@media (max-width:760px){
+  .fq{margin:48px 0}
+  .fq blockquote p{text-indent:0}
+}
 /* green card in the "Our vision" box: the patient drawn from dots */
 .ecocard :is(.ec-id,.ec-lab,.ec-scr,.ec-rx){margin:0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#C2FFEB}
 .ecocard .ec-id{font-size:16px;line-height:20px}

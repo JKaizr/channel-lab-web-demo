@@ -189,8 +189,8 @@ b small,.big small{font-family:var(--font);font-weight:600;letter-spacing:-.01em
 /* photo rule: every photo is black and white with a green detail or gradient.
    Cut-out portraits stand on the brand's mint gradient; full photos get a mint gradient from the bottom. */
 html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:linear-gradient(180deg,var(--surface-2) 0,var(--surface-2) 38%,var(--accent-soft) 82%,var(--accent) 100%)}
-html body :is(.byline img,.qby img){background:linear-gradient(180deg,var(--surface-2) 25%,var(--accent-soft) 78%,var(--accent) 100%)}
-html body :is(.person .ph,.pp .ph,.lead .ph,.portrait,.byline,.qby) img{filter:grayscale(1) contrast(1.04)}
+html body .qby img{background:linear-gradient(180deg,var(--surface-2) 25%,var(--accent-soft) 78%,var(--accent) 100%)}
+html body :is(.person .ph,.pp .ph,.lead .ph,.portrait,.qby) img{filter:grayscale(1) contrast(1.04)}
 html body :is(.pr-img,.group-photo){position:relative;background:var(--surface-dark)}
 html body :is(.pr-img,.group-photo) img,html body .pr:hover .pr-img img{filter:grayscale(1) contrast(1.05)!important;mix-blend-mode:normal!important;opacity:1!important}
 html body :is(.pr-img,.group-photo)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(79,216,199,.55),transparent);mix-blend-mode:multiply;pointer-events:none;border-radius:inherit;transition:height .5s}
@@ -200,9 +200,9 @@ html body .pr-img>:not(img:first-child){z-index:2}
 /* softer: a gentle mint glow behind the head instead of a strong gradient from the bottom,
    visible on large portraits and on small round avatars alike */
 html body :is(.person .ph,.pp .ph,.lead .ph,.portrait){background:radial-gradient(85% 65% at 50% 36%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%)}
-html body :is(.byline img,.qby img){background:radial-gradient(75% 75% at 50% 38%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%)}
+html body .qby img{background:radial-gradient(75% 75% at 50% 38%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%)}
 /* small round avatars: the glow hides behind the face, so the green detail is a thin mint ring */
-html body :is(.byline img,.qby img){box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
+html body .qby img{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
 /* brand rule: a venture's symbol always follows its name */
 
 /* LinkedIn icon on portraits: on hover mint instead of black, which vanished against dark clothes */

@@ -57,14 +57,8 @@ main{display:block}
 /* long-form text */
 .prose{max-width:64ch;font-size:var(--t-lede);line-height:var(--lh-text);color:var(--text)}
 .prose p+p{margin-top:16px}
-.prose p.pull{margin:48px 0}
 .prose h3{font-family:var(--font);font-weight:600;font-size:var(--t-head-l);line-height:var(--lh-head);letter-spacing:-.01em;color:var(--text);margin:40px 0 16px}
 .prose sup a{color:var(--text);font-size:var(--t-cap-s);font-weight:600;padding:0 1px}
-.pull{margin:clamp(40px,5vw,64px) 0;font-family:var(--display);font-weight:600;font-size:var(--t-h4);line-height:1;letter-spacing:-.025em;color:var(--text);max-width:24ch;text-wrap:balance}
-.pull em{font-style:normal;color:var(--accent-head)}
-.byline{display:flex;align-items:center;gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--border);font-size:var(--t-body);color:var(--text-2)}
-.byline img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 100%;background:var(--surface-2)}
-.byline b{display:block;color:var(--text)}
 .notes{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:var(--t-cap);color:var(--text-2);max-width:72ch}
 .notes li{margin:4px 0;padding-left:24px;position:relative}
 .notes li b{position:absolute;left:0;color:var(--text)}
@@ -213,7 +207,6 @@ a.row:hover>svg{background:var(--accent)}
 
 /* CID type rules. Lufga SemiBold only for headings and quotes from 32 px, Inter SemiBold below */
 .h3,.prose h3{font-family:var(--font);font-size:var(--t-head-l);line-height:var(--lh-head);letter-spacing:-.015em}
-.pull{font-size:var(--t-h4);line-height:1;letter-spacing:-.025em}
 .prod b,.pager a b{font-family:var(--font);font-size:var(--t-head-l);letter-spacing:-.015em}
 .quote{font-size:var(--t-h2)}
 
