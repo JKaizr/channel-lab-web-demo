@@ -75,13 +75,19 @@ html:has(.qx[open]){overflow:hidden}
   .ecocard .ec-scr li::before{margin-top:4px}
 }
 
-/* three barriers: coins for the share of spending, outlined people for the missing staff */
+/* three barriers: coins for the share of spending, outlined people for the missing staff, life lines for avoidable deaths */
 .sub .rail .h2.vb-h{max-width:26ch}
 .coins{display:grid;grid-template-columns:repeat(10,12px);gap:8px}
 .coins i{width:12px;height:12px;border-radius:50%;background:var(--surface-dark)}
 .coins i.on{background:var(--accent)}
 .pict.miss{grid-template-columns:repeat(6,20px);gap:8px 12px}
 .pict.miss i svg{width:20px;height:34px;fill:none;stroke:var(--text);stroke-width:1.5;stroke-dasharray:3 2.5;overflow:visible}
+.lives{overflow:visible;fill:none;stroke-linecap:round}
+.lives .lv{stroke:var(--text);stroke-width:4}
+.lives .lost{stroke:var(--text);stroke-width:1.5;stroke-dasharray:3 4}
+.lives .lim{stroke:var(--text);stroke-width:1.5}
+.lives circle{fill:var(--accent)}
+.lives text{fill:var(--text);font:600 14px/1 var(--font)}
 /* ecosystem: four fields under the picture and the text */
 .eco4{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:64px 0 0;padding:0;list-style:none}
 .eco4 li{padding-top:24px;border-top:1px solid var(--border-dark)}
