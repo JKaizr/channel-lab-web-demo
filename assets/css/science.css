@@ -177,8 +177,9 @@ html body .sres{overflow-x:clip}
 /* fotky firem (assets/img/ventures/) mají vlastní barevný detail, neodbarvují se */
 html body .hs-pic>img:is([src*="/img/ventures/"],[src*="/img/science/"]){filter:none}
 
-/* the caption sits in the empty corner of the photo, not over the laptop */
+/* the caption sits in the empty corner above the device */
 html body .sh-pic figcaption{top:20px;bottom:auto}
+@media (max-width:600px){html body .sh-pic figcaption{top:8px;left:8px}.sh-pic img{object-position:50% 0}}
 /* step 5: the patient, the camera and the doctor stay in the frame */
 html body .hs-pic>img[src*="/retina-exam-doctor-"]{object-position:36% 50%}
 /* step 3: badges: their white ground disappears in the panel */
