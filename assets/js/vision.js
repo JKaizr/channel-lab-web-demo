@@ -9,7 +9,7 @@
   let opener=null;
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   function split(h){
-    const t=h.textContent.trim().replace(/\s+/g,' ');
+    const t=h.textContent.trim().replace(/[ \n\t]+/g,' ');
     h.setAttribute('data-split','');
     h.innerHTML='<span class="qx-sr">'+esc(t)+'</span>'+t.split(' ').map((w,i)=>'<span class="w" aria-hidden="true"><span style="--i:'+i+'">'+esc(w)+'</span></span>').join(' ');
     h.classList.add('in');
