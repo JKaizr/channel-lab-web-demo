@@ -70,9 +70,9 @@ html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:var(--text-2)}
 .pf-acc .pf-q-wait{margin:16px 0 0;font-size:var(--t-cap)}
 /* smooth open and close: portfolio.js animates the height, the icon turns at the click */
 .acc details[open] .ans>div{animation:none}
-.acc summary i::before,.acc summary i::after{transition:transform .5s cubic-bezier(.45,0,.2,1)}
+.acc summary path{transition:transform .5s cubic-bezier(.45,0,.2,1)}
 .acc summary i{transition:background .5s cubic-bezier(.45,0,.2,1)}
-.acc details.acc-closing summary i::after{transform:rotate(90deg)}
+.acc details.acc-closing summary path:last-child{transform:none}
 
 /* company page hero: the company's photo is the main visual, not an animation */
 .pf-hero{padding-top:clamp(96px,9vw,128px)}

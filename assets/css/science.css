@@ -159,7 +159,6 @@ html body .sres{overflow-x:clip}
 .marr{display:flex;gap:8px;flex:none}
 .marr button{width:44px;height:44px;border-radius:50%;font:inherit;font-size:var(--t-head);color:var(--on-dark);background:none;border:1px solid var(--text-2);cursor:pointer;transition:border-color .2s,background .2s}
 .marr button{display:grid;place-items:center}
-.marr button[data-d="1"] svg{transform:scaleX(-1)}
 .marr button:hover{border-color:var(--surface);background:rgba(255,255,255,.06)}
 @media (max-width:760px){
   .smile-h{min-height:150px}

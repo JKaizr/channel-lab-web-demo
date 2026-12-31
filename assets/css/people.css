@@ -6,6 +6,7 @@
 .sub .pe-hero .phero-grid{justify-items:center;text-align:center}
 .sub .pe-hero h1{position:relative;max-width:22ch;margin-inline:auto;text-shadow:0 0 24px var(--surface),0 0 12px var(--surface)}
 .pe-hero .lede{position:relative;max-width:none;margin-inline:auto;text-wrap:balance;text-shadow:0 0 12px var(--surface),0 0 8px var(--surface)}
+.pe-hero .lede svg{display:inline-block;vertical-align:-.2em}
 
 /* hiring card next to the group photo: dark, content placed as in the Science card (.sh-card in science.css):
    heading and text at the top, button at the bottom, same padding and gaps */
@@ -46,7 +47,6 @@ section.block.pe-tiers{padding-bottom:var(--sec)}
 .ppl.sm h3{margin-top:8px;font-size:var(--t-cap)}
 .ppl.sm span{font-size:var(--t-cap-s);line-height:var(--lh-head)}
 .ppl.sm .ph .li{width:28px;height:28px;right:8px;bottom:8px}
-.ppl.sm .ph .li svg{width:16px;height:16px}
 
 /* careers */
 section.block.pe-join{padding:var(--sec) 0;border-top:1px solid var(--border);scroll-margin-top:72px}

@@ -24,7 +24,6 @@
 /* one style for both sliders; the stronger line is visible on white and on the grey panel */
 .m-prev,.m-next{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--border-strong);transition:box-shadow .2s,background .2s}
 .m-prev:hover,.m-next:hover{box-shadow:inset 0 0 0 1.5px var(--text)}
-.m-next svg{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.m-stack{transition:none}}
 
 /* outlet tag and small portraits above a quote or an episode */

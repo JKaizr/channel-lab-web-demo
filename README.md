@@ -41,7 +41,9 @@ Za adresami souborů je `?v=` s otiskem obsahu. Při změně souboru hodnotu zm�
 
 ## Ikony
 
-Lucide, klasické obrysové ikony (licence ISC, lucide.dev), vložené přímo jako SVG. Čára má všude 1,5 px. Šipka vede na obsah, zobáček posouvá carousely. Šipka u odkazů a zobáček u výběru jsou v `site.css` (`--arrow`, `--chevron`), menu a plus u otázek jsou čáry v CSS, protože se animují.
+V `assets/icons` jsou původní soubory ikon i s licencemi: `lucide/` (Lucide 1.98.0, lucide.dev, licence ISC) a `remix/` (Remix Icon 4.6.0, remixicon.com, Apache 2.0) pro LinkedIn, protože Lucide loga firem nemá. Do stránek jsou vložené přímo jako SVG beze změny tvaru, nastavená je jen velikost a čára 1,5 px. Novou ikonu berte ze stejné sady, soubor uložte sem a nic nekreslete.
+
+Šipka vede na obsah, zobáček posouvá carousely. Šipky u odkazů a zobáček u výběru jsou v `site.css` (`--arrow`, `--arrow-left`, `--chevron`). Menu a plus u otázek se po otevření přetočí.
 
 ## Přepnutí na ostrý provoz
 
