@@ -143,10 +143,6 @@ html body .sres{overflow-x:clip}
 .mc-p{margin:8px 0 24px;font-size:var(--t-body);line-height:var(--lh-text);color:var(--on-dark-mute);text-wrap:pretty}
 .mc h3{margin:20px 0 0;font-size:var(--t-head);font-weight:600;line-height:var(--lh-head);letter-spacing:0;color:var(--on-dark);text-wrap:pretty}
 .mc-more{margin-top:auto;font-size:var(--t-body);font-weight:600;line-height:var(--lh-text)}
-.mc-lk{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--on-dark-3);text-underline-offset:4px;transition:text-decoration-color .2s}
-.mc-card:hover .mc-lk,.mc-card:focus-visible .mc-lk{text-decoration-color:var(--accent)}
-.mc-ar{align-self:center;flex:none;color:var(--accent);transition:transform .25s cubic-bezier(.23,1,.32,1)}
-.mc-card:hover .mc-ar,.mc-card:focus-visible .mc-ar{transform:translateX(4px)}
 .mc-src{display:block;flex-basis:100%;margin-top:4px;font-weight:400;color:var(--on-dark-mute)}
 /* images from the client, whole and uncropped */
 .mcv{display:block;border-radius:12px;overflow:hidden}
@@ -156,13 +152,15 @@ html body .sres{overflow-x:clip}
 .mnote{max-width:70ch;font-size:var(--t-cap);color:var(--on-dark-3)}
 .marr{display:flex;gap:8px;flex:none}
 .marr button{width:44px;height:44px;border-radius:50%;font:inherit;font-size:var(--t-head);color:var(--on-dark);background:none;border:1px solid var(--text-2);cursor:pointer;transition:border-color .2s,background .2s}
+.marr button{display:grid;place-items:center}
+.marr button:is(.go-prev,.go-next)::before,.marr button:is(.go-prev,.go-next)::after{margin:0}
 .marr button:hover{border-color:var(--surface);background:rgba(255,255,255,.06)}
 @media (max-width:760px){
   .smile-h{min-height:150px}
     .mtrack{margin-top:48px;gap:16px}
   .marr{display:none}
 }
-@media (prefers-reduced-motion:reduce){.mcv img,.mc-card,.mc-ar{transition:none}.mc-card:hover .mcv img,.mc-card:hover .mc-ar,.mc-card:focus-visible .mc-ar{transform:none}}
+@media (prefers-reduced-motion:reduce){.mcv img,.mc-card{transition:none}.mc-card:hover .mcv img{transform:none}}
 .smile-h .h2,.smile-h .h2 *{color:var(--on-dark)}
 /* a long source name goes to its own line, it is never cut */
 .mc-more{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;max-width:100%;padding-top:4px}

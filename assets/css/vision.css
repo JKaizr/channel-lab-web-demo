@@ -26,12 +26,11 @@ html:has(.qx[open]){overflow:hidden}
 .qx-body p{max-width:60ch;margin-bottom:20px;font-size:var(--t-body);line-height:var(--lh-text);color:var(--text)}
 .qx-body .ph-text{color:var(--text-2)}
 .qx-body .src{display:block;margin-top:4px;font-size:var(--t-cap);color:var(--text-2)}
-.qx-body .src a{border-bottom:1px solid currentColor}
 .qx-by{display:flex;align-items:center;gap:16px;margin-top:40px}
 .qx-by img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 100%;filter:grayscale(1) contrast(1.04);background:radial-gradient(75% 75% at 50% 38%,var(--accent-soft) 0,var(--accent-faint) 42%,var(--surface-2) 78%);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
 .qx-by b{display:block;font-size:var(--t-body);font-weight:600}
 .qx-by span{display:block;font-size:var(--t-cap);color:var(--text-2)}
-.qx-by a{display:inline-block;margin-top:8px;font-size:var(--t-cap);font-weight:600;border-bottom:1.5px solid currentColor}
+.qx-by a{display:inline-block;margin-top:8px;font-size:var(--t-cap);font-weight:600}
 .qx-by a:hover{color:var(--accent-deep)}
 .qx-more{margin-top:112px}
 .qx-mh{margin-bottom:8px;font-family:var(--font);font-size:var(--t-cap);font-weight:600;letter-spacing:.02em;color:var(--text-2)}

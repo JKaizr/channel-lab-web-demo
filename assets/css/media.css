@@ -38,7 +38,7 @@
 .m-q blockquote{font-size:clamp(32px,3.4vw,48px);line-height:var(--lh-head);letter-spacing:-.025em;max-width:26ch}
 .m-q figcaption{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:var(--t-cap);color:var(--text-2)}
 .m-q figcaption b{color:var(--text);font-weight:600}
-.m-q figcaption .link{margin-top:8px}.m-q figcaption .link:not(:hover){color:var(--text)}
+.m-q figcaption .link{margin-top:4px}.m-q figcaption .link:not(:hover){color:var(--text)}
 .m-q figcaption small{font-size:var(--t-cap)}
 
 /* ---------- podcasts and broadcasts: grey panel. The preview is our own picture of the

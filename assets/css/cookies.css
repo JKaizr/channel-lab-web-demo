@@ -8,8 +8,8 @@ html:has(.ck){scroll-padding-bottom:320px}
 html body .ck-b .btn{flex:1 1 0;justify-content:center;height:44px;padding:0 20px;white-space:nowrap;background:var(--surface-dark);color:var(--on-dark);box-shadow:none}
 html body .ck-b .btn:hover{background:var(--accent-deep);color:var(--on-dark)}
 .ck .ck-l,.ck-d .ck-l{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:var(--t-cap)}
-.ck-l a{padding:4px 0;color:var(--text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--border-strong)}
-.ck-l a:hover{color:var(--accent-deep);text-decoration-color:currentColor}
+.ck-l a{padding:4px 0;color:var(--text)}
+.ck-l a:hover{color:var(--accent-deep)}
 :is(.ck,.ck-d) :focus-visible{outline-color:var(--accent-deep)}
 
 .ck-d{position:fixed;margin:auto;width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:32px;border:0;border-radius:24px;background:var(--surface);color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 40px 120px -30px rgba(16,16,17,.45)}

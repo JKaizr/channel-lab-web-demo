@@ -29,6 +29,7 @@
 :root{--surface:#fff;--surface-2:#F3F3F3;--surface-dark:#101011;--surface-dark-2:#1C1C1E;--surface-dark-3:#262628;
   --text:#101011;--text-2:#727272;--text-2-strong:#5F5F5F;--on-dark:#fff;--on-dark-2:rgba(243,243,243,.72);--on-dark-3:rgba(243,243,243,.55);--on-dark-mute:#979797;
   --border:#E6E6E6;--border-strong:#D6D6D6;--border-dark:rgba(255,255,255,.14);
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --accent:#4FD8C7;--accent-head:#24A394;--accent-deep:#2E5A63;--accent-soft:#C5F2ED;--accent-faint:#EAFAF8;
   --font:"Inter","Inter Fallback",-apple-system,"Helvetica Neue",Arial,sans-serif;--display:"Lufga","Lufga Fallback","Inter",-apple-system,sans-serif;
   --max:1320px;--pad:clamp(20px,4vw,48px);--ease:cubic-bezier(.22,.7,.12,1);--out:cubic-bezier(.16,1,.3,1)}
@@ -63,7 +64,20 @@ canvas.dna{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .btn-mint:hover{background:var(--accent-deep)}
 .btn-light{background:var(--surface);color:var(--text)}
 .btn-light:hover{background:var(--accent)}
-.link{font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:color .2s}
+/* text links, one style site-wide (George, 31. 12. 2026): a thin underline, mint on hover. Menu, footer and tables of contents have none.
+   Arrow (.link-go) only on a link that stands alone and leads on to content; never next to a button, on contacts, sources or links in text, and never the ↗ character */
+.link{font-weight:600}
+:is(.link,.c-more,.src a,.notes a,.phero .lede a,.spec dd a,.life-top p small a,.fact p small a,#goals .gx-body p small a,.vpop em,.qx-by a,.ck-l a,.cvc-main-links a,.cvc-sub-links a,.cvc-mail,.cvc-copy,.cvc-team p a,.c-bill dd a,.lg-tx a){text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+:is(.link,.c-more,.src a,.notes a,.phero .lede a,.spec dd a,.life-top p small a,.fact p small a,#goals .gx-body p small a,.qx-by a,.ck-l a,.cvc-main-links a,.cvc-sub-links a,.cvc-mail,.cvc-copy,.cvc-team p a,.c-bill dd a,.lg-tx a):hover,.vpop:hover em,.mc-card:is(:hover,:focus-visible) .link{text-decoration-color:var(--accent)}
+.link-go{white-space:nowrap}
+.link-go::after,.go-next::after,.go-prev::before{content:"";display:inline-block;width:16px;height:16px;vertical-align:-.15em;background:currentColor;-webkit-mask:var(--arrow) center/16px no-repeat;mask:var(--arrow) center/16px no-repeat;transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.link-go::after{margin-left:8px;background:var(--accent-head)}
+:is(.dark,.dark-sec,.pf-ch-x) .link-go::after{background:var(--accent)}
+.go-next::after{margin-left:8px}
+.go-prev::before{margin-right:8px;transform:scaleX(-1)}
+a.link-go:hover::after,.pager a:hover .go-next::after,.mc-card:is(:hover,:focus-visible) .link-go::after{transform:translateX(4px)}
+.pager a:hover .go-prev::before{transform:translateX(-4px) scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.link-go::after,.go-next::after,.go-prev::before{transition:none}}
 .link:hover{color:var(--accent-deep)}
 
 /* nav (brand rule: logo centred) */
@@ -270,7 +284,7 @@ html body .btn[aria-disabled=true],html body :is(.marr,.m-nav) button:is([aria-d
 .vpops .vpop.in:hover{transform:translateY(-2px)}
 :is(.vdots,.m-dots) button:not([aria-current=true]):hover::before{background:var(--text)}
 /* footer links and small contact links: more to tap on, the same rhythm */
-.f3-grid a:not(.f-p),.f3 .f-bottom a,html body .cvc-copy,.c-more,.cvc-sub-links a{padding-block:4px;margin-block:-4px}
+.f3-grid a:not(.f-p),.f3 .f-bottom a,html body .cvc-copy,.c-more,.cvc-sub-links a,.link{padding-block:4px;margin-block:-4px}
 a[href^="tel:"]{white-space:nowrap}
 /* grey text on a grey card is one step darker (#727272 on #F3F3F3 has only 4.3:1) */
 :is(.sproc,.hs,.hs-bub,.bcard,.qcard,.m-pods,.pager a,.fact,.m-card){--text-2:var(--text-2-strong)}
