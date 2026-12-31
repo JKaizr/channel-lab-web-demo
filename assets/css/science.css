@@ -125,42 +125,33 @@ html body .sres{overflow-x:clip}
 .hs-bub ul{margin:8px 0 0;padding-left:16px;list-style:disc;color:var(--text-2)}
 .hs-bub li+li{margin-top:4px}
 .hs-bub .src{margin-top:12px}
-/* ---------- milestones: black band, ACGT letters behind the
-   heading, wide cards with a cover on the left; the track runs out to the right edge of the screen ---------- */
+/* ---------- milestones: black band, ACGT letters behind the heading, cards with the image on top;
+   the track runs out to the right edge of the screen ---------- */
 .smile{overflow-x:clip}
 .smile-h{position:relative;display:grid;place-items:center;min-height:180px;text-align:center}
 .smile-h .h2{position:relative;margin:0;max-width:20ch;text-shadow:0 0 24px var(--surface-dark),0 0 12px var(--surface-dark)}
 .mtrack{--gut:calc(max(0px,(100vw - var(--max))/2) + var(--pad));list-style:none;margin:72px calc(50% - 50vw) 0;padding:0 var(--gut) 16px;scroll-padding-inline:var(--gut);display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .mtrack::-webkit-scrollbar{display:none}
 .mtrack:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:16px}
-.mc{display:flex;flex-direction:column;flex:0 0 clamp(480px,41vw,592px);scroll-snap-align:start}
+.mc{display:flex;flex-direction:column;flex:0 0 min(80vw,384px);scroll-snap-align:start}
 .mc-yr{margin:0 0 16px;font-size:var(--t-body);font-weight:400;line-height:var(--lh-text);color:var(--on-dark-mute);font-variant-numeric:tabular-nums}
 .mc-yr b{font-weight:600}
-.mc-yr .plan{font-style:italic}
-.mc-card{flex:1;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:24px;border-radius:24px;color:var(--on-dark);background:var(--surface-dark-2);transition:background .25s}
+.mc-card{flex:1;display:flex;flex-direction:column;gap:24px;padding:16px;border-radius:24px;color:var(--on-dark);background:var(--surface-dark-2);transition:background .25s}
 .mc-card:hover,.mc-card:focus-visible{background:var(--surface-dark-3)}
-/* the gap makes the space under the logo: nav.css resets margins on every img.vlogo */
-.mc-tx{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0;padding:8px 8px 8px 0}
+.mc-tx{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;padding:0 8px 8px}
 .mc-tx img.vlogo.mc-logo{--vl:24px}
-.mc h3{margin:0;font-size:var(--t-head);font-weight:600;line-height:var(--lh-head);letter-spacing:0;color:var(--on-dark);text-wrap:pretty}
+.mc-p{margin:8px 0 24px;font-size:var(--t-body);line-height:var(--lh-text);color:var(--on-dark-mute);text-wrap:pretty}
+.mc h3{margin:20px 0 0;font-size:var(--t-head);font-weight:600;line-height:var(--lh-head);letter-spacing:0;color:var(--on-dark);text-wrap:pretty}
 .mc-more{margin-top:auto;font-size:var(--t-body);font-weight:600;line-height:var(--lh-text)}
-.mc-src{font-weight:400;color:var(--on-dark-mute)}
-/* covers: one light field with a soft teal glow (CID p. 07), one motif on it */
-.mcv{position:relative;display:block;min-height:232px;border-radius:12px;overflow:hidden;background:radial-gradient(90% 70% at 50% 0,rgba(79,216,199,.38),rgba(79,216,199,0) 62%),var(--surface-2)}
-.mcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.23,1,.32,1)}
-.mcv-obj img{padding:20px}
-.mcv-wide img{left:-24%;width:148%;max-width:none}
-.mcv-bleed img{object-fit:cover}
+.mc-lk{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--on-dark-3);text-underline-offset:4px;transition:text-decoration-color .2s}
+.mc-card:hover .mc-lk,.mc-card:focus-visible .mc-lk{text-decoration-color:var(--accent)}
+.mc-ar{align-self:center;flex:none;color:var(--accent);transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.mc-card:hover .mc-ar,.mc-card:focus-visible .mc-ar{transform:translateX(4px)}
+.mc-src{display:block;flex-basis:100%;margin-top:4px;font-weight:400;color:var(--on-dark-mute)}
+/* images from the client, whole and uncropped */
+.mcv{display:block;border-radius:12px;overflow:hidden}
+.mcv img{display:block;width:100%;height:auto;aspect-ratio:494/373;transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .mc-card:hover .mcv img{transform:scale(1.04)}
-/* the cover moves above the text where a card would be too narrow for both */
-@media (max-width:1240px){
-  .mc{flex-basis:min(80vw,336px)}
-  .mc-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;padding:16px;border-radius:24px}
-  .mcv{min-height:0;aspect-ratio:4/3}
-  .mcv-wide img{left:0;width:100%;padding:12px}
-  .mc-tx{gap:16px;padding:0 4px 8px}
-  .mc h3{font-size:var(--t-head);line-height:var(--lh-text)}
-}
 .mbar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px}
 .mnote{max-width:70ch;font-size:var(--t-cap);color:var(--on-dark-3)}
 .marr{display:flex;gap:8px;flex:none}
@@ -171,10 +162,10 @@ html body .sres{overflow-x:clip}
     .mtrack{margin-top:48px;gap:16px}
   .marr{display:none}
 }
-@media (prefers-reduced-motion:reduce){.mcv img,.mc-card{transition:none}.mc-card:hover .mcv img{transform:none}}
+@media (prefers-reduced-motion:reduce){.mcv img,.mc-card,.mc-ar{transition:none}.mc-card:hover .mcv img,.mc-card:hover .mc-ar,.mc-card:focus-visible .mc-ar{transform:none}}
 .smile-h .h2,.smile-h .h2 *{color:var(--on-dark)}
 /* a long source name goes to its own line, it is never cut */
-.mc-more{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;max-width:100%;padding-top:4px}
+.mc-more{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;max-width:100%;padding-top:4px}
 /* the site's DNA field (same as the closing section) around the heading, fading out at its edges */
 .smile-h{min-height:240px}
 .smile-h canvas.mdna{position:absolute;left:calc(50% - 50vw);width:100vw;top:-64px;height:calc(100% + 128px);opacity:1;pointer-events:none;
