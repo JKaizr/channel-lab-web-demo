@@ -61,16 +61,6 @@ html body .pf-tl .pf-tl-i.plan .pf-tl-b:not(#_) h3{color:var(--text-2)}
 .pf-tl-i.plan .pf-tl-y,.pf-tl-i.plan h3{color:var(--text-2);font-weight:600}
 .pf-tl-t{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--border-strong);font-size:var(--t-cap-s);font-weight:600;color:var(--text-2)}
 
-/* questions for the experts */
-.pf-acc{margin-top:40px}
-.pf-acc summary,.pf-acc .ans{grid-template-columns:minmax(0,1fr) 40px}
-.pf-acc .n{display:none}
-.pf-acc .ans>div{grid-column:1}
-/* smooth open and close: portfolio.js animates the height, the icon turns at the click */
-.acc details[open] .ans>div{animation:none}
-.acc summary path{transition:transform .5s cubic-bezier(.45,0,.2,1)}
-.acc summary i{transition:background .5s cubic-bezier(.45,0,.2,1)}
-.acc details.acc-closing summary path:last-child{transform:none}
 
 /* company page hero: the company's photo is the main visual, not an animation */
 .pf-hero{padding-top:clamp(96px,9vw,128px)}

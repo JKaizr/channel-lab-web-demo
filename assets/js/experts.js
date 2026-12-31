@@ -1,8 +1,8 @@
-/* Vision page: the expert quote dialog.
+/* Questions for the experts (Vision, Ventures): the dialog with the answer.
    - the question heading comes in word by word, the same way as the page headings (.pgx .pw in site.css),
    - the DNA pattern on the left fades in after 0.8 s, like the one next to the founder's letter,
    - "More questions" is built from the same list as the grid: every question except the one being read,
-     starting with the next one, so a new answer in build_vision shows up here without any extra work. */
+     starting with the next one, so a new answer in expert_qa shows up here without any extra work. */
 (()=>{
   const d=document,dlg=d.getElementById('qdlg');if(!dlg)return;
   const head=d.getElementById('qxHead'),box=d.getElementById('qdIn'),list=d.getElementById('qdList'),items=[...list.children];
