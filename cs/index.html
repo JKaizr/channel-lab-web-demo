@@ -291,10 +291,9 @@ html.hx-dark,html.hx-dark body,html.hx-dark .flow,html.hx-dark #ventures.hx{back
 #ventures .hx-life{position:absolute;left:0;top:0;width:200px;height:200px;transform-origin:0 0;container-type:inline-size;border-radius:50%;display:grid;place-items:center;will-change:transform,opacity}
 /* the key visual ring: open, fading in clockwise from the upper left to full 4FD8C7, gap at the top (logo manual) */
 #ventures .hx-life svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#ventures .hx-arc{stroke-dasharray:0 308;transition:stroke-dasharray .5s ease}
-#ventures .hx-life.drawn .hx-arc{stroke-dasharray:308 308;transition:stroke-dasharray 2.2s cubic-bezier(.65,0,.35,1)}
-#ventures .hx-life b{opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
-#ventures .hx-life.drawn b{opacity:1;transform:none;transition:opacity .7s .95s,transform .7s .95s cubic-bezier(.23,1,.32,1)}
+/* drawn by the scroll, see update(): no time-based transition here */
+#ventures .hx-arc{stroke-dasharray:0 308;opacity:0}
+#ventures .hx-life b{opacity:0}
 #ventures .hx-life b{font-family:var(--display);font-size:17cqw;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--accent);text-shadow:0 0 18px rgba(16,16,17,.9)}
 #ventures .hx-life b i{font-style:normal;color:var(--accent)}
 @media (max-width:1024px){
@@ -454,7 +453,7 @@ html body .why .sec-head>p{margin-top:24px;max-width:64ch}
   #ventures .hx-head{align-items:flex-start;margin-bottom:32px}
 }
 @media (max-width:600px){
-  #ventures.hx{--gap:16px;--cw:min(72vw,300px);--ch:min(calc(var(--cw)*1.25),48svh)}
+  #ventures.hx{height:410vh;--gap:16px;--cw:min(72vw,300px);--ch:min(calc(var(--cw)*1.25),48svh)}
   #ventures .vx-h{margin-top:20px}
 }
 @media (max-height:800px){
@@ -712,7 +711,7 @@ if(RM)gWraps.forEach(w=>w.firstElementChild.classList.add('in'));else{
 const hx=D.getElementById('ventures');
 if(!hx||!hx.classList.contains('hx'))return;
 const pin=hx.querySelector('.hx-pin'), track=hx.querySelector('.hx-track'), stage=hx.querySelector('.hx-stage'), vis=hx.querySelector('.hxc-vision'),
-  visPh=vis.querySelector('.hxc-ph'), head=hx.querySelector('.hx-head'), life=stage.querySelector('.hx-life'),
+  visPh=vis.querySelector('.hxc-ph'), head=hx.querySelector('.hx-head'), life=stage.querySelector('.hx-life'), arc=life.querySelector('.hx-arc'), word=life.querySelector('b'),
   count=hx.querySelector('.hx-count b'), cards=[...hx.querySelectorAll('.hx-card')];
 const decodeNum=el=>{const b=el.querySelector('[data-vxnum]');if(b)setTimeout(()=>decode(b,700),350)};
 
@@ -730,9 +729,11 @@ const AR={x:3.6,y:2,dy:0,soft:.5};
 let ring={x:0,y:0,r:0,a:0},stageClip='',fixOn=false;
 const fOut=DNAField(fix,{words:[],liteFps:30,fade:false,floor:.62,lo:[92,92,92],halo:.45,dimBy:.1,area:AR,focus:()=>ring});
 
-const HA=.6,HB=.94; // 0..HA the track moves, HA..HB the last card grows over the screen, then a short rest; after that the word scrolls away and fades, the goals follow
+const HB=.94;let HR=.6,HA=.6,RS=0; // 0..HR the track moves, HR..HA the last card rests (small screens only), HA..HB the last card grows over the screen, then a short rest; after that the word scrolls away and fades, the goals follow
 /* the track starts softly and then moves evenly, so its speed carries on into the growth */
-const go=p=>{const v=Math.min(1,Math.max(0,p/HA)),k=.2;return (v<k?v*v/(2*k):v-k/2)/(1-k/2)};
+const go=p=>{const v=Math.min(1,Math.max(0,p/HR)),k=.2;return (v<k?v*v/(2*k):v-k/2)/(1-k/2)};
+/* the other way round: where in the scroll the track has moved by a */
+const unGo=a=>{let lo=0,hi=HR;for(let n=0;n<32;n++){const m=(lo+hi)/2;if(go(m)<a)lo=m;else hi=m}return hi};
 const vh=pin.appendChild(D.createElement('i'));vh.className='hx-vh';vh.setAttribute('aria-hidden','true');
 let FH=0,SH=0; // Safari: the fixed layer, the pinned scene and the visible part of the screen have different heights
 let max=0,S=1,D0=1,D1=1,P=-1,E=0,stageOn=false,lowOn=false,flat=false,B={};
@@ -754,6 +755,9 @@ function size(){
   max=Math.max(0,B.l-(pin.clientWidth-B.w)/2);
   /* the final size: the card covers the whole screen with its round corners outside; the ring is laid out at its final size and scaled down, so it stays sharp */
   const W=pin.clientWidth;S=Math.max(W/B.w,H/B.h)*1.08;D0=Math.min(B.w/2,B.h*.46);D1=Math.min(W,SH)*(W<600?.7:.56);life.style.width=life.style.height=D1.toFixed(1)+'px';
+  /* RS: the ring starts once half of the last card is on screen. On small screens that card comes in only at the very end of the row,
+     so it rests there for a while and the ring has time to start inside it */
+  HR=W<=600?.5:W<=1024?.54:.6;HA=W<=600?.62:.6;RS=Math.max(.02,max>0?unGo((B.l+B.w/2-W)/max):0);
   const dh=Math.round(H-B.track.b-24);lowOn=dh>=64;low.style.height=(lowOn?dh:0)+'px';B.low={x:0,y:H-(lowOn?dh:0)};
   P=-1;update(prog());
 }
@@ -777,8 +781,11 @@ function update(p){
   const d=D0+(D1-D0)*c,r=Math.max(1,d/2-4),mix=(m,n)=>m+(n-m)*c;
   life.style.transform='translate3d('+(cx-d/2).toFixed(1)+'px,'+(cy-d/2).toFixed(1)+'px,0) scale('+(d/D1).toFixed(4)+')';
   AR.x=mix(hw/(D0/2-4),2.5);AR.y=mix(hh/(D0/2-4),1.6);AR.soft=mix(.5,.8);
-  /* it draws itself slowly once the card is mostly in view: the full circle, the word fades in on the way */
-  life.classList.toggle('drawn',(W-x0+hw)/B.w>.6||t>0);
+  /* the scroll draws the ring: slowly inside the card (60 %), the rest while the card grows, closed before it fills the screen;
+     the word fades in on the way, and scrolling back opens the ring again */
+  const q=.6*Math.min(1,Math.max(0,(p-RS)/(HA-RS)))+.4*Math.min(1,t/.7),wd=Math.min(1,Math.max(0,(q-.3)/.3));
+  arc.style.strokeDasharray=(308*q).toFixed(1)+' 308';arc.style.opacity=Math.min(1,q*25).toFixed(2);
+  word.style.opacity=wd.toFixed(3);word.style.transform='translateY('+(6*(1-wd)).toFixed(1)+'px)';
 }
 /* the scene glides after the scroll, so a mouse wheel does not make it jump; once the section leaves the screen it is in place at once */
 let gl=false,gt=0;
@@ -817,7 +824,7 @@ function goCard(el,smooth){
   track.style.transform='none';
   const a=Math.min(1,max>0?(el.getBoundingClientRect().left-cards[0].getBoundingClientRect().left)/max:0);
   P=-1;update(prog());
-  let lo=0,hi=HA;for(let n=0;n<32;n++){const m=(lo+hi)/2;if(go(m)<a)lo=m;else hi=m}
+  const hi=unGo(a);
   const total=hx.offsetHeight-innerHeight,top=hx.getBoundingClientRect().top+scrollY+total*hi;
   scrollTo({top:Math.round(top),behavior:smooth?'smooth':'auto'});
 }
